@@ -118,6 +118,7 @@
     .ed-sp-header-name { font-size: 1.05rem; font-weight: 600; font-style: italic; flex: 1; }
     .ed-sp-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
     .ed-sp-notes { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.4rem; font-style: italic; line-height: 1.45; max-width: 60ch; }
+    .ed-q-num { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-right: 0.3rem; }
     .ed-group-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 600;
       background: var(--surface-tint); color: var(--primary);
@@ -487,12 +488,13 @@
 
   function edSelectSp(name) {
     edCurrentSp = name;
-    // Update active class in-place — no full re-render (avoids killing tap gesture on mobile)
+    // Update active class in-place and find active element (no CSS.escape — avoids bugs with . in names)
+    let activeEl = null;
     document.querySelectorAll('.ed-sp-item').forEach(el => {
-      el.classList.toggle('active', el.dataset.spName === name);
+      const isThis = el.dataset.spName === name;
+      el.classList.toggle('active', isThis);
+      if (isThis) activeEl = el;
     });
-    // Scroll the active item into view in the sidebar
-    const activeEl = document.querySelector(`.ed-sp-item[data-sp-name="${CSS.escape(name)}"]`);
     if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
     // Auto-prefill from Malaysia data if no answers yet
     const sp = edState.species[name];
@@ -695,12 +697,12 @@
       <div id="ed-cards">
     `;
 
-    edQuestions.forEach(q => {
+    edQuestions.forEach((q, idx) => {
       const ans = sp.answers[q.id];
       const isSkip = ans === 'skip';
       const cardCls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
       html += `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}">
-        <div class="ed-q-text">${escHtml(q.question)}</div>
+        <div class="ed-q-text"><span class="ed-q-num">Q${idx + 1}</span> ${escHtml(q.question)}</div>
         ${q.hint ? `<div class="ed-q-hint">${escHtml(q.hint)}</div>` : ''}
         <div class="ed-q-choices">`;
       q.choices.forEach((label, idx) => {
@@ -742,14 +744,20 @@
       const skipBtn = card.querySelector('.ed-skip-btn');
       if (skipBtn) skipBtn.classList.toggle('selected', ans === 'skip');
     }
-    // Update progress
+    // Update progress bar
     const answered = Object.keys(sp.answers).length;
     const pct = Math.round(answered / edQuestions.length * 100);
     const fill = document.querySelector('.ed-progress-fill');
     if (fill) fill.style.width = pct + '%';
     const prog = document.querySelector('.ed-progress-wrap span');
     if (prog) prog.textContent = `${answered} / ${edQuestions.length} answered`;
-    edRenderSpeciesList();
+    // Update sidebar count badge in-place (no full re-render — avoids resetting sidebar scroll)
+    document.querySelectorAll('.ed-sp-item').forEach(el => {
+      if (el.dataset.spName === edCurrentSp) {
+        const badge = el.querySelector('.ed-sp-count');
+        if (badge) { badge.textContent = `${answered} ans`; badge.title = `${answered} questions answered`; }
+      }
+    });
   }
 
   function edClearAll() {
