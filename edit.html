@@ -316,6 +316,7 @@
         <div style="padding:0.6rem 0.9rem 0; display:flex; flex-direction:column; gap:0.4rem;">
           <button onclick="edShowExport()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Export JSON</button>
           <button onclick="edImport()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Import JSON</button>
+          <button onclick="edClearSession()" style="font-size:0.75rem;color:#c0392b;background:none;border:1px solid #e8b4b0;border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Clear session ✕</button>
         </div>
       </div>
 
@@ -748,6 +749,12 @@
     delete sp._malaysia_prefill;
     edSave();
     edRenderQuestionnaire();
+  }
+
+  function edClearSession() {
+    if (!confirm('Delete ALL species and answers for this session? This cannot be undone.\n\nExport first if you want to keep your work.')) return;
+    localStorage.removeItem('arhopala_edit_v1');
+    location.reload();
   }
 
   function edClearPrefill() {
