@@ -77,6 +77,7 @@
       display: flex; align-items: center; gap: 0.5rem;
       padding: 0.38rem 0.9rem 0.38rem 1.1rem; cursor: pointer;
       font-size: 0.82rem; border-left: 3px solid transparent;
+      touch-action: manipulation;
     }
     .ed-sp-item:hover { background: var(--surface-tint); }
     .ed-sp-item.active {
@@ -477,7 +478,7 @@
         const shortName = n.replace('Arhopala ', 'A. ');
         html += `<div class="ed-sp-item${cls}" data-sp-name="${escAttr(n)}" onclick="edSelectSp(${JSON.stringify(n)})">
           <span class="ed-sp-name">${escHtml(shortName)}</span>
-          <span class="ed-sp-count">${answered}</span>
+          <span class="ed-sp-count" title="${answered} questions answered">${answered} ans</span>
         </div>`;
       });
     });
@@ -504,9 +505,10 @@
       }
     }
     edRenderQuestionnaire();
-    // On narrow viewports scroll the questionnaire into view
+    // Scroll questionnaire into view — needed on mobile (even in desktop mode) where the
+    // right panel may be off-screen after the user has zoomed into the sidebar
     const q = document.getElementById('ed-questionnaire');
-    if (q && window.innerWidth < 760) q.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // Select the first species in sidebar display order (alphabetical by group, then insertion order)
