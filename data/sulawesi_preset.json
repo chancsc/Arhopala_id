@@ -1,0 +1,182 @@
+{
+  "region": "Sulawesi",
+  "source": "Vane-Wright & de Jong (2003) Zool. Verhand. 343: 122–124",
+  "species": [
+    {
+      "name": "Arhopala hercules",
+      "author": "(Hewitson, 1862)",
+      "subspecies": "A. h. hercules — Sulawesi (type: Makassar)",
+      "group": "hercules",
+      "subgroup": null,
+      "group_uncertain": false,
+      "endemic": "main",
+      "on_main_island": true,
+      "inat_obs": 8
+    },
+    {
+      "name": "Arhopala araxes",
+      "author": "(C. & R. Felder, 1865)",
+      "subspecies": "A. a. araxes — Sulawesi, Sangihe, Banggai; A. a. talauta — Talaud; A. a. verelius — Kalao",
+      "group": "centaurus",
+      "subgroup": null,
+      "group_uncertain": false,
+      "endemic": "none",
+      "on_main_island": true,
+      "inat_obs": 40
+    },
+    {
+      "name": "Arhopala philander",
+      "author": "(C. & R. Felder, 1865)",
+      "subspecies": "A. p. philander — Sangihe, N Maluku (offshore only — no main-island record)",
+      "group": "centaurus",
+      "subgroup": null,
+      "group_uncertain": false,
+      "endemic": "none",
+      "on_main_island": false,
+      "inat_obs": 0
+    },
+    {
+      "name": "Arhopala cleander",
+      "author": "(C. Felder, 1860)",
+      "subspecies": "A. c. sostrata Fruhstorfer, 1914 — Sulawesi (S), Salayar, Banggai",
+      "group": "cleander",
+      "subgroup": "cleander",
+      "group_uncertain": false,
+      "endemic": "none",
+      "on_main_island": true,
+      "inat_obs": 0
+    },
+    {
+      "name": "Arhopala quercoides",
+      "author": "Röber, 1886",
+      "subspecies": "No subspecies — S Sulawesi only",
+      "group": "cleander",
+      "subgroup": "cleander",
+      "group_uncertain": true,
+      "endemic": "main",
+      "on_main_island": true,
+      "inat_obs": 7
+    },
+    {
+      "name": "Arhopala phaenops",
+      "author": "(C. & R. Felder, 1865)",
+      "subspecies": "A. p. phaenops — Sangihe, Talaud, Banggai (Peleng), N Maluku (offshore only)",
+      "group": "cleander",
+      "subgroup": "alea",
+      "group_uncertain": false,
+      "endemic": "none",
+      "on_main_island": false,
+      "inat_obs": 0
+    },
+    {
+      "name": "Arhopala alitaeus",
+      "author": "(Hewitson, 1862)",
+      "subspecies": "A. a. alitaeus — Sulawesi, Banggai (type: Makassar)",
+      "group": "alitaeus",
+      "subgroup": null,
+      "group_uncertain": false,
+      "endemic": "none",
+      "on_main_island": true,
+      "inat_obs": 2
+    },
+    {
+      "name": "Arhopala straatmani",
+      "author": "Nieuwenhuis, 1969",
+      "subspecies": "No subspecies — Sulawesi only",
+      "group": "alitaeus",
+      "subgroup": null,
+      "group_uncertain": true,
+      "endemic": "main",
+      "on_main_island": true,
+      "inat_obs": 0
+    },
+    {
+      "name": "Arhopala acetes",
+      "author": "(Hewitson, 1862)",
+      "subspecies": "No subspecies — Sulawesi, Talaud, Tukangbesi, Banggai",
+      "group": "camdeo",
+      "subgroup": "myrzala",
+      "group_uncertain": true,
+      "endemic": "region",
+      "on_main_island": true,
+      "inat_obs": 40
+    },
+    {
+      "name": "Arhopala tephlis",
+      "author": "(Hewitson, 1869)",
+      "subspecies": "A. t. bicolora (Röber, 1886) — Sulawesi (S)",
+      "group": "camdeo",
+      "subgroup": "myrzala",
+      "group_uncertain": true,
+      "endemic": "none",
+      "on_main_island": true,
+      "inat_obs": 0
+    },
+    {
+      "name": "Arhopala annulata",
+      "author": "(Felder, 1860)",
+      "subspecies": "No subspecies — C Sulawesi",
+      "group": "camdeo",
+      "subgroup": "camdeo",
+      "group_uncertain": true,
+      "endemic": "none",
+      "on_main_island": true,
+      "inat_obs": 1
+    },
+    {
+      "name": "Arhopala eridanus",
+      "author": "(C. Felder, 1860)",
+      "subspecies": "A. e. lewara Ribbe, 1926 — Sulawesi, Banggai; A. e. elfeta — Sula (Mangole)",
+      "group": "anthelus",
+      "subgroup": null,
+      "group_uncertain": true,
+      "endemic": "none",
+      "on_main_island": true,
+      "inat_obs": 0
+    },
+    {
+      "name": "Arhopala irregularis",
+      "author": "Bethune-Baker, 1903",
+      "subspecies": "No subspecies — Sulawesi, Banggai (Peleng)",
+      "group": "abseus",
+      "subgroup": null,
+      "group_uncertain": true,
+      "endemic": "region",
+      "on_main_island": true,
+      "inat_obs": 5
+    },
+    {
+      "name": "Arhopala argentea",
+      "author": "Staudinger, 1888",
+      "subspecies": "A. a. argentea (nominate) — Sulawesi (nominate ssp. still Sulawesi-endemic; species no longer endemic post-2010)",
+      "group": "theba",
+      "subgroup": null,
+      "group_uncertain": true,
+      "endemic": "main",
+      "on_main_island": true,
+      "inat_obs": 5
+    },
+    {
+      "name": "Arhopala sangira",
+      "author": "Bethune-Baker, 1897",
+      "subspecies": "No subspecies — Sangihe only (offshore only — no main-island record)",
+      "group": "theba",
+      "subgroup": null,
+      "group_uncertain": true,
+      "endemic": "region",
+      "on_main_island": false,
+      "inat_obs": 0
+    },
+    {
+      "name": "Arhopala dohertyi",
+      "author": "Bethune-Baker, 1903",
+      "subspecies": "No subspecies — S Sulawesi only",
+      "group": "aedias",
+      "subgroup": null,
+      "group_uncertain": true,
+      "endemic": "main",
+      "on_main_island": true,
+      "inat_obs": 0
+    }
+  ]
+}
