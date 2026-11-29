@@ -243,6 +243,27 @@
     .ed-export-btn:hover { opacity: 0.85; }
     .ed-export-note { font-size: 0.78rem; color: var(--text-muted); }
 
+    /* ── Malaysia prefill banner ── */
+    .ed-prefill-banner {
+      background: #fff8e6; border: 1px solid #e8d070;
+      border-radius: 7px; padding: 0.55rem 0.85rem;
+      font-size: 0.8rem; color: #7a5a0a;
+      margin-bottom: 0.9rem;
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ed-prefill-banner { background: #2a2200; border-color: #6a5000; color: #e8c860; }
+    }
+    .ed-prefill-banner-icon { font-size: 1rem; flex-shrink: 0; }
+    .ed-prefill-clear-btn {
+      background: none; border: 1px solid #c8a830; border-radius: 4px;
+      color: #7a5a0a; font-size: 0.72rem; padding: 0.15rem 0.5rem;
+      cursor: pointer; margin-left: auto; flex-shrink: 0; white-space: nowrap;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ed-prefill-clear-btn { border-color: #8a7020; color: #e8c860; }
+    }
+
     /* ── Save banner ── */
     .ed-save-banner {
       position: fixed; bottom: 1rem; right: 1rem; z-index: 50;
@@ -364,6 +385,7 @@
   let edCurrentSp = null;
   let edInatTimer = null;
   let edInatChoice = null; // { id, name, url }
+  let edMalaysiaPrefill = {}; // { "Arhopala cleander aphadantas": { q_tail: "0", ... } }
 
   function edLoad() {
     try { edState = JSON.parse(localStorage.getItem(LS_KEY)) || { region: '', species: {} }; }
@@ -381,6 +403,23 @@
   async function edLoadQuestions() {
     const r = await fetch('data/edit_questions.json');
     edQuestions = await r.json();
+  }
+
+  async function edLoadMalaysiaPrefill() {
+    try {
+      const r = await fetch('data/malaysia_prefill.json');
+      edMalaysiaPrefill = await r.json();
+    } catch(e) { edMalaysiaPrefill = {}; }
+  }
+
+  // Find Malaysia match by binomial (first 2 words) or exact trinomial
+  function edFindMalaysiaMatch(spName) {
+    if (edMalaysiaPrefill[spName]) return { key: spName, answers: edMalaysiaPrefill[spName] };
+    // Try binomial prefix match
+    const binomial = spName.split(' ').slice(0, 2).join(' ');
+    const key = Object.keys(edMalaysiaPrefill).find(k => k.startsWith(binomial));
+    if (key) return { key, answers: edMalaysiaPrefill[key] };
+    return null;
   }
 
   // ── Region ─────────────────────────────────────────────────────────────
@@ -446,6 +485,16 @@
   function edSelectSp(name) {
     edCurrentSp = name;
     edRenderSpeciesList();
+    // Auto-prefill from Malaysia data if no answers yet
+    const sp = edState.species[name];
+    if (sp && Object.keys(sp.answers || {}).length === 0) {
+      const match = edFindMalaysiaMatch(name);
+      if (match) {
+        sp.answers = { ...match.answers };
+        sp._malaysia_prefill = match.key;
+        edSave();
+      }
+    }
     edRenderQuestionnaire();
   }
 
@@ -612,6 +661,12 @@
         <span>${answered} / ${total} answered</span>
         <button onclick="edClearAll()" style="font-size:0.72rem;color:var(--text-muted);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;">Clear all</button>
       </div>
+      ${sp._malaysia_prefill ? `
+      <div class="ed-prefill-banner">
+        <span class="ed-prefill-banner-icon">🇲🇾</span>
+        <span>Answers pre-filled from the <strong>Malaysia</strong> data for <em>${escHtml(sp._malaysia_prefill)}</em>. Review each answer — the Sulawesi subspecies may differ.</span>
+        <button class="ed-prefill-clear-btn" onclick="edClearPrefill()">Clear prefill</button>
+      </div>` : ''}
       <div id="ed-cards">
     `;
 
@@ -677,6 +732,17 @@
     if (!sp) return;
     if (!confirm('Clear all answers for this species?')) return;
     sp.answers = {};
+    delete sp._malaysia_prefill;
+    edSave();
+    edRenderQuestionnaire();
+  }
+
+  function edClearPrefill() {
+    const sp = edState.species[edCurrentSp];
+    if (!sp) return;
+    if (!confirm('Clear the Malaysia-prefilled answers and start fresh?')) return;
+    sp.answers = {};
+    delete sp._malaysia_prefill;
     edSave();
     edRenderQuestionnaire();
   }
@@ -802,7 +868,7 @@
   // ── Init ───────────────────────────────────────────────────────────────
   async function edInit() {
     edLoad();
-    await edLoadQuestions();
+    await Promise.all([edLoadQuestions(), edLoadMalaysiaPrefill()]);
     edRenderRegion();
     edRenderSpeciesList();
     const names = Object.keys(edState.species);
