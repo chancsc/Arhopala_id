@@ -116,6 +116,7 @@
     }
     .ed-sp-header-name { font-size: 1.05rem; font-weight: 600; font-style: italic; flex: 1; }
     .ed-sp-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .ed-sp-notes { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.4rem; font-style: italic; line-height: 1.45; max-width: 60ch; }
     .ed-group-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 600;
       background: var(--surface-tint); color: var(--primary);
@@ -637,15 +638,21 @@
     const subgroupBadge = sp.subgroup
       ? `<span class="ed-group-badge">${escHtml(sp.subgroup)} subgroup</span>`
       : '';
+    const endemicBadge = sp.endemic_code && sp.endemic_code !== '?'
+      ? `<span class="ed-group-badge" style="background:var(--surface-alt)">${sp.endemic_code}: ${escHtml(sp.endemic_detail || sp.endemic || '')}</span>`
+      : '';
     const subspeciesLine = sp.subspecies
       ? `<div class="ed-sp-meta">${escHtml(sp.subspecies)}</div>` : '';
+    const notesLine = sp.notes
+      ? `<div class="ed-sp-notes">${escHtml(sp.notes)}</div>` : '';
 
     let html = `
       <div class="ed-sp-header">
         <div>
-          <div class="ed-sp-header-name">${escHtml(edCurrentSp)}</div>
-          <div style="margin-top:0.3rem">${groupBadge}${subgroupBadge}</div>
+          <div class="ed-sp-header-name">${escHtml(edCurrentSp)}${sp.author ? ` <span style="font-weight:400;font-style:normal;font-size:0.85em;color:var(--text-muted)">${escHtml(sp.author)}</span>` : ''}</div>
+          <div style="margin-top:0.3rem">${groupBadge}${subgroupBadge}${endemicBadge}</div>
           ${subspeciesLine}
+          ${notesLine}
         </div>
         <div class="ed-inat-wrap">
           ${sp.inat_url
@@ -833,15 +840,21 @@
       edState.region = data.region;
       let added = 0;
       for (const sp of (data.species || [])) {
+        if (sp.undetermined) continue;
         if (!edState.species[sp.name]) {
           edState.species[sp.name] = {
             inat_id: null, inat_url: null,
+            author: sp.author || null,
             group: sp.group || null,
             subgroup: sp.subgroup || null,
             group_uncertain: sp.group_uncertain || false,
             subspecies: sp.subspecies || null,
             endemic: sp.endemic || null,
+            endemic_code: sp.endemic_code || null,
+            endemic_detail: sp.endemic_detail || null,
             on_main_island: sp.on_main_island !== false,
+            notes: sp.notes || null,
+            vw2003_num: sp.vw2003_num || null,
             answers: {}
           };
           added++;
