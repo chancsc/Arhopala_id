@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Author Arhopala species profiles for new regions using the Malaysia question set.">
+  <meta name="theme-color" content="#2d5a27">
+  <title>Arhopala Edit Mode</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link rel="stylesheet" href="css/style.css?v=20260920a">
+  <script src="js/theme.js?v=20260717a"></script>
+  <style>
+    /* ── Layout ── */
+    .ed-topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.55rem 1rem; margin: -1rem -1rem 0;
+    }
+    .ed-title { font-size: 0.92rem; font-weight: 600; flex: 1; }
+    .ed-topbar-btn {
+      background: none; border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; border-radius: 5px;
+      padding: 0.22rem 0.65rem; font-size: 0.78rem; cursor: pointer;
+    }
+    .ed-topbar-btn:hover { background: rgba(255,255,255,0.15); }
+    .ed-topbar-btn.accent {
+      background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.6);
+      font-weight: 600;
+    }
+
+    /* ── Region bar ── */
+    .ed-region-bar {
+      background: var(--surface-tint); border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem; display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.82rem; flex-wrap: wrap;
+    }
+    .ed-region-label { color: var(--text-muted); font-weight: 500; }
+    .ed-region-input {
+      border: 1px solid var(--border); border-radius: 5px;
+      padding: 0.28rem 0.6rem; font-size: 0.82rem;
+      background: var(--bg); color: var(--text);
+      width: 160px;
+    }
+    .ed-region-save-btn {
+      background: var(--primary); color: #fff;
+      border: none; border-radius: 5px;
+      padding: 0.28rem 0.75rem; font-size: 0.8rem; cursor: pointer;
+    }
+    .ed-region-save-btn:hover { opacity: 0.85; }
+    .ed-region-current { font-weight: 600; color: var(--primary); }
+
+    /* ── Species list panel ── */
+    .ed-layout {
+      display: flex; gap: 0; min-height: calc(100vh - 120px);
+    }
+    .ed-sidebar {
+      width: 220px; flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      padding: 0.75rem 0;
+      background: var(--bg);
+      overflow-y: auto; max-height: calc(100vh - 120px);
+      position: sticky; top: 48px;
+    }
+    .ed-sidebar-title {
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted);
+      padding: 0 0.9rem 0.4rem;
+    }
+    .ed-sp-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.42rem 0.9rem; cursor: pointer;
+      font-size: 0.82rem; border-left: 3px solid transparent;
+    }
+    .ed-sp-item:hover { background: var(--surface-tint); }
+    .ed-sp-item.active {
+      background: var(--surface-tint);
+      border-left-color: var(--primary);
+      font-weight: 600; color: var(--primary);
+    }
+    .ed-sp-name { flex: 1; font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ed-sp-count {
+      font-size: 0.7rem; color: var(--text-muted);
+      background: var(--border); border-radius: 999px;
+      padding: 0.05rem 0.4rem; white-space: nowrap;
+    }
+    .ed-add-sp-btn {
+      display: block; width: calc(100% - 1.8rem); margin: 0.5rem 0.9rem 0;
+      background: var(--primary); color: #fff; border: none; border-radius: 6px;
+      padding: 0.42rem; font-size: 0.82rem; cursor: pointer; text-align: center;
+    }
+    .ed-add-sp-btn:hover { opacity: 0.85; }
+
+    /* ── Main questionnaire ── */
+    .ed-main {
+      flex: 1; padding: 1rem 1.2rem; overflow-x: hidden;
+      min-width: 0;
+    }
+    .ed-empty {
+      text-align: center; padding: 3rem 1rem; color: var(--text-muted);
+    }
+    .ed-empty p { font-size: 0.95rem; margin-bottom: 1rem; }
+
+    /* ── Species header ── */
+    .ed-sp-header {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      margin-bottom: 1rem; padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .ed-sp-header-name { font-size: 1.05rem; font-weight: 600; font-style: italic; flex: 1; }
+    .ed-inat-wrap { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .ed-inat-link {
+      font-size: 0.78rem; color: var(--primary);
+      text-decoration: none; border: 1px solid var(--border);
+      border-radius: 4px; padding: 0.2rem 0.5rem;
+    }
+    .ed-inat-link:hover { text-decoration: underline; background: var(--surface-tint); }
+    .ed-inat-search-btn {
+      font-size: 0.78rem; color: var(--text-muted);
+      background: none; border: 1px solid var(--border);
+      border-radius: 4px; padding: 0.2rem 0.5rem; cursor: pointer;
+    }
+    .ed-inat-search-btn:hover { background: var(--surface-tint); }
+    .ed-delete-sp-btn {
+      font-size: 0.78rem; color: #c0392b; background: none;
+      border: 1px solid #c0392b55; border-radius: 4px;
+      padding: 0.2rem 0.5rem; cursor: pointer;
+    }
+    .ed-delete-sp-btn:hover { background: #c0392b15; }
+
+    /* ── Progress bar ── */
+    .ed-progress-wrap {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 1rem; font-size: 0.78rem; color: var(--text-muted);
+    }
+    .ed-progress-bar {
+      flex: 1; height: 5px; background: var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .ed-progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s; }
+
+    /* ── Question cards ── */
+    .ed-q-card {
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.75rem 0.9rem; margin-bottom: 0.6rem;
+      background: var(--bg);
+      transition: border-color 0.15s;
+    }
+    .ed-q-card.answered { border-color: var(--primary); background: var(--surface-tint); }
+    .ed-q-card.skipped { opacity: 0.55; }
+    .ed-q-text { font-size: 0.85rem; color: var(--text); margin-bottom: 0.5rem; line-height: 1.45; }
+    .ed-q-hint { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .ed-q-choices { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: flex-start; }
+    .ed-choice-btn {
+      font-size: 0.78rem; border: 1px solid var(--border);
+      border-radius: 5px; padding: 0.28rem 0.65rem;
+      background: var(--bg); color: var(--text); cursor: pointer;
+      text-align: left; max-width: 100%;
+      white-space: normal; line-height: 1.35;
+      transition: border-color 0.1s, background 0.1s;
+    }
+    .ed-choice-btn:hover { border-color: var(--primary); background: var(--surface-tint); }
+    .ed-choice-btn.selected {
+      border-color: var(--primary); background: var(--primary);
+      color: #fff; font-weight: 600;
+    }
+    .ed-skip-btn {
+      font-size: 0.75rem; color: var(--text-muted);
+      background: none; border: 1px dashed var(--border);
+      border-radius: 5px; padding: 0.25rem 0.55rem; cursor: pointer;
+    }
+    .ed-skip-btn:hover { border-color: var(--text-muted); }
+    .ed-skip-btn.selected {
+      border-style: solid; border-color: var(--text-muted);
+      color: var(--text-muted); font-style: italic;
+    }
+
+    /* ── Add species modal ── */
+    .ed-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .ed-modal {
+      background: var(--bg); border-radius: 10px; padding: 1.4rem;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+    .ed-modal h2 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+    .ed-modal-label { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .ed-modal-input {
+      width: 100%; border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.45rem 0.7rem; font-size: 0.88rem;
+      background: var(--bg); color: var(--text); box-sizing: border-box;
+      margin-bottom: 0.8rem;
+    }
+    .ed-modal-input:focus { outline: none; border-color: var(--primary); }
+    .ed-inat-results { margin-bottom: 0.8rem; }
+    .ed-inat-result-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.45rem 0.6rem; border: 1px solid var(--border);
+      border-radius: 6px; margin-bottom: 0.4rem; cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .ed-inat-result-item:hover { background: var(--surface-tint); border-color: var(--primary); }
+    .ed-inat-result-item.chosen { background: var(--surface-tint); border-color: var(--primary); }
+    .ed-inat-result-name { font-style: italic; font-weight: 600; }
+    .ed-inat-result-id { color: var(--text-muted); font-size: 0.72rem; }
+    .ed-modal-btns { display: flex; gap: 0.6rem; justify-content: flex-end; }
+    .ed-modal-cancel { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.9rem; cursor: pointer; font-size: 0.85rem; color: var(--text); }
+    .ed-modal-ok {
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 6px; padding: 0.4rem 0.9rem; cursor: pointer; font-size: 0.85rem;
+    }
+    .ed-modal-ok:disabled { opacity: 0.4; cursor: default; }
+    .ed-status { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.6rem; min-height: 1.1em; }
+
+    /* ── iNat search results dropdown ── */
+    .ed-inat-searching { font-size: 0.78rem; color: var(--text-muted); font-style: italic; margin-bottom: 0.4rem; }
+
+    /* ── Export section ── */
+    .ed-export-bar {
+      margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);
+      display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: center;
+    }
+    .ed-export-btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 6px;
+      padding: 0.45rem 1rem; font-size: 0.85rem; cursor: pointer;
+    }
+    .ed-export-btn:hover { opacity: 0.85; }
+    .ed-export-note { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ── Save banner ── */
+    .ed-save-banner {
+      position: fixed; bottom: 1rem; right: 1rem; z-index: 50;
+      background: var(--primary); color: #fff;
+      border-radius: 8px; padding: 0.55rem 1rem;
+      font-size: 0.82rem; font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .ed-layout { flex-direction: column; }
+      .ed-sidebar {
+        width: 100%; max-height: none;
+        position: static; border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 0.5rem 0;
+      }
+      .ed-sp-item { padding: 0.38rem 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap" style="max-width:960px;margin:0 auto;padding:1rem;">
+
+    <!-- Top bar -->
+    <div class="ed-topbar">
+      <span class="ed-title">Arhopala — Edit Mode</span>
+      <button class="ed-topbar-btn" onclick="edShowExport()">Export JSON</button>
+      <button class="ed-topbar-btn" onclick="edImport()">Import</button>
+      <a href="index.html" class="ed-topbar-btn" style="text-decoration:none">← Back</a>
+    </div>
+
+    <!-- Region bar -->
+    <div class="ed-region-bar" id="ed-region-bar">
+      <span class="ed-region-label">Region:</span>
+      <span class="ed-region-current" id="ed-region-display">—</span>
+      <button class="ed-region-save-btn" onclick="edEditRegion()" style="font-size:0.75rem;padding:0.2rem 0.55rem;">Change</button>
+    </div>
+
+    <!-- Main layout -->
+    <div class="ed-layout">
+      <!-- Sidebar: species list -->
+      <div class="ed-sidebar" id="ed-sidebar">
+        <div class="ed-sidebar-title">Species</div>
+        <div id="ed-sp-list"></div>
+        <button class="ed-add-sp-btn" onclick="edOpenAddModal()">+ Add species</button>
+        <div style="padding:0.6rem 0.9rem 0; display:flex; flex-direction:column; gap:0.4rem;">
+          <button onclick="edShowExport()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Export JSON</button>
+          <button onclick="edImport()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Import JSON</button>
+        </div>
+      </div>
+
+      <!-- Main: questionnaire -->
+      <div class="ed-main" id="ed-main">
+        <div class="ed-empty" id="ed-empty">
+          <p>No species yet. Add a species to start profiling.</p>
+          <button class="ed-add-sp-btn" style="display:inline-block;width:auto;margin:0;" onclick="edOpenAddModal()">+ Add species</button>
+        </div>
+        <div id="ed-questionnaire" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- Save banner -->
+    <div class="ed-save-banner" id="ed-save-banner">Saved ✓</div>
+  </div>
+
+  <!-- Add species modal -->
+  <div class="ed-modal-backdrop" id="ed-modal" style="display:none" onclick="edModalBackdropClick(event)">
+    <div class="ed-modal">
+      <h2>Add species</h2>
+      <div class="ed-modal-label">Species name (binomial or trinomial)</div>
+      <input class="ed-modal-input" id="ed-sp-name-input" type="text" placeholder="e.g. Arhopala moira"
+        oninput="edOnNameInput()" autocomplete="off" spellcheck="false">
+      <div class="ed-status" id="ed-inat-status"></div>
+      <div class="ed-inat-results" id="ed-inat-results"></div>
+      <div class="ed-modal-btns">
+        <button class="ed-modal-cancel" onclick="edCloseModal()">Cancel</button>
+        <button class="ed-modal-ok" id="ed-modal-ok" onclick="edConfirmAdd()" disabled>Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Region edit modal -->
+  <div class="ed-modal-backdrop" id="ed-region-modal" style="display:none" onclick="edRegionModalBackdrop(event)">
+    <div class="ed-modal">
+      <h2>Set region / country</h2>
+      <div class="ed-modal-label">Region name (e.g. Sulawesi, Borneo, Philippines)</div>
+      <input class="ed-modal-input" id="ed-region-input" type="text" placeholder="e.g. Sulawesi"
+        onkeydown="if(event.key==='Enter')edSaveRegion()">
+      <div class="ed-modal-btns">
+        <button class="ed-modal-cancel" onclick="document.getElementById('ed-region-modal').style.display='none'">Cancel</button>
+        <button class="ed-modal-ok" onclick="edSaveRegion()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="ed-import-file" accept=".json" style="display:none" onchange="edHandleImport(event)">
+
+  <script>
+  // ── State ──────────────────────────────────────────────────────────────
+  const LS_KEY = 'arhopala_edit_v1';
+  let edState = { region: '', species: {} };
+  let edQuestions = [];
+  let edCurrentSp = null;
+  let edInatTimer = null;
+  let edInatChoice = null; // { id, name, url }
+
+  function edLoad() {
+    try { edState = JSON.parse(localStorage.getItem(LS_KEY)) || { region: '', species: {} }; }
+    catch(e) { edState = { region: '', species: {} }; }
+  }
+  function edSave() {
+    localStorage.setItem(LS_KEY, JSON.stringify(edState));
+    const b = document.getElementById('ed-save-banner');
+    b.style.display = 'block';
+    clearTimeout(b._t);
+    b._t = setTimeout(() => b.style.display = 'none', 1500);
+  }
+
+  // ── Questions ──────────────────────────────────────────────────────────
+  async function edLoadQuestions() {
+    const r = await fetch('data/edit_questions.json');
+    edQuestions = await r.json();
+  }
+
+  // ── Region ─────────────────────────────────────────────────────────────
+  function edRenderRegion() {
+    const d = document.getElementById('ed-region-display');
+    d.textContent = edState.region || '(not set)';
+    if (!edState.region) edEditRegion();
+  }
+  function edEditRegion() {
+    document.getElementById('ed-region-input').value = edState.region || '';
+    document.getElementById('ed-region-modal').style.display = 'flex';
+    setTimeout(() => document.getElementById('ed-region-input').focus(), 50);
+  }
+  function edRegionModalBackdrop(e) {
+    if (e.target === document.getElementById('ed-region-modal')) edSaveRegion();
+  }
+  function edSaveRegion() {
+    const v = document.getElementById('ed-region-input').value.trim();
+    if (!v) return;
+    edState.region = v;
+    edSave();
+    edRenderRegion();
+    document.getElementById('ed-region-modal').style.display = 'none';
+  }
+
+  // ── Species list ───────────────────────────────────────────────────────
+  function edRenderSpeciesList() {
+    const list = document.getElementById('ed-sp-list');
+    const names = Object.keys(edState.species).sort();
+    if (!names.length) { list.innerHTML = ''; return; }
+    list.innerHTML = names.map(n => {
+      const sp = edState.species[n];
+      const answered = sp.answers ? Object.keys(sp.answers).length : 0;
+      const cls = n === edCurrentSp ? ' active' : '';
+      return `<div class="ed-sp-item${cls}" onclick="edSelectSp(${JSON.stringify(n)})">
+        <span class="ed-sp-name">${escHtml(n)}</span>
+        <span class="ed-sp-count">${answered}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function edSelectSp(name) {
+    edCurrentSp = name;
+    edRenderSpeciesList();
+    edRenderQuestionnaire();
+  }
+
+  // ── Add species modal ──────────────────────────────────────────────────
+  function edOpenAddModal() {
+    edInatChoice = null;
+    document.getElementById('ed-sp-name-input').value = '';
+    document.getElementById('ed-inat-status').textContent = '';
+    document.getElementById('ed-inat-results').innerHTML = '';
+    document.getElementById('ed-modal-ok').disabled = true;
+    document.getElementById('ed-modal').style.display = 'flex';
+    setTimeout(() => document.getElementById('ed-sp-name-input').focus(), 50);
+  }
+  function edCloseModal() {
+    document.getElementById('ed-modal').style.display = 'none';
+  }
+  function edModalBackdropClick(e) {
+    if (e.target === document.getElementById('ed-modal')) edCloseModal();
+  }
+
+  function edOnNameInput() {
+    const v = document.getElementById('ed-sp-name-input').value.trim();
+    document.getElementById('ed-modal-ok').disabled = !v;
+    clearTimeout(edInatTimer);
+    if (v.length < 4) {
+      document.getElementById('ed-inat-status').textContent = '';
+      document.getElementById('ed-inat-results').innerHTML = '';
+      return;
+    }
+    document.getElementById('ed-inat-status').textContent = 'Searching iNaturalist…';
+    edInatTimer = setTimeout(() => edSearchInat(v), 600);
+  }
+
+  async function edSearchInat(q) {
+    try {
+      const url = `https://api.inaturalist.org/v1/taxa/autocomplete?q=${encodeURIComponent(q)}&rank=subspecies,species&limit=6&taxon_id=47224`;
+      const r = await fetch(url);
+      const d = await r.json();
+      const hits = (d.results || []).filter(t => t.name.toLowerCase().startsWith('arhopala'));
+      document.getElementById('ed-inat-status').textContent = hits.length ? 'Select a match, or add without iNat link:' : 'No iNaturalist match found — species will be added without a link.';
+      const wrap = document.getElementById('ed-inat-results');
+      wrap.innerHTML = hits.map(t => `
+        <div class="ed-inat-result-item" onclick="edChooseInat(${t.id}, ${JSON.stringify(t.name)}, this)">
+          <div>
+            <div class="ed-inat-result-name">${escHtml(t.name)}</div>
+            ${t.preferred_common_name ? `<div class="ed-inat-result-id">${escHtml(t.preferred_common_name)}</div>` : ''}
+            <div class="ed-inat-result-id">iNat taxon ${t.id}</div>
+          </div>
+        </div>`).join('');
+    } catch(e) {
+      document.getElementById('ed-inat-status').textContent = 'iNaturalist search unavailable — will add without link.';
+    }
+  }
+
+  function edChooseInat(id, name, el) {
+    document.querySelectorAll('.ed-inat-result-item').forEach(x => x.classList.remove('chosen'));
+    el.classList.add('chosen');
+    edInatChoice = { id, name, url: `https://www.inaturalist.org/taxa/${id}` };
+  }
+
+  function edConfirmAdd() {
+    const raw = document.getElementById('ed-sp-name-input').value.trim();
+    if (!raw) return;
+    const spName = raw.charAt(0).toUpperCase() + raw.slice(1);
+    if (edState.species[spName]) {
+      edCloseModal();
+      edSelectSp(spName);
+      return;
+    }
+    edState.species[spName] = {
+      inat_id: edInatChoice ? edInatChoice.id : null,
+      inat_name: edInatChoice ? edInatChoice.name : null,
+      inat_url: edInatChoice ? edInatChoice.url : null,
+      answers: {}
+    };
+    edSave();
+    edCloseModal();
+    edRenderSpeciesList();
+    edSelectSp(spName);
+  }
+
+  // ── iNat search for existing species ──────────────────────────────────
+  async function edRefetchInat(spName) {
+    const sp = edState.species[spName];
+    if (!sp) return;
+    const statusEl = document.getElementById('ed-inat-inline-status');
+    if (statusEl) statusEl.textContent = 'Searching…';
+    try {
+      const url = `https://api.inaturalist.org/v1/taxa/autocomplete?q=${encodeURIComponent(spName)}&rank=subspecies,species&limit=4&taxon_id=47224`;
+      const r = await fetch(url);
+      const d = await r.json();
+      const hits = (d.results || []).filter(t => t.name.toLowerCase().startsWith('arhopala'));
+      if (hits.length) {
+        const t = hits[0];
+        sp.inat_id = t.id; sp.inat_name = t.name;
+        sp.inat_url = `https://www.inaturalist.org/taxa/${t.id}`;
+        edSave();
+        edRenderQuestionnaire();
+      } else {
+        if (statusEl) statusEl.textContent = 'No match found.';
+      }
+    } catch(e) {
+      if (statusEl) statusEl.textContent = 'Search failed.';
+    }
+  }
+
+  function edDeleteSp(spName) {
+    if (!confirm(`Delete all data for ${spName}?`)) return;
+    delete edState.species[spName];
+    if (edCurrentSp === spName) edCurrentSp = null;
+    edSave();
+    edRenderSpeciesList();
+    edRenderQuestionnaire();
+  }
+
+  // ── Questionnaire ──────────────────────────────────────────────────────
+  function edRenderQuestionnaire() {
+    const empty = document.getElementById('ed-empty');
+    const wrap = document.getElementById('ed-questionnaire');
+    const spNames = Object.keys(edState.species);
+
+    if (!spNames.length || !edCurrentSp || !edState.species[edCurrentSp]) {
+      empty.style.display = '';
+      wrap.style.display = 'none';
+      return;
+    }
+    empty.style.display = 'none';
+    wrap.style.display = '';
+
+    const sp = edState.species[edCurrentSp];
+    const answered = Object.keys(sp.answers || {}).length;
+    const total = edQuestions.length;
+    const pct = Math.round(answered / total * 100);
+
+    let html = `
+      <div class="ed-sp-header">
+        <div class="ed-sp-header-name">${escHtml(edCurrentSp)}</div>
+        <div class="ed-inat-wrap">
+          ${sp.inat_url
+            ? `<a class="ed-inat-link" href="${escAttr(sp.inat_url)}" target="_blank" rel="noopener">iNat ↗</a>`
+            : `<span class="ed-inat-link" style="color:var(--text-muted)">No iNat link</span>`}
+          <button class="ed-inat-search-btn" onclick="edRefetchInat(${JSON.stringify(edCurrentSp)})">Search iNat</button>
+          <span id="ed-inat-inline-status" style="font-size:0.72rem;color:var(--text-muted)"></span>
+        </div>
+        <button class="ed-delete-sp-btn" onclick="edDeleteSp(${JSON.stringify(edCurrentSp)})">Delete</button>
+      </div>
+      <div class="ed-progress-wrap">
+        <div class="ed-progress-bar"><div class="ed-progress-fill" style="width:${pct}%"></div></div>
+        <span>${answered} / ${total} answered</span>
+        <button onclick="edClearAll()" style="font-size:0.72rem;color:var(--text-muted);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;">Clear all</button>
+      </div>
+      <div id="ed-cards">
+    `;
+
+    edQuestions.forEach(q => {
+      const ans = sp.answers[q.id];
+      const isSkip = ans === 'skip';
+      const cardCls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
+      html += `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}">
+        <div class="ed-q-text">${escHtml(q.question)}</div>
+        ${q.hint ? `<div class="ed-q-hint">${escHtml(q.hint)}</div>` : ''}
+        <div class="ed-q-choices">`;
+      q.choices.forEach((label, idx) => {
+        const sel = ans === String(idx) ? ' selected' : '';
+        html += `<button class="ed-choice-btn${sel}" onclick="edAnswer(${JSON.stringify(q.id)}, '${idx}')">${escHtml(label)}</button>`;
+      });
+      const skipSel = isSkip ? ' selected' : '';
+      html += `<button class="ed-skip-btn${skipSel}" onclick="edAnswer(${JSON.stringify(q.id)}, 'skip')">Skip — not applicable</button>`;
+      html += `</div></div>`;
+    });
+
+    html += `</div>
+      <div class="ed-export-bar">
+        <button class="ed-export-btn" onclick="edShowExport()">Export JSON for this region</button>
+        <span class="ed-export-note">Exports all species in <strong>${escHtml(edState.region || 'region')}</strong> as a JSON file for the compilation step.</span>
+      </div>`;
+
+    wrap.innerHTML = html;
+  }
+
+  function edAnswer(qid, val) {
+    const sp = edState.species[edCurrentSp];
+    if (!sp) return;
+    if (!sp.answers) sp.answers = {};
+    if (sp.answers[qid] === val) {
+      delete sp.answers[qid]; // toggle off
+    } else {
+      sp.answers[qid] = val;
+    }
+    edSave();
+    // Update just the card
+    const card = document.getElementById(`card-${qid}`);
+    if (card) {
+      const ans = sp.answers[qid];
+      card.className = 'ed-q-card' + (ans === undefined ? '' : ans === 'skip' ? ' skipped' : ' answered');
+      card.querySelectorAll('.ed-choice-btn').forEach((btn, i) => {
+        btn.classList.toggle('selected', ans === String(i));
+      });
+      const skipBtn = card.querySelector('.ed-skip-btn');
+      if (skipBtn) skipBtn.classList.toggle('selected', ans === 'skip');
+    }
+    // Update progress
+    const answered = Object.keys(sp.answers).length;
+    const pct = Math.round(answered / edQuestions.length * 100);
+    const fill = document.querySelector('.ed-progress-fill');
+    if (fill) fill.style.width = pct + '%';
+    const prog = document.querySelector('.ed-progress-wrap span');
+    if (prog) prog.textContent = `${answered} / ${edQuestions.length} answered`;
+    edRenderSpeciesList();
+  }
+
+  function edClearAll() {
+    const sp = edState.species[edCurrentSp];
+    if (!sp) return;
+    if (!confirm('Clear all answers for this species?')) return;
+    sp.answers = {};
+    edSave();
+    edRenderQuestionnaire();
+  }
+
+  // ── Export ─────────────────────────────────────────────────────────────
+  function edShowExport() {
+    const out = {
+      region: edState.region,
+      generated: new Date().toISOString().slice(0, 10),
+      species: {}
+    };
+    for (const [name, sp] of Object.entries(edState.species)) {
+      out.species[name] = {
+        inat_id: sp.inat_id || null,
+        inat_url: sp.inat_url || null,
+        answers: sp.answers || {}
+      };
+    }
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `arhopala-${(edState.region || 'region').toLowerCase().replace(/\s+/g, '-')}-profiles.json`;
+    a.click();
+  }
+
+  // ── Import ─────────────────────────────────────────────────────────────
+  function edImport() {
+    document.getElementById('ed-import-file').click();
+  }
+  function edHandleImport(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.region) edState.region = data.region;
+        if (data.species) {
+          for (const [name, sp] of Object.entries(data.species)) {
+            edState.species[name] = {
+              inat_id: sp.inat_id || null,
+              inat_name: sp.inat_name || null,
+              inat_url: sp.inat_url || null,
+              answers: sp.answers || {}
+            };
+          }
+        }
+        edSave();
+        edRenderRegion();
+        edRenderSpeciesList();
+        const names = Object.keys(data.species || {});
+        if (names.length) edSelectSp(names[0]);
+        alert(`Imported ${names.length} species for ${data.region || 'unknown region'}.`);
+      } catch(err) {
+        alert('Import failed: invalid JSON file.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  // ── Utilities ──────────────────────────────────────────────────────────
+  function escHtml(s) {
+    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function escAttr(s) { return String(s ?? '').replace(/"/g,'&quot;'); }
+
+  // ── Init ───────────────────────────────────────────────────────────────
+  async function edInit() {
+    edLoad();
+    await edLoadQuestions();
+    edRenderRegion();
+    edRenderSpeciesList();
+    const names = Object.keys(edState.species);
+    if (names.length) edSelectSp(names[0]);
+  }
+
+  edInit();
+  </script>
+</body>
+</html>
