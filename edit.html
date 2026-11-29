@@ -477,7 +477,7 @@
         const answered = sp.answers ? Object.keys(sp.answers).length : 0;
         const cls = n === edCurrentSp ? ' active' : '';
         const shortName = n.replace('Arhopala ', 'A. ');
-        html += `<div class="ed-sp-item${cls}" data-sp-name="${escAttr(n)}" onclick="edSelectSp(${JSON.stringify(n)})">
+        html += `<div class="ed-sp-item${cls}" data-sp-name="${escAttr(n)}">
           <span class="ed-sp-name">${escHtml(shortName)}</span>
           <span class="ed-sp-count" title="${answered} questions answered">${answered} ans</span>
         </div>`;
@@ -558,7 +558,7 @@
       document.getElementById('ed-inat-status').textContent = hits.length ? 'Select a match, or add without iNat link:' : 'No iNaturalist match found — species will be added without a link.';
       const wrap = document.getElementById('ed-inat-results');
       wrap.innerHTML = hits.map(t => `
-        <div class="ed-inat-result-item" onclick="edChooseInat(${t.id}, ${JSON.stringify(t.name)}, this)">
+        <div class="ed-inat-result-item" onclick='edChooseInat(${t.id}, ${JSON.stringify(t.name)}, this)'>
           <div>
             <div class="ed-inat-result-name">${escHtml(t.name)}</div>
             ${t.preferred_common_name ? `<div class="ed-inat-result-id">${escHtml(t.preferred_common_name)}</div>` : ''}
@@ -678,10 +678,10 @@
           ${sp.inat_url
             ? `<a class="ed-inat-link" href="${escAttr(sp.inat_url)}" target="_blank" rel="noopener">iNat ↗</a>`
             : `<span class="ed-inat-link" style="color:var(--text-muted)">No iNat link</span>`}
-          <button class="ed-inat-search-btn" onclick="edRefetchInat(${JSON.stringify(edCurrentSp)})">Search iNat</button>
+          <button class="ed-inat-search-btn" onclick='edRefetchInat(${JSON.stringify(edCurrentSp)})'>Search iNat</button>
           <span id="ed-inat-inline-status" style="font-size:0.72rem;color:var(--text-muted)"></span>
         </div>
-        <button class="ed-delete-sp-btn" onclick="edDeleteSp(${JSON.stringify(edCurrentSp)})">Delete</button>
+        <button class="ed-delete-sp-btn" onclick='edDeleteSp(${JSON.stringify(edCurrentSp)})'>Delete</button>
       </div>
       <div class="ed-progress-wrap">
         <div class="ed-progress-bar"><div class="ed-progress-fill" style="width:${pct}%"></div></div>
@@ -707,10 +707,10 @@
         <div class="ed-q-choices">`;
       q.choices.forEach((label, idx) => {
         const sel = ans === String(idx) ? ' selected' : '';
-        html += `<button class="ed-choice-btn${sel}" onclick="edAnswer(${JSON.stringify(q.id)}, '${idx}')">${escHtml(label)}</button>`;
+        html += `<button class="ed-choice-btn${sel}" onclick='edAnswer(${JSON.stringify(q.id)}, "${idx}")'>${escHtml(label)}</button>`;
       });
       const skipSel = isSkip ? ' selected' : '';
-      html += `<button class="ed-skip-btn${skipSel}" onclick="edAnswer(${JSON.stringify(q.id)}, 'skip')">Skip — not applicable</button>`;
+      html += `<button class="ed-skip-btn${skipSel}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>`;
       html += `</div></div>`;
     });
 
@@ -915,6 +915,11 @@
     await Promise.all([edLoadQuestions(), edLoadMalaysiaPrefill()]);
     edRenderRegion();
     edRenderSpeciesList();
+    // Event delegation for sidebar — avoids inline onclick attribute quoting issues
+    document.getElementById('ed-sp-list').addEventListener('click', e => {
+      const item = e.target.closest('.ed-sp-item');
+      if (item && item.dataset.spName) edSelectSp(item.dataset.spName);
+    });
     edSelectFirstVisible();
   }
 
