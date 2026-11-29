@@ -8,7 +8,8 @@
       "No — hindwing is tailless"
     ],
     "section": "Structure",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_tailed_vein3",
@@ -19,7 +20,10 @@
       "No — tail at vein 2 only (typical position)"
     ],
     "section": "Structure",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_ijanensis_hw_streak",
@@ -30,7 +34,8 @@
       "No — no whitish streak"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_agaba_subapical",
@@ -41,7 +46,8 @@
       "No — subapical area not distinctly paler on both wings"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_tailed_epimuta",
@@ -53,7 +59,10 @@
       "Postdiscal spots in spaces 7, 6 and 5 in echelon, and with their centres more or less in line; the spot in space 6 nearer the spot in space 5 than the end-cell bar"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_epimuta_alitaeus_split",
@@ -64,7 +73,8 @@
       "No — no spot in FW space 11"
     ],
     "section": "Forewing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_tailed_long_dark",
@@ -75,7 +85,10 @@
       "No — basal half of FW space 1b not completely darkened"
     ],
     "section": "FW space 1b",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_tailed_moderate_camdeo",
@@ -86,7 +99,10 @@
       "No — no dark patch present in FW space 1b"
     ],
     "section": "FW space 1b",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_long_tail_length",
@@ -98,7 +114,10 @@
       "Underside sometimes with purple wash; dark patch under FW cell; pointed FW apex, straight termen; smaller (tail ~3.5 mm) — A. corinda"
     ],
     "section": "Colour & upperside",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_long_tail_spot4",
@@ -110,7 +129,10 @@
       "Postdiscal spots in spaces 7, 6 and 5 in echelon, and with their centres more or less in line; the spot in space 6 nearer the spot in space 5 than the end-cell bar"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_ganesa_basal_s11",
@@ -124,7 +146,8 @@
     "applicable_groups": [
       "cleander",
       "ganesa"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_tailed_cell_silver",
@@ -135,7 +158,10 @@
       "No — no silver outlines"
     ],
     "section": "Structure",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_camdeo_sub",
@@ -150,7 +176,8 @@
     "section": "Group characters",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_tailed_anthelus",
@@ -161,7 +188,10 @@
       "No"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_tailed_macular",
@@ -172,7 +202,10 @@
       "No — markings form more continuous bands"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_alesia_ground_colour",
@@ -183,7 +216,8 @@
       "No — typical hair-brown underside; spots solid, darker than the ground colour"
     ],
     "section": "Colour & upperside",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_alaconia_wedge_tailed",
@@ -194,7 +228,10 @@
       "No — HW spaces 4–5 submarginal spots not wedge-shaped, or postdiscal spots not thickly pale-bordered"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_tailed_alitaeus",
@@ -205,7 +242,10 @@
       "No — no spot in FW space 11"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_tailed_cleander",
@@ -216,7 +256,10 @@
       "No — anal angle plain or rounded; no tornal lobe (bulge) at all"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_cleander_sub",
@@ -229,7 +272,8 @@
     "section": "Group characters",
     "applicable_groups": [
       "cleander"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_tailed_agrata",
@@ -241,7 +285,10 @@
       "Neither of these"
     ],
     "section": "Spot shape",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_tailed_spot_arrangement",
@@ -257,7 +304,10 @@
       "HW postdiscal band completely dislocated at vein 2; FW postdiscal spots 4, 5, and 6 in line (spot 4 not shifted distad); no spot in FW space 11 (cleander group)"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_tailed_agelastus_check",
@@ -268,7 +318,10 @@
       "Spot 6 outwardly concave ⌣ or sinuous ∿, positioned below spot 7 (in the normal row, not displaced); inner submarginal spots in HW spaces 4–5 notably enlarged and darkened"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_tailed_barami_alesia",
@@ -279,7 +332,10 @@
       "No — smaller"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_tailed_aurea_check",
@@ -290,7 +346,10 @@
       "No — HW cell not considerably longer than half the wing"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_amphimuta_sub",
@@ -305,7 +364,8 @@
     "section": "HW spot series",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amphimuta_dislocated_split",
@@ -319,7 +379,8 @@
     "section": "HW spot series",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amphimuta_fw_spaces",
@@ -332,7 +393,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_tailless_fulla",
@@ -344,7 +406,10 @@
       "No — postdiscal spots distinct; typical markings present"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_inornata",
@@ -355,7 +420,10 @@
       "No"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_perimuta",
@@ -366,7 +434,10 @@
       "No — HW discal area not prominently yellowish; markings well-defined"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_hypomuta",
@@ -377,7 +448,10 @@
       "No"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_hypomuta_camdeo_check",
@@ -388,7 +462,10 @@
       "Yes — crimson-brown with white striae and FW space-1b dark patch (myrzala subgroup)"
     ],
     "section": "FW space 1b",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_agesias",
@@ -399,7 +476,10 @@
       "No"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_alaconia_wedge_tailless",
@@ -411,7 +491,10 @@
       "Yes — submarginal spots wedge-shaped (∧) and brown in spaces 2, 3, 4, 5"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_epimuta",
@@ -424,7 +507,10 @@
       "Spot 6 touching or overlapping the end-cell bar; or spots 5, 6 and 7 widely out of line / displaced"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_epimuta_vein2",
@@ -435,7 +521,10 @@
       "Completely dislocated — band splits into two entirely separate portions at vein 2"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_vein2_rama_check",
@@ -446,7 +535,14 @@
       "No — spot 6 not sinuous/concave, or no FW costal spot in space 10"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ],
+    "concept": "spot6_sinuous",
+    "conceptPeers": [
+      "q_tailless_rama"
+    ]
   },
   {
     "id": "q_tailless_epimuta_tornal",
@@ -457,7 +553,10 @@
       "Yes — green tornal scales present"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_epimuta_midway",
@@ -469,7 +568,10 @@
       "Not displaced / Slightly displaced — spot 6 roughly level with spot 5, or only minimally shifted inward; spots 5, 6 and 7 broadly in line"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_agelastus_check",
@@ -480,7 +582,10 @@
       "No — FW postdiscal band dislocated or broken"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_agelastus_vs_muta",
@@ -493,7 +598,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "agelastus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_tailless_not_slightly_check",
@@ -504,7 +610,10 @@
       "No — HW postdiscal band continuous or not clearly separated at vein 2"
     ],
     "section": "Hindwing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_camdeo",
@@ -515,7 +624,10 @@
       "No — no dark patch present in FW space 1b"
     ],
     "section": "FW space 1b",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_band_early",
@@ -526,7 +638,10 @@
       "No — FW postdiscal band complete (or only partially dislocated at vein 4)"
     ],
     "section": "FW space 1b",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ]
   },
   {
     "id": "q_tailless_echelon",
@@ -537,7 +652,14 @@
       "No — spots not in echelon"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ],
+    "concept": "echelon_check",
+    "conceptPeers": [
+      "q_echelon_sep_check"
+    ]
   },
   {
     "id": "q_tailless_rama",
@@ -548,7 +670,14 @@
       "No"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ],
+    "concept": "spot6_sinuous",
+    "conceptPeers": [
+      "q_tailless_vein2_rama_check"
+    ]
   },
   {
     "id": "q_agesilaus_s1",
@@ -561,7 +690,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_agrata_ace_s1",
@@ -575,7 +705,8 @@
     "applicable_groups": [
       "alitaeus",
       "agrata"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_tailed_spot4_outofline",
@@ -586,7 +717,10 @@
       "No — underside spots not uniformly narrow rectangular (eumolphus group, rounded or acute apex)"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_eumolphus_vs_alea",
@@ -599,7 +733,8 @@
     "section": "Group characters",
     "applicable_groups": [
       "eumolphus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_rama_eumolphus_gate",
@@ -613,7 +748,8 @@
     "applicable_groups": [
       "eumolphus",
       "rama"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_corinda_hw_cell_length",
@@ -626,7 +762,8 @@
     "section": "Structure",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_abseus_species",
@@ -639,7 +776,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "abseus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_aedias_spot4",
@@ -650,7 +788,8 @@
       "No — FW spot 4 in line with spots 5 and 6"
     ],
     "section": "Forewing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_agelastus_s1",
@@ -663,7 +802,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "agelastus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_agelastus_s3",
@@ -676,7 +816,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "agelastus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_agelastus_s4",
@@ -689,7 +830,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "agelastus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_agelastus_s5",
@@ -702,7 +844,8 @@
     "section": "Spot shape",
     "applicable_groups": [
       "agelastus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_agelastus_s6",
@@ -715,7 +858,8 @@
     "section": "Spot shape",
     "applicable_groups": [
       "agelastus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_agesias_s1",
@@ -728,7 +872,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "agesias"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_agesias_s2",
@@ -741,7 +886,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "agesias"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alitaeus_s1",
@@ -754,7 +900,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alitaeus_s1_tail",
@@ -767,7 +914,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alitaeus_s1_color",
@@ -780,7 +928,8 @@
     "section": "Colour & upperside",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alitaeus_s1_marks",
@@ -793,7 +942,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alitaeus_s2_color",
@@ -807,7 +957,8 @@
     "section": "Colour & upperside",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alitaeus_s2_term",
@@ -820,7 +971,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_elopura_arianaga_size",
@@ -831,7 +983,8 @@
       "21.0–22.0 mm — larger"
     ],
     "section": "Size & location",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_alitaeus_s2_sp6",
@@ -844,7 +997,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_s2",
@@ -857,7 +1011,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_s3",
@@ -870,7 +1025,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_s4",
@@ -883,7 +1039,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_broad",
@@ -896,7 +1053,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_s5",
@@ -909,7 +1067,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_cilia_spot1a",
@@ -923,7 +1082,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_s6",
@@ -936,7 +1096,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_s7",
@@ -950,7 +1111,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_s7_cd",
@@ -963,7 +1125,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_geo",
@@ -976,7 +1139,8 @@
     "section": "Size & location",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_colour",
@@ -989,7 +1153,8 @@
     "section": "Colour & upperside",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_bor3",
@@ -1002,7 +1167,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_amph_bor2",
@@ -1016,7 +1182,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_muta_size",
@@ -1029,7 +1196,8 @@
     "section": "Size & location",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_muta_s1",
@@ -1042,7 +1210,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_muta_s2",
@@ -1055,7 +1224,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_perimuta_s1",
@@ -1068,7 +1238,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_perimuta_s2",
@@ -1081,7 +1252,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_kurzi_metamuta_check",
@@ -1094,7 +1266,8 @@
     "section": "HW spot series",
     "applicable_groups": [
       "amphimuta"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_anthelus_s1",
@@ -1107,7 +1280,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "anthelus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_aurea_s1",
@@ -1120,7 +1294,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_aurea_purple",
@@ -1133,7 +1308,8 @@
     "section": "Colour & upperside",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_aurea_brown",
@@ -1146,7 +1322,8 @@
     "section": "Colour & upperside",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_aurea_brown2",
@@ -1159,7 +1336,8 @@
     "section": "Colour & upperside",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_c1",
@@ -1172,7 +1350,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_c2",
@@ -1185,7 +1364,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_c3",
@@ -1198,7 +1378,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_incomplete",
@@ -1211,7 +1392,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_belphoebe_cell_spots_check",
@@ -1225,7 +1407,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_c4",
@@ -1238,7 +1421,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_short_tail",
@@ -1251,7 +1435,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_c5",
@@ -1264,7 +1449,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_c6",
@@ -1277,7 +1463,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_m1",
@@ -1290,7 +1477,8 @@
     "section": "Spot shape",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_centaurus_amantes",
@@ -1303,7 +1491,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "centaurus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_centaurus_costal10",
@@ -1316,7 +1505,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "centaurus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_centaurus_s1",
@@ -1329,7 +1519,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "centaurus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_cleander_s1",
@@ -1342,7 +1533,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "cleander"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_cleander_s2",
@@ -1355,7 +1547,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "cleander"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_cleander_s3",
@@ -1368,7 +1561,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "cleander"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_s1",
@@ -1382,7 +1576,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_s2",
@@ -1396,7 +1591,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_s3",
@@ -1410,7 +1606,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_s4",
@@ -1424,7 +1621,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_phanda_check",
@@ -1438,7 +1636,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_s5",
@@ -1452,7 +1651,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_s6",
@@ -1466,7 +1666,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_fw_space10",
@@ -1480,7 +1681,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_s7",
@@ -1494,7 +1696,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_alea_glist",
@@ -1508,7 +1711,8 @@
     "applicable_groups": [
       "cleander",
       "alea"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_democritus_s1",
@@ -1521,7 +1725,8 @@
     "section": "Spot shape",
     "applicable_groups": [
       "alitaeus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_epimuta_s1",
@@ -1532,7 +1737,8 @@
       "No tail — hindwing untailed"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_epimuta_s2",
@@ -1543,7 +1749,8 @@
       "Markings darker and more clearly defined"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_eumolphus_spot6_shape",
@@ -1556,7 +1763,8 @@
     "section": "Spot shape",
     "applicable_groups": [
       "eumolphus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_eumolphus_s1",
@@ -1569,7 +1777,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "eumolphus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_eumolphus_blue",
@@ -1582,7 +1791,8 @@
     "section": "Colour & upperside",
     "applicable_groups": [
       "eumolphus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_eumolphus_green",
@@ -1595,7 +1805,8 @@
     "section": "Colour & upperside",
     "applicable_groups": [
       "eumolphus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_eumolphus_rounded",
@@ -1609,7 +1820,8 @@
     "section": "Colour & upperside",
     "applicable_groups": [
       "eumolphus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_eumolphus_acute",
@@ -1622,7 +1834,8 @@
     "section": "Wing shape",
     "applicable_groups": [
       "eumolphus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_ganesa_s7_gap",
@@ -1636,7 +1849,8 @@
     "applicable_groups": [
       "cleander",
       "ganesa"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_ganesa_s1",
@@ -1650,7 +1864,8 @@
     "applicable_groups": [
       "cleander",
       "ganesa"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_ganesa_no_green",
@@ -1664,7 +1879,8 @@
     "applicable_groups": [
       "cleander",
       "ganesa"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_ganesa_with_green",
@@ -1678,7 +1894,8 @@
     "applicable_groups": [
       "cleander",
       "ganesa"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_rama_s1",
@@ -1692,7 +1909,8 @@
     "applicable_groups": [
       "eumolphus",
       "rama"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_rama_s2",
@@ -1706,7 +1924,8 @@
     "applicable_groups": [
       "eumolphus",
       "rama"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_tailed_corinda_apex",
@@ -1717,7 +1936,10 @@
       "No — HW spot 6 concave or not overlapping the bar in this way, or a FW space 10 costal spot is present"
     ],
     "section": "Spot shape",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_corinda_tail_check",
@@ -1730,7 +1952,8 @@
     "section": "Group characters",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_corinda_cell_gate_apex",
@@ -1743,7 +1966,8 @@
     "section": "Group characters",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_long_tail_echelon_check",
@@ -1754,7 +1978,10 @@
       "No — no dark patch present in FW space 1b"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_eumolphus_spot6_group",
@@ -1767,7 +1994,8 @@
     "section": "Spot shape",
     "applicable_groups": [
       "eumolphus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_acta_vs_tameanga",
@@ -1778,7 +2006,8 @@
       "No — FW apex acute; termen straight or slightly concave"
     ],
     "section": "Wing shape",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_agelastus_spot3_align",
@@ -1791,7 +2020,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "agelastus"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_echelon_oenea_check",
@@ -1802,7 +2032,8 @@
       "No — wing shape or spot shape does not match this combination"
     ],
     "section": "Wing shape",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_delta_fw_band",
@@ -1813,7 +2044,8 @@
       "No — FW band not dislocated at vein 4; or spot 6 displaced midway toward the end-cell bar (wider echelon)"
     ],
     "section": "Forewing",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_camdeo_c5_size",
@@ -1826,7 +2058,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_cleander_syndrome",
@@ -1839,7 +2072,8 @@
     "section": "Forewing",
     "applicable_groups": [
       "cleander"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_myrzala_spot7",
@@ -1852,7 +2086,8 @@
     "section": "Hindwing",
     "applicable_groups": [
       "camdeo"
-    ]
+    ],
+    "applicable_tails": []
   },
   {
     "id": "q_tailed_hw_band_partial_vein2",
@@ -1863,7 +2098,10 @@
       "Partially dislocated — band is shifted but the two portions remain connected at vein 2"
     ],
     "section": "Structure",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_agaba_eumolphus_exit",
@@ -1874,7 +2112,8 @@
       "No — subapical not distinctly paler or whitish-irrorated on both wings"
     ],
     "section": "Group characters",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_fully_sep_echelon",
@@ -1885,7 +2124,8 @@
       "No — basal cell spot present on FW underside"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   },
   {
     "id": "q_echelon_sep_check",
@@ -1896,7 +2136,12 @@
       "No — spots not in echelon"
     ],
     "section": "HW spot series",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": [],
+    "concept": "echelon_check",
+    "conceptPeers": [
+      "q_tailless_echelon"
+    ]
   },
   {
     "id": "q_norda_border",
@@ -1907,6 +2152,7 @@
       "No — forewing border narrow (thread-like or ≤0.5 mm at tornus)"
     ],
     "section": "Wing shape",
-    "applicable_groups": []
+    "applicable_groups": [],
+    "applicable_tails": []
   }
 ]

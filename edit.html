@@ -268,6 +268,58 @@
     .ed-export-btn:hover { opacity: 0.85; }
     .ed-export-note { font-size: 0.78rem; color: var(--text-muted); }
 
+    /* ── Malaysia path section ── */
+    .ed-malaysia-section {
+      margin-bottom: 0.8rem; border: 1px solid #c8a830; border-radius: 8px; overflow: hidden;
+      background: #fffcf0;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ed-malaysia-section { background: #1a1500; border-color: #6a5000; }
+    }
+    .ed-malaysia-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.5rem 0.75rem; cursor: pointer; list-style: none;
+      background: #fff8e0; user-select: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ed-malaysia-header { background: #251c00; }
+    }
+    .ed-malaysia-header::-webkit-details-marker { display: none; }
+    .ed-malaysia-title { font-size: 0.78rem; font-weight: 700; color: #7a5a0a; }
+    @media (prefers-color-scheme: dark) {
+      .ed-malaysia-title { color: #e8c860; }
+    }
+    .ed-malaysia-meta { font-size: 0.72rem; color: #9a7a2a; display: flex; gap: 0.5rem; align-items: center; }
+    @media (prefers-color-scheme: dark) {
+      .ed-malaysia-meta { color: #c0a040; }
+    }
+    .ed-malaysia-answered { color: var(--primary); font-weight: 600; }
+    details.ed-malaysia-section[open] .ed-malaysia-arrow { transform: rotate(90deg); }
+    .ed-malaysia-arrow { font-size: 0.65rem; color: var(--text-muted); margin-left: 0.3rem; transition: transform 0.15s; }
+    .ed-malaysia-body { padding: 0.5rem 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    details.ed-malaysia-section[open] > .ed-malaysia-header { border-bottom: 1px solid #c8a83066; }
+    .ed-malaysia-badge {
+      display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.68rem;
+      background: #e8c850; color: #3a2a00; border-radius: 999px; padding: 0.05rem 0.4rem;
+      font-weight: 700; margin-left: 0.4rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ed-malaysia-badge { background: #5a4800; color: #f8e070; }
+    }
+    .ed-q-card.ml-path .ed-malaysia-badge { display: inline-flex; }
+
+    /* ── Tail filter ── */
+    .ed-q-card.tail-hidden { display: none; }
+    .ed-tail-status {
+      font-size: 0.72rem; color: var(--text-muted);
+      background: var(--surface-tint); border: 1px solid var(--border);
+      border-radius: 5px; padding: 0.2rem 0.5rem; display: inline-block; margin-left: 0.4rem;
+    }
+    .ed-tail-hidden-note {
+      font-size: 0.72rem; color: var(--text-muted); padding: 0.1rem 0;
+      font-style: italic;
+    }
+
     /* ── Malaysia prefill banner ── */
     .ed-prefill-banner {
       background: #fff8e6; border: 1px solid #e8d070;
@@ -736,17 +788,82 @@
     });
 
     const spGroups = [sp.group, sp.subgroup].filter(Boolean).map(g => g.toLowerCase());
-    let restrictedCount = 0;
 
+    // Tail status: 0=tailed, 1=tailless, undefined=unknown
+    const tailAns = sp.answers['q_tail'];
+    const tailStatus = tailAns === '0' ? 'tailed' : tailAns === '1' ? 'tailless' : null;
+
+    // Malaysia path question IDs in canonical order
+    const mlKey = sp._malaysia_prefill;
+    const mlAnswers = mlKey ? (edMalaysiaPrefill[mlKey] || {}) : {};
+    const mlIds = mlKey ? Object.keys(mlAnswers) : [];
+    const mlIdSet = new Set(mlIds);
+
+    // Helper: build a question card HTML
+    function buildCard(q, idx, inMalaysiaSection) {
+      const ans = sp.answers[q.id];
+      const isSkip = ans === 'skip';
+      const qGroups = (q.applicable_groups || []);
+      const isGroupRestricted = qGroups.length > 0 && spGroups.length > 0 && !qGroups.some(g => spGroups.includes(g));
+      const qTails = (q.applicable_tails || []);
+      const isTailHidden = qTails.length > 0 && tailStatus !== null && !qTails.includes(tailStatus);
+      let cardCls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
+      if (isGroupRestricted) cardCls += ' restricted';
+      if (isTailHidden) cardCls += ' tail-hidden';
+      if (inMalaysiaSection) cardCls += ' ml-path';
+      const mlBadge = inMalaysiaSection ? '' : (mlIdSet.has(q.id) ? '' : '');
+      let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr(q.question.toLowerCase())}">
+        <div class="ed-q-text"><span class="ed-q-num">Q${idx + 1}</span> ${renderMarkdown(q.question)}</div>
+        ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
+        <div class="ed-q-choices">`;
+      q.choices.forEach((label, ci) => {
+        const sel = ans === String(ci) ? ' selected' : '';
+        h += `<button class="ed-choice-btn${sel}" onclick='edAnswer(${JSON.stringify(q.id)}, "${ci}")'>${escHtml(label)}</button>`;
+      });
+      const skipSel = isSkip ? ' selected' : '';
+      h += `<button class="ed-skip-btn${skipSel}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>`;
+      h += `</div></div>`;
+      return h;
+    }
+
+    // ── Malaysia path section (shown before anatomical sections) ──
+    if (mlIds.length > 0) {
+      const mlQuestions = mlIds.map(id => {
+        const idx = edQuestions.findIndex(x => x.id === id);
+        return idx >= 0 ? { q: edQuestions[idx], idx } : null;
+      }).filter(Boolean);
+      const mlAns = mlQuestions.filter(({ q }) => sp.answers[q.id] !== undefined).length;
+      const mlTotal = mlQuestions.length;
+      html += `<details class="ed-malaysia-section" id="sec-malaysia" open>
+        <summary class="ed-malaysia-header">
+          <span class="ed-malaysia-title">🇲🇾 Malaysia match path <span style="font-weight:400;font-size:0.72rem;opacity:0.75">(${escHtml(mlKey)})</span></span>
+          <span class="ed-malaysia-meta">
+            ${mlAns > 0 ? `<span class="ed-malaysia-answered">${mlAns}/${mlTotal}</span>` : `<span>${mlTotal}</span>`}
+            <span class="ed-malaysia-arrow">▶</span>
+          </span>
+        </summary>
+        <div class="ed-malaysia-body">`;
+      mlQuestions.forEach(({ q, idx }) => {
+        html += buildCard(q, idx, true);
+      });
+      html += `</div></details>`;
+    }
+
+    // ── Anatomical sections (skip questions already in Malaysia path section) ──
+    let restrictedCount = 0;
     SECTION_ORDER.forEach(sec => {
       if (!sections[sec]) return;
-      const items = sections[sec];
-      const secAnswered = items.filter(({ q }) => sp.answers[q.id] !== undefined).length;
-      // Count visible (non-restricted) unanswered questions to decide open/close
+      const items = sections[sec].filter(({ q }) => !mlIdSet.has(q.id));
+      if (!items.length) return;
       const visibleItems = items.filter(({ q }) => {
         const qg = q.applicable_groups || [];
-        return qg.length === 0 || spGroups.length === 0 || qg.some(g => spGroups.includes(g));
+        const qt = q.applicable_tails || [];
+        const groupOk = qg.length === 0 || spGroups.length === 0 || qg.some(g => spGroups.includes(g));
+        const tailOk = qt.length === 0 || tailStatus === null || qt.includes(tailStatus);
+        return groupOk && tailOk;
       });
+      if (!visibleItems.length) return; // whole section hidden by filters
+      const secAnswered = visibleItems.filter(({ q }) => sp.answers[q.id] !== undefined).length;
       const hasUnanswered = visibleItems.some(({ q }) => sp.answers[q.id] === undefined);
       const visibleCount = visibleItems.length;
       html += `<details class="ed-section" id="sec-${escAttr(sec)}"${hasUnanswered ? ' open' : ''}>
@@ -759,25 +876,10 @@
         </summary>
         <div class="ed-section-body">`;
       items.forEach(({ q, idx }) => {
-        const ans = sp.answers[q.id];
-        const isSkip = ans === 'skip';
-        // Group restriction: hide if question requires a group the species isn't in
+        html += buildCard(q, idx, false);
         const qGroups = (q.applicable_groups || []);
-        const isRestricted = qGroups.length > 0 && spGroups.length > 0 && !qGroups.some(g => spGroups.includes(g));
-        let cardCls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
-        if (isRestricted) cardCls += ' restricted';
-        if (isRestricted) restrictedCount++;
-        html += `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr(q.question.toLowerCase())}">
-          <div class="ed-q-text"><span class="ed-q-num">Q${idx + 1}</span> ${renderMarkdown(q.question)}</div>
-          ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
-          <div class="ed-q-choices">`;
-        q.choices.forEach((label, ci) => {
-          const sel = ans === String(ci) ? ' selected' : '';
-          html += `<button class="ed-choice-btn${sel}" onclick='edAnswer(${JSON.stringify(q.id)}, "${ci}")'>${escHtml(label)}</button>`;
-        });
-        const skipSel = isSkip ? ' selected' : '';
-        html += `<button class="ed-skip-btn${skipSel}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>`;
-        html += `</div></div>`;
+        const isGroupRestricted = qGroups.length > 0 && spGroups.length > 0 && !qGroups.some(g => spGroups.includes(g));
+        if (isGroupRestricted) restrictedCount++;
       });
       if (restrictedCount > 0) {
         const rc = restrictedCount;
@@ -805,18 +907,54 @@
     } else {
       sp.answers[qid] = val;
     }
+    // Concept dedup: propagate to peer questions (same choices, same index)
+    const qDef = edQuestions.find(x => x.id === qid);
+    if (qDef && qDef.conceptPeers) {
+      qDef.conceptPeers.forEach(peerId => {
+        if (sp.answers[qid] === undefined) {
+          delete sp.answers[peerId];
+        } else {
+          sp.answers[peerId] = sp.answers[qid];
+        }
+      });
+    }
     edSave();
-    // Update just the card
-    const card = document.getElementById(`card-${qid}`);
-    if (card) {
-      const ans = sp.answers[qid];
-      card.className = 'ed-q-card' + (ans === undefined ? '' : ans === 'skip' ? ' skipped' : ' answered');
+    // Re-render fully when q_tail changes (tail filter changes which cards are visible)
+    if (qid === 'q_tail') { edRenderQuestionnaire(); return; }
+    // Update just the card(s) — primary qid plus any concept peers
+    const idsToUpdate = [qid, ...(qDef && qDef.conceptPeers ? qDef.conceptPeers : [])];
+    idsToUpdate.forEach(id => {
+      const card = document.getElementById(`card-${id}`);
+      if (!card) return;
+      const ans = sp.answers[id];
+      // Preserve tail-hidden / restricted / ml-path classes
+      const extraCls = [...card.classList].filter(c => c === 'tail-hidden' || c === 'restricted' || c === 'ml-path');
+      card.className = 'ed-q-card' + (ans === undefined ? '' : ans === 'skip' ? ' skipped' : ' answered')
+        + (extraCls.length ? ' ' + extraCls.join(' ') : '');
       card.querySelectorAll('.ed-choice-btn').forEach((btn, i) => {
         btn.classList.toggle('selected', ans === String(i));
       });
       const skipBtn = card.querySelector('.ed-skip-btn');
       if (skipBtn) skipBtn.classList.toggle('selected', ans === 'skip');
-    }
+      // Update section counter for this card's section
+      const sec = card.closest('.ed-section, .ed-malaysia-section');
+      if (sec) {
+        const cards = [...sec.querySelectorAll('.ed-q-card')];
+        const visibleCards = cards.filter(c =>
+          !c.classList.contains('restricted') && !c.classList.contains('tail-hidden'));
+        const secAns = visibleCards.filter(c =>
+          c.classList.contains('answered') || c.classList.contains('skipped')).length;
+        const isMl = sec.classList.contains('ed-malaysia-section');
+        const metaSel = isMl ? '.ed-malaysia-answered, .ed-malaysia-meta span:first-child'
+                              : '.ed-section-answered, .ed-section-meta span:first-child';
+        const meta = sec.querySelector(metaSel);
+        if (meta) {
+          const cls = isMl ? 'ed-malaysia-answered' : 'ed-section-answered';
+          if (secAns > 0) { meta.className = cls; meta.textContent = secAns + '/' + visibleCards.length; }
+          else { meta.className = ''; meta.textContent = visibleCards.length; }
+        }
+      }
+    });
     // Update progress bar
     const answered = Object.keys(sp.answers).length;
     const pct = Math.round(answered / edQuestions.length * 100);
@@ -824,33 +962,13 @@
     if (fill) fill.style.width = pct + '%';
     const prog = document.querySelector('.ed-progress-wrap span');
     if (prog) prog.textContent = `${answered} / ${edQuestions.length} answered`;
-    // Update sidebar count badge in-place (no full re-render — avoids resetting sidebar scroll)
+    // Update sidebar count badge in-place
     document.querySelectorAll('.ed-sp-item').forEach(el => {
       if (el.dataset.spName === edCurrentSp) {
         const badge = el.querySelector('.ed-sp-count');
         if (badge) { badge.textContent = `${answered} ans`; badge.title = `${answered} questions answered`; }
       }
     });
-    // Update section counter badge
-    const card2 = document.getElementById('card-' + qid);
-    if (card2) {
-      const sec = card2.closest('.ed-section');
-      if (sec) {
-        const cards = [...sec.querySelectorAll('.ed-q-card')];
-        const visibleCards = cards.filter(c => !c.classList.contains('restricted'));
-        const secAns = visibleCards.filter(c => c.classList.contains('answered') || c.classList.contains('skipped')).length;
-        const meta = sec.querySelector('.ed-section-answered') || sec.querySelector('.ed-section-meta span:first-child');
-        if (meta) {
-          if (secAns > 0) {
-            meta.className = 'ed-section-answered';
-            meta.textContent = secAns + '/' + visibleCards.length;
-          } else {
-            meta.className = '';
-            meta.textContent = visibleCards.length;
-          }
-        }
-      }
-    }
   }
 
   // ── Search / filter ───────────────────────────────────────────────────
@@ -858,19 +976,20 @@
     const q = (term || '').toLowerCase().trim();
     document.querySelectorAll('.ed-q-card').forEach(card => {
       const match = !q || (card.dataset.qText || '').includes(q);
-      card.style.display = match ? '' : 'none';
+      // Respect tail-hidden and restricted — search can't surface these
+      card.style.display = (match && !card.classList.contains('tail-hidden')) ? '' : 'none';
     });
-    // Auto-open sections that have visible matches, collapse empty ones
-    document.querySelectorAll('.ed-section').forEach(sec => {
+    // Auto-open sections that have visible matches
+    document.querySelectorAll('.ed-section, .ed-malaysia-section').forEach(sec => {
       const visible = [...sec.querySelectorAll('.ed-q-card')].filter(c => c.style.display !== 'none');
       if (q) {
         sec.open = visible.length > 0;
         sec.style.display = visible.length > 0 ? '' : 'none';
       } else {
         sec.style.display = '';
-        // restore default open state: open if has unanswered
-        const hasUnanswered = [...sec.querySelectorAll('.ed-q-card')].some(c => !c.classList.contains('answered') && !c.classList.contains('skipped'));
-        sec.open = hasUnanswered;
+        const hasUnanswered = [...sec.querySelectorAll('.ed-q-card')].some(c =>
+          !c.classList.contains('answered') && !c.classList.contains('skipped') && !c.classList.contains('tail-hidden'));
+        sec.open = hasUnanswered || sec.classList.contains('ed-malaysia-section');
       }
     });
   }
