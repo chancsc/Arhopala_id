@@ -156,6 +156,23 @@
     }
     .ed-progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s; }
 
+    /* ── Search bar ── */
+    .ed-search-wrap { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 0.5rem 0 0.4rem; border-bottom: 1px solid var(--border); margin-bottom: 0.6rem; }
+    .ed-search-input { width: 100%; box-sizing: border-box; padding: 0.45rem 0.7rem; font-size: 0.82rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); }
+    .ed-search-input:focus { outline: none; border-color: var(--primary); }
+    .ed-search-clear { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1rem; padding: 0 0.2rem; display: none; }
+    .ed-search-wrap { position: relative; }
+    /* ── Sections ── */
+    .ed-section { margin-bottom: 0.5rem; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .ed-section[open] > .ed-section-header { border-bottom: 1px solid var(--border); }
+    .ed-section-header { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0.75rem; cursor: pointer; list-style: none; background: var(--surface); user-select: none; }
+    .ed-section-header::-webkit-details-marker { display: none; }
+    .ed-section-title { font-size: 0.78rem; font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+    .ed-section-meta { font-size: 0.72rem; color: var(--text-muted); display: flex; gap: 0.5rem; align-items: center; }
+    .ed-section-answered { color: var(--primary); font-weight: 600; }
+    .ed-section-arrow { font-size: 0.65rem; color: var(--text-muted); margin-left: 0.3rem; transition: transform 0.15s; }
+    details.ed-section[open] .ed-section-arrow { transform: rotate(90deg); }
+    .ed-section-body { padding: 0.5rem 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
     /* ── Question cards ── */
     .ed-q-card {
       border: 1px solid var(--border); border-radius: 8px;
@@ -506,6 +523,9 @@
         edSave();
       }
     }
+    // Clear search filter when switching species
+    const searchEl = document.getElementById('ed-search');
+    if (searchEl) searchEl.value = '';
     edRenderQuestionnaire();
     // Scroll questionnaire into view — needed on mobile (even in desktop mode) where the
     // right panel may be off-screen after the user has zoomed into the sidebar
@@ -694,24 +714,53 @@
         <span>Answers pre-filled from the <strong>Malaysia</strong> data for <em>${escHtml(sp._malaysia_prefill)}</em>. Review each answer — the Sulawesi subspecies may differ.</span>
         <button class="ed-prefill-clear-btn" onclick="edClearPrefill()">Clear prefill</button>
       </div>` : ''}
+      <div class="ed-search-wrap">
+        <input class="ed-search-input" id="ed-search" type="search" placeholder="Search questions…" oninput="edFilterQuestions(this.value)" autocomplete="off">
+      </div>
       <div id="ed-cards">
     `;
 
+    // Group questions by section
+    const SECTION_ORDER = ['Structure','HW spot series','FW space 1b','Forewing','Hindwing',
+      'Spot shape','Colour & upperside','Wing shape','Size & location','Group characters'];
+    const sections = {};
     edQuestions.forEach((q, idx) => {
-      const ans = sp.answers[q.id];
-      const isSkip = ans === 'skip';
-      const cardCls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
-      html += `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}">
-        <div class="ed-q-text"><span class="ed-q-num">Q${idx + 1}</span> ${escHtml(q.question)}</div>
-        ${q.hint ? `<div class="ed-q-hint">${escHtml(q.hint)}</div>` : ''}
-        <div class="ed-q-choices">`;
-      q.choices.forEach((label, idx) => {
-        const sel = ans === String(idx) ? ' selected' : '';
-        html += `<button class="ed-choice-btn${sel}" onclick='edAnswer(${JSON.stringify(q.id)}, "${idx}")'>${escHtml(label)}</button>`;
+      const sec = q.section || 'Group characters';
+      if (!sections[sec]) sections[sec] = [];
+      sections[sec].push({ q, idx });
+    });
+
+    SECTION_ORDER.forEach(sec => {
+      if (!sections[sec]) return;
+      const items = sections[sec];
+      const secAnswered = items.filter(({ q }) => sp.answers[q.id] !== undefined).length;
+      const hasUnanswered = secAnswered < items.length;
+      html += `<details class="ed-section" id="sec-${escAttr(sec)}"${hasUnanswered ? ' open' : ''}>
+        <summary class="ed-section-header">
+          <span class="ed-section-title">${escHtml(sec)}</span>
+          <span class="ed-section-meta">
+            ${secAnswered > 0 ? `<span class="ed-section-answered">${secAnswered}/${items.length}</span>` : `<span>${items.length}</span>`}
+            <span class="ed-section-arrow">▶</span>
+          </span>
+        </summary>
+        <div class="ed-section-body">`;
+      items.forEach(({ q, idx }) => {
+        const ans = sp.answers[q.id];
+        const isSkip = ans === 'skip';
+        const cardCls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
+        html += `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr(q.question.toLowerCase())}">
+          <div class="ed-q-text"><span class="ed-q-num">Q${idx + 1}</span> ${escHtml(q.question)}</div>
+          ${q.hint ? `<div class="ed-q-hint">${escHtml(q.hint)}</div>` : ''}
+          <div class="ed-q-choices">`;
+        q.choices.forEach((label, ci) => {
+          const sel = ans === String(ci) ? ' selected' : '';
+          html += `<button class="ed-choice-btn${sel}" onclick='edAnswer(${JSON.stringify(q.id)}, "${ci}")'>${escHtml(label)}</button>`;
+        });
+        const skipSel = isSkip ? ' selected' : '';
+        html += `<button class="ed-skip-btn${skipSel}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>`;
+        html += `</div></div>`;
       });
-      const skipSel = isSkip ? ' selected' : '';
-      html += `<button class="ed-skip-btn${skipSel}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>`;
-      html += `</div></div>`;
+      html += `</div></details>`;
     });
 
     html += `</div>
@@ -756,6 +805,47 @@
       if (el.dataset.spName === edCurrentSp) {
         const badge = el.querySelector('.ed-sp-count');
         if (badge) { badge.textContent = `${answered} ans`; badge.title = `${answered} questions answered`; }
+      }
+    });
+    // Update section counter badge
+    const card2 = document.getElementById('card-' + qid);
+    if (card2) {
+      const sec = card2.closest('.ed-section');
+      if (sec) {
+        const cards = [...sec.querySelectorAll('.ed-q-card')];
+        const secAns = cards.filter(c => c.classList.contains('answered') || c.classList.contains('skipped')).length;
+        const meta = sec.querySelector('.ed-section-answered') || sec.querySelector('.ed-section-meta span:first-child');
+        if (meta) {
+          if (secAns > 0) {
+            meta.className = 'ed-section-answered';
+            meta.textContent = secAns + '/' + cards.length;
+          } else {
+            meta.className = '';
+            meta.textContent = cards.length;
+          }
+        }
+      }
+    }
+  }
+
+  // ── Search / filter ───────────────────────────────────────────────────
+  function edFilterQuestions(term) {
+    const q = (term || '').toLowerCase().trim();
+    document.querySelectorAll('.ed-q-card').forEach(card => {
+      const match = !q || (card.dataset.qText || '').includes(q);
+      card.style.display = match ? '' : 'none';
+    });
+    // Auto-open sections that have visible matches, collapse empty ones
+    document.querySelectorAll('.ed-section').forEach(sec => {
+      const visible = [...sec.querySelectorAll('.ed-q-card')].filter(c => c.style.display !== 'none');
+      if (q) {
+        sec.open = visible.length > 0;
+        sec.style.display = visible.length > 0 ? '' : 'none';
+      } else {
+        sec.style.display = '';
+        // restore default open state: open if has unanswered
+        const hasUnanswered = [...sec.querySelectorAll('.ed-q-card')].some(c => !c.classList.contains('answered') && !c.classList.contains('skipped'));
+        sec.open = hasUnanswered;
       }
     });
   }
