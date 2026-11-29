@@ -474,7 +474,7 @@
         const answered = sp.answers ? Object.keys(sp.answers).length : 0;
         const cls = n === edCurrentSp ? ' active' : '';
         const shortName = n.replace('Arhopala ', 'A. ');
-        html += `<div class="ed-sp-item${cls}" onclick="edSelectSp(${JSON.stringify(n)})">
+        html += `<div class="ed-sp-item${cls}" data-sp-name="${escAttr(n)}" onclick="edSelectSp(${JSON.stringify(n)})">
           <span class="ed-sp-name">${escHtml(shortName)}</span>
           <span class="ed-sp-count">${answered}</span>
         </div>`;
@@ -485,7 +485,10 @@
 
   function edSelectSp(name) {
     edCurrentSp = name;
-    edRenderSpeciesList();
+    // Update active class in-place — no full re-render (avoids killing tap gesture on mobile)
+    document.querySelectorAll('.ed-sp-item').forEach(el => {
+      el.classList.toggle('active', el.dataset.spName === name);
+    });
     // Auto-prefill from Malaysia data if no answers yet
     const sp = edState.species[name];
     if (sp && Object.keys(sp.answers || {}).length === 0) {
@@ -497,6 +500,9 @@
       }
     }
     edRenderQuestionnaire();
+    // On narrow viewports scroll the questionnaire into view
+    const q = document.getElementById('ed-questionnaire');
+    if (q && window.innerWidth < 760) q.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // ── Add species modal ──────────────────────────────────────────────────
@@ -843,7 +849,8 @@
         if (sp.undetermined) continue;
         if (!edState.species[sp.name]) {
           edState.species[sp.name] = {
-            inat_id: null, inat_url: null,
+            inat_id: sp.inat_id || null,
+            inat_url: sp.inat_url || null,
             author: sp.author || null,
             group: sp.group || null,
             subgroup: sp.subgroup || null,
