@@ -7,7 +7,8 @@
       "Yes — hindwing is tailed",
       "No — hindwing is tailless"
     ],
-    "section": "Structure"
+    "section": "Structure",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_vein3",
@@ -17,7 +18,8 @@
       "Yes — tails at both vein 2 and vein 3; the vein 3 tail is short and white-tipped (only 2 spp. in entire genus)",
       "No — tail at vein 2 only (typical position)"
     ],
-    "section": "Structure"
+    "section": "Structure",
+    "applicable_groups": []
   },
   {
     "id": "q_ijanensis_hw_streak",
@@ -27,7 +29,8 @@
       "Yes — whitish streak present on HW underside from dorsal base to apex",
       "No — no whitish streak"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_agaba_subapical",
@@ -37,7 +40,8 @@
       "Yes — both FW and HW have a distinctly paler, whitish-irrorated subapical area (A. agaba)",
       "No — subapical area not distinctly paler on both wings"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_epimuta",
@@ -48,7 +52,8 @@
       "Postdiscal spot in space 6 placed about midway between the spot in space 5 and the end-cell bar (epimuta group)",
       "Postdiscal spots in spaces 7, 6 and 5 in echelon, and with their centres more or less in line; the spot in space 6 nearer the spot in space 5 than the end-cell bar"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_epimuta_alitaeus_split",
@@ -58,7 +63,8 @@
       "Yes — spot present in FW space 11",
       "No — no spot in FW space 11"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_long_dark",
@@ -68,7 +74,8 @@
       "Yes — basal half of FW underside space 1b completely darkened (corinda group)",
       "No — basal half of FW space 1b not completely darkened"
     ],
-    "section": "FW space 1b"
+    "section": "FW space 1b",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_moderate_camdeo",
@@ -78,7 +85,8 @@
       "Yes — restricted dark patch present in FW space 1b with pale bordering line (camdeo group)",
       "No — no dark patch present in FW space 1b"
     ],
-    "section": "FW space 1b"
+    "section": "FW space 1b",
+    "applicable_groups": []
   },
   {
     "id": "q_long_tail_length",
@@ -89,7 +97,8 @@
       "Hair brown; spots narrowly buff-outlined; HW spots 5–6–7 in echelon; large (FW 20–29 mm); rounded FW apex; tail ~6 mm — A. aedias",
       "Underside sometimes with purple wash; dark patch under FW cell; pointed FW apex, straight termen; smaller (tail ~3.5 mm) — A. corinda"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": []
   },
   {
     "id": "q_long_tail_spot4",
@@ -100,7 +109,8 @@
       "Postdiscal spots in spaces 7, 6 and 5 in echelon, and with their centres more or less in line; the spot in space 6 nearer the spot in space 5 than the end-cell bar",
       "Postdiscal spots in spaces 7, 6 and 5 in echelon, and with their centres more or less in line; the spot in space 6 nearer the spot in space 5 than the end-cell bar"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_ganesa_basal_s11",
@@ -110,7 +120,11 @@
       "Yes — basal spot present in FW space 11 (between cell bars, ganesa group)",
       "No — no basal spot at base of FW space 11"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander",
+      "ganesa"
+    ]
   },
   {
     "id": "q_tailed_cell_silver",
@@ -120,7 +134,8 @@
       "Yes — greenish silver outlines on FW cell spots",
       "No — no silver outlines"
     ],
-    "section": "Structure"
+    "section": "Structure",
+    "applicable_groups": []
   },
   {
     "id": "q_camdeo_sub",
@@ -132,7 +147,10 @@
       "Brown or grey-brown underside; HW spot 6 clearly nearer to spot 5 than to the end-cell bar — no crimson colouring and no extra spot in space 8",
       "HW spot 6 appears midway between spot 5 and the end-cell bar, or the underside does not match any of the above — may not be the right group"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_tailed_anthelus",
@@ -142,7 +160,8 @@
       "Yes — FW band partially dislocated at vein 4; spot at base of FW space 10; no spot at base of HW space 6",
       "No"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_macular",
@@ -152,7 +171,8 @@
       "Yes — macular markings (dots/lines); HW postdiscal band widely dislocated at vein 2",
       "No — markings form more continuous bands"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_alesia_ground_colour",
@@ -162,7 +182,8 @@
       "Yes — pale grey-brown ground colour; HW spaces 4–5 spots and end-cell bar pale, ringed black then white, low-contrast; FW band strongly dark by contrast",
       "No — typical hair-brown underside; spots solid, darker than the ground colour"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": []
   },
   {
     "id": "q_alaconia_wedge_tailed",
@@ -172,7 +193,8 @@
       "Yes — HW spaces 4–5 submarginal spots black, wedge-shaped (∧); postdiscal spots large with a thick pale border",
       "No — HW spaces 4–5 submarginal spots not wedge-shaped, or postdiscal spots not thickly pale-bordered"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_alitaeus",
@@ -182,7 +204,8 @@
       "Yes — spot present in FW space 11",
       "No — no spot in FW space 11"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_cleander",
@@ -192,7 +215,8 @@
       "Yes — a tornal lobe (bulge at the anal angle) is present, even if small",
       "No — anal angle plain or rounded; no tornal lobe (bulge) at all"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_cleander_sub",
@@ -202,7 +226,10 @@
       "Large and conspicuous lobe; underside plain hair brown; FW typically 22–26 mm (cleander subgroup)",
       "Small but clearly present lobe; FW typically 17–21 mm; some with slatey purple or pinkish underside (alea subgroup)"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": [
+      "cleander"
+    ]
   },
   {
     "id": "q_tailed_agrata",
@@ -213,7 +240,8 @@
       "FW lacks postdiscal spot in space 9; no costal spot in FW space 10 (agrata subgroup)",
       "Neither of these"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_spot_arrangement",
@@ -228,7 +256,8 @@
       "HW postdiscal band completely dislocated at vein 2 (two entirely separate portions, no connection); HW spot 6 outwardly straight or convex; central spot present in FW space 11",
       "HW postdiscal band completely dislocated at vein 2; FW postdiscal spots 4, 5, and 6 in line (spot 4 not shifted distad); no spot in FW space 11 (cleander group)"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_agelastus_check",
@@ -238,7 +267,8 @@
       "Spot 6 outwardly convex ⌢; touches or overlaps the end-cell bar; spots 5, 6 and 7 widely out of line; submarginal spots uniform (not enlarged)",
       "Spot 6 outwardly concave ⌣ or sinuous ∿, positioned below spot 7 (in the normal row, not displaced); inner submarginal spots in HW spaces 4–5 notably enlarged and darkened"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_barami_alesia",
@@ -248,7 +278,8 @@
       "Yes — relatively large, FW ~22.0–23.0 mm",
       "No — smaller"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_tailed_aurea_check",
@@ -258,7 +289,8 @@
       "Yes — HW cell considerably longer than half wing; FW apex acute or concave (male) / rounded (female)",
       "No — HW cell not considerably longer than half the wing"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_amphimuta_sub",
@@ -270,7 +302,10 @@
       "Spots rounded; tailed — a distinct tail present at vein 2 (A. delta)",
       "Spots rounded; tailless — cilia may be prolonged but no distinct tail at vein 2"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amphimuta_dislocated_split",
@@ -281,7 +316,10 @@
       "No — spot 6 displaced well past the row, positioned directly below spot 7, touching or overlapping the end-cell bar (not kurzi)",
       "FW underside basal cell spot is absent (consider A. avathina avathina)"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amphimuta_fw_spaces",
@@ -291,7 +329,10 @@
       "Yes — FW spots 2 and 3 in echelon; spot 3 displaced outward toward termen (muta subgroup)",
       "No — FW spots 2 and 3 roughly in line with each other; not stepped (perimuta subgroup)"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_tailless_fulla",
@@ -302,7 +343,8 @@
       "Underside markings almost entirely absent — only a faint trace of HW postdiscal marking visible; no postdiscal streak or band (A. alica)",
       "No — postdiscal spots distinct; typical markings present"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_inornata",
@@ -312,7 +354,8 @@
       "Yes — very rounded HW tornus; no tornal green scales",
       "No"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_perimuta",
@@ -322,7 +365,8 @@
       "Yes — prominent yellowish HW central discal area; markings obscure or ill-defined; no tornal green scales",
       "No — HW discal area not prominently yellowish; markings well-defined"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_hypomuta",
@@ -332,7 +376,8 @@
       "Yes — small spot at extreme base of HW space 6",
       "No"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_hypomuta_camdeo_check",
@@ -342,7 +387,8 @@
       "No — underside not crimson-brown, or no FW space-1b dark patch (true hypomuta-group character)",
       "Yes — crimson-brown with white striae and FW space-1b dark patch (myrzala subgroup)"
     ],
-    "section": "FW space 1b"
+    "section": "FW space 1b",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_agesias",
@@ -352,7 +398,8 @@
       "Yes — prominent rounded spots; central FW spot in space 11",
       "No"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_alaconia_wedge_tailless",
@@ -363,7 +410,8 @@
       "No — HW submarginal spots not wedge-shaped (uniform in size and colour)",
       "Yes — submarginal spots wedge-shaped (∧) and brown in spaces 2, 3, 4, 5"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_epimuta",
@@ -375,7 +423,8 @@
       "Significantly displaced inward toward the discal cell; spot 6 clearly nearer to the end-cell bar than to spot 5, but not touching (e.g. A. labuana)",
       "Spot 6 touching or overlapping the end-cell bar; or spots 5, 6 and 7 widely out of line / displaced"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_epimuta_vein2",
@@ -385,7 +434,8 @@
       "Partially dislocated — band is shifted but the two portions remain connected at vein 2",
       "Completely dislocated — band splits into two entirely separate portions at vein 2"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_vein2_rama_check",
@@ -395,7 +445,8 @@
       "Yes — HW spot 6 outwardly sinuous or concave; costal spot in FW space 10 above the end-cell bar",
       "No — spot 6 not sinuous/concave, or no FW costal spot in space 10"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_epimuta_tornal",
@@ -405,7 +456,8 @@
       "No — green tornal scales absent; HW has yellowish discal area; markings obscure or almost absent",
       "Yes — green tornal scales present"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_epimuta_midway",
@@ -416,7 +468,8 @@
       "Equidistant — spot 6 roughly midway between spot 5 and the end-cell bar",
       "Not displaced / Slightly displaced — spot 6 roughly level with spot 5, or only minimally shifted inward; spots 5, 6 and 7 broadly in line"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_agelastus_check",
@@ -426,7 +479,8 @@
       "Yes — FW postdiscal band continuous and unbroken",
       "No — FW postdiscal band dislocated or broken"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_agelastus_vs_muta",
@@ -436,7 +490,10 @@
       "Yes — HW spots more quadrate/banded; FW space 2 stepped outward toward the termen",
       "No — HW spots more rounded/macular; FW space 2 not stepped outward"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "agelastus"
+    ]
   },
   {
     "id": "q_tailless_not_slightly_check",
@@ -446,7 +503,8 @@
       "Yes — HW postdiscal band fully separated at vein 2 (two distinct portions with a clear gap)",
       "No — HW postdiscal band continuous or not clearly separated at vein 2"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_camdeo",
@@ -456,7 +514,8 @@
       "Yes — restricted dark patch present in FW space 1b with pale bordering line (camdeo group)",
       "No — no dark patch present in FW space 1b"
     ],
-    "section": "FW space 1b"
+    "section": "FW space 1b",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_band_early",
@@ -466,7 +525,8 @@
       "Yes — FW postdiscal band incomplete, ending at vein 7",
       "No — FW postdiscal band complete (or only partially dislocated at vein 4)"
     ],
-    "section": "FW space 1b"
+    "section": "FW space 1b",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_echelon",
@@ -476,7 +536,8 @@
       "Yes — HW spots 5, 6, and 7 in echelon (centres in straight line)",
       "No — spots not in echelon"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_tailless_rama",
@@ -486,7 +547,8 @@
       "Yes — HW spot 6 outwardly sinuous or concave; costal spot in FW space 10 above the end-cell bar",
       "No"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_agesilaus_s1",
@@ -496,7 +558,10 @@
       "Yes — basal cell spot present on FW underside",
       "No — basal cell spot absent (unique within this group)"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_agrata_ace_s1",
@@ -506,7 +571,11 @@
       "Yes — FW band clearly dislocated at vein 4; HW spot 6 outwardly concave",
       "No — FW band sinuous or only slightly dislocated; HW spot 6 straight or convex"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "alitaeus",
+      "agrata"
+    ]
   },
   {
     "id": "q_tailed_spot4_outofline",
@@ -516,7 +585,8 @@
       "Yes — underside spots uniformly narrow and rectangular; FW apex acute, termen nearly straight",
       "No — underside spots not uniformly narrow rectangular (eumolphus group, rounded or acute apex)"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_eumolphus_vs_alea",
@@ -526,7 +596,10 @@
       "Yes — a tornal lobe (bulge at the anal angle) is present, even if small",
       "No — anal angle plain or rounded; no tornal lobe (bulge) at all"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": [
+      "eumolphus"
+    ]
   },
   {
     "id": "q_rama_eumolphus_gate",
@@ -536,7 +609,11 @@
       "Yes — FW spot 4 in continuation with spots 5 and 6 (rama group)",
       "No — FW spot 4 shifted distad, out of line with spots 5 and 6 (eumolphus group)"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": [
+      "eumolphus",
+      "rama"
+    ]
   },
   {
     "id": "q_corinda_hw_cell_length",
@@ -546,7 +623,10 @@
       "Yes — HW cell longer than half the wing length",
       "No — HW cell about half the wing length (not as extended as corinda or the aurea group)"
     ],
-    "section": "Structure"
+    "section": "Structure",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_abseus_species",
@@ -556,7 +636,10 @@
       "Markings much darkened (blackish brown); costal spot present in FW space 12",
       "Underside hair brown; spots large and rounded; no spot in FW space 12; male with very wide fuscous borders on upperside"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "abseus"
+    ]
   },
   {
     "id": "q_aedias_spot4",
@@ -566,7 +649,8 @@
       "Yes — FW spot 4 shifted distad, out of line with spots 5 and 6",
       "No — FW spot 4 in line with spots 5 and 6"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": []
   },
   {
     "id": "q_agelastus_s1",
@@ -576,7 +660,10 @@
       "Yes — costal spot present in FW space 10",
       "No — FW space 10 lacks a costal spot"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "agelastus"
+    ]
   },
   {
     "id": "q_agelastus_s3",
@@ -586,7 +673,10 @@
       "Yes — small macular markings; no tornal green scales; HW evenly rounded",
       "No — markings larger or not macular"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "agelastus"
+    ]
   },
   {
     "id": "q_agelastus_s4",
@@ -596,7 +686,10 @@
       "Yes — FW inner submarginal spots enlarged and darkened; HW spot 6 outwardly concave or sinuous",
       "No"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "agelastus"
+    ]
   },
   {
     "id": "q_agelastus_s5",
@@ -606,7 +699,10 @@
       "Yes — much darker violet; borders notably narrower",
       "No — violet blue"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": [
+      "agelastus"
+    ]
   },
   {
     "id": "q_agelastus_s6",
@@ -616,7 +712,10 @@
       "Broad: 2.0 mm at tornus to 5.0 mm at costa",
       "Standard: 1.0 mm at tornus to 4.0 mm at apex"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": [
+      "agelastus"
+    ]
   },
   {
     "id": "q_agesias_s1",
@@ -626,7 +725,10 @@
       "Two spots in FW space 11; ground colour dark brown; markings blackish-brown",
       "Single spot in FW space 11; ground colour hair brown"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "agesias"
+    ]
   },
   {
     "id": "q_agesias_s2",
@@ -636,7 +738,10 @@
       "Yes — postdiscal band completely absent from FW underside",
       "No — postdiscal band present (rounded spots)"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "agesias"
+    ]
   },
   {
     "id": "q_alitaeus_s1",
@@ -646,7 +751,10 @@
       "Yes — spot present at extreme base of FW space 10",
       "No — no spot at extreme base of FW space 10"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_alitaeus_s1_tail",
@@ -656,7 +764,10 @@
       "Yes — tail short, ~2.5 mm",
       "No — tail of normal length, 3.5–4.0 mm"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_alitaeus_s1_color",
@@ -666,7 +777,10 @@
       "Yes — markings distinctly reddish-brown, strongly contrasting with pale slatey-purple ground",
       "No — markings purple-brown, faint, or not strongly reddish-brown"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_alitaeus_s1_marks",
@@ -676,7 +790,10 @@
       "Yes — markings annular and clearly contrasting with the ground colour",
       "No — markings faint, barely darker than ground colour"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_alitaeus_s2_color",
@@ -687,7 +804,10 @@
       "Brownish with a slatey or purplish glaze — A. ariana (darker brown, faint purplish wash) or A. aida (paler brown; slatey glaze in subsp. aida, purplish in subsp. ophir)",
       "Hair-brown — markings barely darker than ground colour"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_alitaeus_s2_term",
@@ -697,7 +817,10 @@
       "Yes — FW termen straight; apex more produced; male border widens to ~2.0 mm at apex",
       "No — FW shape more normal; apex less produced; male border 1.0–1.5 mm"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_elopura_arianaga_size",
@@ -707,7 +830,8 @@
       "17.0–19.0 mm — smaller",
       "21.0–22.0 mm — larger"
     ],
-    "section": "Size & location"
+    "section": "Size & location",
+    "applicable_groups": []
   },
   {
     "id": "q_alitaeus_s2_sp6",
@@ -717,7 +841,10 @@
       "Yes — HW space 6 partly fuscous; male upperside purer blue, border ~0.5 mm",
       "No — HW space 6 entirely blue; faint pinkish glaze; male border thread-like"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_amph_s2",
@@ -727,7 +854,10 @@
       "Yes — no basal cell spot on FW underside (HW postdiscal band also completely dislocated at vein 2)",
       "No — basal cell spot present on FW underside"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_s3",
@@ -737,7 +867,10 @@
       "Yes — white patch on HW cilia above tornal lobe; postdiscal spots less rounded",
       "No — no white patch just above the tornal lobe"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_s4",
@@ -747,7 +880,10 @@
       "Yes — border ≥1.5 mm wide",
       "No — border narrow (0.5 mm or thread-like)"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_broad",
@@ -757,7 +893,10 @@
       "Yes — distinctly blue; border expands 2.0→3.0 mm from tornus to apex",
       "No — dull bluish purple; border broad but even (~2.0 mm)"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_s5",
@@ -767,7 +906,10 @@
       "Yes — border thread-like",
       "No — border regular ~0.5 mm"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_cilia_spot1a",
@@ -778,7 +920,10 @@
       "Yes — weak tooth at vein 2 present; postdiscal spots more rounded, similar to A. amphimuta/A. major",
       "No — no weak tooth at vein 2 (underside like A. major/A. moolaiana, separated by upperside)"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_s6",
@@ -788,7 +933,10 @@
       "Yes — HW postdiscal series dislocated at vein 2; smaller species; male dark violet-blue",
       "No — HW band not strongly dislocated at vein 2"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_s7",
@@ -799,7 +947,10 @@
       "No — violet-blue (not warm purple); smaller (FW 16–17 mm); female exceptionally narrow-bordered",
       "Distinctly blue (not violet or purple) with a broad border ≥2 mm — may be A. major or A. stubbsi"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_s7_cd",
@@ -809,7 +960,10 @@
       "Larger (FW ~20–23 mm); HW cilia often form a short tooth at vein 2",
       "Smaller (FW ~16–17 mm); HW cilia evenly rounded, no tooth at vein 2"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_geo",
@@ -819,7 +973,10 @@
       "Yes — Bornean specimen",
       "No — Malay Peninsula specimen"
     ],
-    "section": "Size & location"
+    "section": "Size & location",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_colour",
@@ -829,7 +986,10 @@
       "Distinctly blue or bluish-purple — cool tone, no warm reddish-violet hue (A. major / A. stubbsi)",
       "Violet-blue or violet-purple — clear warm or violet tone (A. amphimuta / A. zylda / A. moolaiana / A. sceva)"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_bor3",
@@ -839,7 +999,10 @@
       "Yes — border thread-like; male dark dull purple; FW ~17 mm; female purple, broad borders",
       "No — border regular ~0.5 mm; male dark purple-blue"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_amph_bor2",
@@ -850,7 +1013,10 @@
       "Smaller (FW 18–20 mm); female with narrower borders; HW cilia space 1a lacks white spot",
       "Very small (FW ~17 mm) — smaller than A. baluensis"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_muta_size",
@@ -860,7 +1026,10 @@
       "Small — FW 13.0–14.0 mm",
       "Larger — FW 16.0–19.0 mm"
     ],
-    "section": "Size & location"
+    "section": "Size & location",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_muta_s1",
@@ -870,7 +1039,10 @@
       "Yes — noticeably small; male duller bluish-purple",
       "No — larger (FW 16.0–19.0 mm); male bright blue"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_muta_s2",
@@ -880,7 +1052,10 @@
       "Yes — both wings same shade of blue in all lights; female more purple (FW 16.0–18.0 mm)",
       "No — FW dark bright blue; HW slightly paler and more glistening; border expands toward apex (FW 17.0–19.0 mm)"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_perimuta_s1",
@@ -890,7 +1065,10 @@
       "Yes — yellowish HW discal area; markings obscure; no tornal green scales",
       "No — HW underside normal"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_perimuta_s2",
@@ -900,7 +1078,10 @@
       "Yes — HW brilliant greenish-blue, contrasting with dark shining violet-blue FW",
       "No — uniformly deep violet-blue; border thread-like"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_kurzi_metamuta_check",
@@ -910,7 +1091,10 @@
       "Yes — HW spots 4 and 5 precisely aligned in a straight vertical line (A. kurzi)",
       "No — spots 4 and 5 not in tight vertical alignment (A. metamuta)"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": [
+      "amphimuta"
+    ]
   },
   {
     "id": "q_anthelus_s1",
@@ -920,7 +1104,10 @@
       "Yes — ≥3 spots in FW space 11; 2 subbasal spots in HW space 8; spots deep purple-brown",
       "No — 0 spots in FW space 11; single spot at base of HW space 8"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "anthelus"
+    ]
   },
   {
     "id": "q_aurea_s1",
@@ -930,7 +1117,10 @@
       "Yes — underside glazed with a purple wash",
       "No — underside hair-brown (no purple glaze)"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_aurea_purple",
@@ -940,7 +1130,10 @@
       "Yes — FW border 2.5–3.0 mm at tornus; male green without blue base suffusion",
       "No — FW border thread throughout; male brilliant brassy green with strong blue base suffusion"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_aurea_brown",
@@ -950,7 +1143,10 @@
       "Yes — incomplete markings; male green turns to violet-blue at tornus of both wings",
       "No — complete underside markings"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_aurea_brown2",
@@ -960,7 +1156,10 @@
       "Peninsular Malaysia or Singapore",
       "Borneo (Sabah, Sarawak, Brunei, or Kalimantan)"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_camdeo_c1",
@@ -970,7 +1169,10 @@
       "Yes — spot present in FW space 11",
       "No — no spot in FW space 11"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_camdeo_c2",
@@ -980,7 +1182,10 @@
       "Yes — underside extensively whitened; male pale blue, thread border, whitened FW cell-end",
       "No — underside ground colour normal (not whitened)"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_camdeo_c3",
@@ -990,7 +1195,10 @@
       "Yes — FW postdiscal band incomplete, ending at vein 7",
       "No — FW postdiscal band complete (or only partially dislocated at vein 4)"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_camdeo_incomplete",
@@ -1000,7 +1208,10 @@
       "Yes — hindwing tailed (A. johoreana)",
       "No — hindwing tailless (A. belphoebe cowani)"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_belphoebe_cell_spots_check",
@@ -1011,7 +1222,10 @@
       "Normal — spots normal-sized, with a clear gap from the end-cell bar",
       "Very small — spots noticeably small"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_camdeo_c4",
@@ -1021,7 +1235,10 @@
       "Yes — HW tail very short (≤2 mm); underside spots indistinct",
       "No — no tail, or tail longer than 2 mm; underside spots distinct"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_camdeo_short_tail",
@@ -1031,7 +1248,10 @@
       "Yes — FW spot 4 shifted distad, out of line with spots 5 and 6",
       "No — FW spot 4 in line with spots 5 and 6"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_camdeo_c5",
@@ -1041,7 +1261,10 @@
       "Yes — deep dull bluish-purple; border expands to 1.25 mm at apex; large rare species",
       "No — clear violet-blue with narrow borders"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_camdeo_c6",
@@ -1051,7 +1274,10 @@
       "Yes — HW spot 6 smaller than spot 7; male clear violet-blue",
       "No — HW spot 6 not smaller than spot 7; male pale greyish-blue with violet tinge"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_camdeo_m1",
@@ -1061,7 +1287,10 @@
       "Yes — tailed; male shining royal blue, narrow borders",
       "No — tailless; male broad FW border (1.5 mm at tornus → 4.0 mm at costa)"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_centaurus_amantes",
@@ -1071,7 +1300,10 @@
       "Yes — borders 3.0–5.0 mm widening toward apex; FW spot 4 shifted distad; no FW space 10 costal spot (South Myanmar)",
       "No — borders thread-like or ≤1 mm"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "centaurus"
+    ]
   },
   {
     "id": "q_centaurus_costal10",
@@ -1081,7 +1313,10 @@
       "Yes — costal spot present in FW space 10",
       "No — no costal spot in FW space 10"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "centaurus"
+    ]
   },
   {
     "id": "q_centaurus_s1",
@@ -1091,7 +1326,10 @@
       "Yes — distinct HW tornal lobe; male shining blue with violet toward apices; FW ~27 mm (Sumatra–Sulawesi)",
       "No — HW tornus rounded, tornal lobe vestigial or absent; male purplish blue; FW 28–29 mm"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "centaurus"
+    ]
   },
   {
     "id": "q_cleander_s1",
@@ -1101,7 +1339,10 @@
       "Yes — FW band not dislocated at vein 4 (straight/sinuous); male violet-blue, broad borders",
       "No — FW band partially dislocated at vein 4"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander"
+    ]
   },
   {
     "id": "q_cleander_s2",
@@ -1111,7 +1352,10 @@
       "Yes — FW spot 9 as wide as or wider than spot 6; male deep blue",
       "No — FW spot 9 narrower than spot 6, shifted basad"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander"
+    ]
   },
   {
     "id": "q_cleander_s3",
@@ -1121,7 +1365,10 @@
       "Yes — HW spot 6 fills the gap; spot 6 touches or nearly touches the end-cell bar",
       "No — gap between HW spot 6 and end-cell bar is wider than spot 6"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "cleander"
+    ]
   },
   {
     "id": "q_alea_s1",
@@ -1131,7 +1378,11 @@
       "Yes — pale slatey purple underside; dark markings outlined by nearly-white striae",
       "No"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_alea_s2",
@@ -1141,7 +1392,11 @@
       "Yes — slatey pink glaze; striae noticeably white",
       "No — no slatey pink glaze"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_alea_s3",
@@ -1151,7 +1406,11 @@
       "Yes — wings notably rounded and elongate; narrow bands well clear of submarginal lunules",
       "No — typical wing shape"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_alea_s4",
@@ -1161,7 +1420,11 @@
       "Yes — postdiscal band very close to inner submarginal lunules",
       "No — postdiscal band not especially close to submarginal lunules"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_alea_phanda_check",
@@ -1171,7 +1434,11 @@
       "Yes — spot 6 quadrate; outer edge just overlapping or in line with inner edge of spot 5 (A. phanda)",
       "No — spot 6 narrower at the bottom than the top; outer edge convex or sinuous; placed well inside inner edge of spot 5 (A. normani)"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_alea_s5",
@@ -1181,7 +1448,11 @@
       "Yes — HW spot 6 widely overlaps the end-cell bar",
       "No — HW spot 6 does not widely overlap the end-cell bar"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_alea_s6",
@@ -1191,7 +1462,11 @@
       "Yes — border expanding toward apex",
       "No — border narrow or thread-like throughout, not expanding toward apex"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_alea_fw_space10",
@@ -1201,7 +1476,11 @@
       "Yes — costal spot present in FW space 10 (A. sublustris)",
       "No — no costal spot in FW space 10 (A. milleri)"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_alea_s7",
@@ -1211,7 +1490,11 @@
       "Yes — bright glistening blue (not matt); borders under 0.5 mm",
       "No — matt indigo blue; larger; thread-like border"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_alea_glist",
@@ -1221,7 +1504,11 @@
       "Yes — less shining; more violet than blue",
       "No — bright glistening blue, borders under 0.5 mm"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "cleander",
+      "alea"
+    ]
   },
   {
     "id": "q_democritus_s1",
@@ -1231,7 +1518,10 @@
       "Yes — dark chocolate brown; prominent silvery-white striae; male/female more silvery blue (Kedawi/Fraser's Hill)",
       "No — hair brown; dull yellowish-white striae (standard Peninsula subspecies)"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": [
+      "alitaeus"
+    ]
   },
   {
     "id": "q_epimuta_s1",
@@ -1241,7 +1531,8 @@
       "Yes — short tail present (~2.5 mm)",
       "No tail — hindwing untailed"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_epimuta_s2",
@@ -1251,7 +1542,8 @@
       "Markings contrast feebly/weakly — pattern blends into ground colour",
       "Markings darker and more clearly defined"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_eumolphus_spot6_shape",
@@ -1261,7 +1553,10 @@
       "Yes — outer edge of spot 6 outwardly straight",
       "No — outer edge of spot 6 outwardly concave (curves inward)"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": [
+      "eumolphus"
+    ]
   },
   {
     "id": "q_eumolphus_s1",
@@ -1271,7 +1566,10 @@
       "Tail ~5 mm (markedly long)",
       "Tail ~3 mm"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "eumolphus"
+    ]
   },
   {
     "id": "q_eumolphus_blue",
@@ -1281,7 +1579,10 @@
       "Yes — purplish-brown underside; FW apex with pale violet powder",
       "No — hair-brown underside; no violet powder at apex"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "eumolphus"
+    ]
   },
   {
     "id": "q_eumolphus_green",
@@ -1291,7 +1592,10 @@
       "FW apex rounded; termen evenly curved",
       "FW apex acute; termen straight or slightly concave"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "eumolphus"
+    ]
   },
   {
     "id": "q_eumolphus_rounded",
@@ -1302,7 +1606,10 @@
       "Underside markings very dark and broad",
       "Underside markings standard contrast"
     ],
-    "section": "Colour & upperside"
+    "section": "Colour & upperside",
+    "applicable_groups": [
+      "eumolphus"
+    ]
   },
   {
     "id": "q_eumolphus_acute",
@@ -1312,7 +1619,10 @@
       "Borneo (Sabah / Sarawak / Brunei)",
       "Malay Peninsula (or unknown locality)"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": [
+      "eumolphus"
+    ]
   },
   {
     "id": "q_ganesa_s7_gap",
@@ -1322,7 +1632,11 @@
       "Yes — gap between HW space 7 spots conspicuously whitened",
       "No — no whitened gap between HW space 7 spots"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "cleander",
+      "ganesa"
+    ]
   },
   {
     "id": "q_ganesa_s1",
@@ -1332,7 +1646,11 @@
       "No tornal green scales",
       "Tornal green scales present"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "cleander",
+      "ganesa"
+    ]
   },
   {
     "id": "q_ganesa_no_green",
@@ -1342,7 +1660,11 @@
       "Yes — roughly quadrate whitish area from mid-cell to costa",
       "No — no mid-cell whitish patch"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "cleander",
+      "ganesa"
+    ]
   },
   {
     "id": "q_ganesa_with_green",
@@ -1352,7 +1674,11 @@
       "Yes — HW spot 6 extended to base of space",
       "No — HW spot 6 normal, not reaching base"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "cleander",
+      "ganesa"
+    ]
   },
   {
     "id": "q_rama_s1",
@@ -1362,7 +1688,11 @@
       "Tailless — re-check first question",
       "Tailed"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "eumolphus",
+      "rama"
+    ]
   },
   {
     "id": "q_rama_s2",
@@ -1372,7 +1702,11 @@
       "Tail ~2.5 mm; underside pale purplish-brown; no/vestigial tornal green scales (montane)",
       "Tail ~1.0 mm (very short); underside hair-brown; tornal green scales present"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "eumolphus",
+      "rama"
+    ]
   },
   {
     "id": "q_tailed_corinda_apex",
@@ -1382,7 +1716,8 @@
       "Yes — HW spot 6 convex or almost straight, touching/overlapping the end-cell bar; no FW space 10 costal spot",
       "No — HW spot 6 concave or not overlapping the bar in this way, or a FW space 10 costal spot is present"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": []
   },
   {
     "id": "q_corinda_tail_check",
@@ -1392,7 +1727,10 @@
       "Long and filamentous, about 3.5 mm",
       "Short and stout, just under 2 mm (aurea group)"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_corinda_cell_gate_apex",
@@ -1402,7 +1740,10 @@
       "Yes — HW cell longer than half the wing length",
       "No — HW cell about half the wing length (not as extended as corinda or the aurea group)"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_long_tail_echelon_check",
@@ -1412,7 +1753,8 @@
       "Yes — restricted dark patch present in FW space 1b with pale bordering line (camdeo group)",
       "No — no dark patch present in FW space 1b"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_eumolphus_spot6_group",
@@ -1422,7 +1764,10 @@
       "Yes — outer edge of spot 6 outwardly concave (green-male subgroup)",
       "No — outer edge of spot 6 outwardly straight (blue/violet-male subgroup)"
     ],
-    "section": "Spot shape"
+    "section": "Spot shape",
+    "applicable_groups": [
+      "eumolphus"
+    ]
   },
   {
     "id": "q_acta_vs_tameanga",
@@ -1432,7 +1777,8 @@
       "Yes — FW apex rounded; termen evenly curved",
       "No — FW apex acute; termen straight or slightly concave"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": []
   },
   {
     "id": "q_agelastus_spot3_align",
@@ -1442,7 +1788,10 @@
       "Yes — spot 3 almost in line with spots 2 and 4",
       "No — spot 3 displaced, not clearly in line"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "agelastus"
+    ]
   },
   {
     "id": "q_echelon_oenea_check",
@@ -1452,7 +1801,8 @@
       "Yes — FW apex acute, termen nearly straight; HW spots 6–7 narrow and rectangular",
       "No — wing shape or spot shape does not match this combination"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": []
   },
   {
     "id": "q_delta_fw_band",
@@ -1462,7 +1812,8 @@
       "Yes — FW band nearly completely dislocated at vein 4",
       "No — FW band not dislocated at vein 4; or spot 6 displaced midway toward the end-cell bar (wider echelon)"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": []
   },
   {
     "id": "q_camdeo_c5_size",
@@ -1472,7 +1823,10 @@
       "Large — FW approximately 28.0 mm",
       "Smaller — FW approximately 21.0 mm or less"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_cleander_syndrome",
@@ -1482,7 +1836,10 @@
       "Yes",
       "No"
     ],
-    "section": "Forewing"
+    "section": "Forewing",
+    "applicable_groups": [
+      "cleander"
+    ]
   },
   {
     "id": "q_myrzala_spot7",
@@ -1492,7 +1849,10 @@
       "Yes — crimson-brown with white striae; spot at base of HW space 6; HW space-7 central & outer spots conjoined at their upper ends (A. myrzala)",
       "No — not this exact combination"
     ],
-    "section": "Hindwing"
+    "section": "Hindwing",
+    "applicable_groups": [
+      "camdeo"
+    ]
   },
   {
     "id": "q_tailed_hw_band_partial_vein2",
@@ -1502,7 +1862,8 @@
       "Completely dislocated — band splits into two entirely separate portions at vein 2",
       "Partially dislocated — band is shifted but the two portions remain connected at vein 2"
     ],
-    "section": "Structure"
+    "section": "Structure",
+    "applicable_groups": []
   },
   {
     "id": "q_agaba_eumolphus_exit",
@@ -1512,7 +1873,8 @@
       "Yes — paler whitish-irrorated subapical on both wings (A. agaba)",
       "No — subapical not distinctly paler or whitish-irrorated on both wings"
     ],
-    "section": "Group characters"
+    "section": "Group characters",
+    "applicable_groups": []
   },
   {
     "id": "q_fully_sep_echelon",
@@ -1522,7 +1884,8 @@
       "Yes — no basal cell spot on FW underside (HW postdiscal band also completely dislocated at vein 2)",
       "No — basal cell spot present on FW underside"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_echelon_sep_check",
@@ -1532,7 +1895,8 @@
       "Yes — HW spots 5, 6, and 7 in echelon (centres in straight line)",
       "No — spots not in echelon"
     ],
-    "section": "HW spot series"
+    "section": "HW spot series",
+    "applicable_groups": []
   },
   {
     "id": "q_norda_border",
@@ -1542,6 +1906,7 @@
       "Yes — forewing border broad and expanding, ~2.0 mm at tornus to ~3.0 mm at apex (A. norda)",
       "No — forewing border narrow (thread-like or ≤0.5 mm at tornus)"
     ],
-    "section": "Wing shape"
+    "section": "Wing shape",
+    "applicable_groups": []
   }
 ]

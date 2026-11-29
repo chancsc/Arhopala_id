@@ -173,6 +173,11 @@
     .ed-section-arrow { font-size: 0.65rem; color: var(--text-muted); margin-left: 0.3rem; transition: transform 0.15s; }
     details.ed-section[open] .ed-section-arrow { transform: rotate(90deg); }
     .ed-section-body { padding: 0.5rem 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    /* Group-restricted questions */
+    .ed-q-card.restricted { display: none; }
+    .ed-show-restricted { font-size: 0.72rem; color: var(--text-muted); background: none; border: 1px dashed var(--border); border-radius: 6px; padding: 0.3rem 0.6rem; cursor: pointer; align-self: flex-start; margin-top: 0.1rem; }
+    .ed-show-restricted:hover { color: var(--text); border-color: var(--text-muted); }
+    .ed-section-body.show-all .ed-q-card.restricted { display: block; }
     /* ── Question cards ── */
     .ed-q-card {
       border: 1px solid var(--border); border-radius: 8px;
@@ -730,16 +735,25 @@
       sections[sec].push({ q, idx });
     });
 
+    const spGroups = [sp.group, sp.subgroup].filter(Boolean).map(g => g.toLowerCase());
+    let restrictedCount = 0;
+
     SECTION_ORDER.forEach(sec => {
       if (!sections[sec]) return;
       const items = sections[sec];
       const secAnswered = items.filter(({ q }) => sp.answers[q.id] !== undefined).length;
-      const hasUnanswered = secAnswered < items.length;
+      // Count visible (non-restricted) unanswered questions to decide open/close
+      const visibleItems = items.filter(({ q }) => {
+        const qg = q.applicable_groups || [];
+        return qg.length === 0 || spGroups.length === 0 || qg.some(g => spGroups.includes(g));
+      });
+      const hasUnanswered = visibleItems.some(({ q }) => sp.answers[q.id] === undefined);
+      const visibleCount = visibleItems.length;
       html += `<details class="ed-section" id="sec-${escAttr(sec)}"${hasUnanswered ? ' open' : ''}>
         <summary class="ed-section-header">
           <span class="ed-section-title">${escHtml(sec)}</span>
           <span class="ed-section-meta">
-            ${secAnswered > 0 ? `<span class="ed-section-answered">${secAnswered}/${items.length}</span>` : `<span>${items.length}</span>`}
+            ${secAnswered > 0 ? `<span class="ed-section-answered">${secAnswered}/${visibleCount}</span>` : `<span>${visibleCount}</span>`}
             <span class="ed-section-arrow">▶</span>
           </span>
         </summary>
@@ -747,10 +761,15 @@
       items.forEach(({ q, idx }) => {
         const ans = sp.answers[q.id];
         const isSkip = ans === 'skip';
-        const cardCls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
+        // Group restriction: hide if question requires a group the species isn't in
+        const qGroups = (q.applicable_groups || []);
+        const isRestricted = qGroups.length > 0 && spGroups.length > 0 && !qGroups.some(g => spGroups.includes(g));
+        let cardCls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
+        if (isRestricted) cardCls += ' restricted';
+        if (isRestricted) restrictedCount++;
         html += `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr(q.question.toLowerCase())}">
-          <div class="ed-q-text"><span class="ed-q-num">Q${idx + 1}</span> ${escHtml(q.question)}</div>
-          ${q.hint ? `<div class="ed-q-hint">${escHtml(q.hint)}</div>` : ''}
+          <div class="ed-q-text"><span class="ed-q-num">Q${idx + 1}</span> ${renderMarkdown(q.question)}</div>
+          ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
           <div class="ed-q-choices">`;
         q.choices.forEach((label, ci) => {
           const sel = ans === String(ci) ? ' selected' : '';
@@ -760,6 +779,11 @@
         html += `<button class="ed-skip-btn${skipSel}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>`;
         html += `</div></div>`;
       });
+      if (restrictedCount > 0) {
+        const rc = restrictedCount;
+        html += `<button class="ed-show-restricted" data-rc="${rc}" onclick="const b=this,s=b.closest('.ed-section-body');s.classList.toggle('show-all');b.style.display=s.classList.contains('show-all')?'none':'';b.textContent='Show '+b.dataset.rc+' hidden (other group)'">Show ${rc} hidden (other group)</button>`;
+      }
+      restrictedCount = 0;
       html += `</div></details>`;
     });
 
@@ -813,15 +837,16 @@
       const sec = card2.closest('.ed-section');
       if (sec) {
         const cards = [...sec.querySelectorAll('.ed-q-card')];
-        const secAns = cards.filter(c => c.classList.contains('answered') || c.classList.contains('skipped')).length;
+        const visibleCards = cards.filter(c => !c.classList.contains('restricted'));
+        const secAns = visibleCards.filter(c => c.classList.contains('answered') || c.classList.contains('skipped')).length;
         const meta = sec.querySelector('.ed-section-answered') || sec.querySelector('.ed-section-meta span:first-child');
         if (meta) {
           if (secAns > 0) {
             meta.className = 'ed-section-answered';
-            meta.textContent = secAns + '/' + cards.length;
+            meta.textContent = secAns + '/' + visibleCards.length;
           } else {
             meta.className = '';
-            meta.textContent = cards.length;
+            meta.textContent = visibleCards.length;
           }
         }
       }
@@ -998,6 +1023,22 @@
     return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
   function escAttr(s) { return String(s ?? '').replace(/"/g,'&quot;'); }
+
+  // Render text that may contain markdown links [text](url) and **bold**
+  function renderMarkdown(text) {
+    if (!text) return '';
+    const parts = [];
+    let last = 0;
+    const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      parts.push(escHtml(text.slice(last, m.index)));
+      parts.push(`<a href="${escAttr(m[2])}" target="_blank" rel="noopener">${escHtml(m[1])}</a>`);
+      last = m.index + m[0].length;
+    }
+    parts.push(escHtml(text.slice(last)));
+    return parts.join('').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
 
   // ── Init ───────────────────────────────────────────────────────────────
   async function edInit() {
