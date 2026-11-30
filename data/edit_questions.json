@@ -767,17 +767,19 @@
   },
   {
     "id": "q_abseus_species",
-    "question": "What is the underside ground colour and are the markings darkened?",
-    "hint": "Two species share the vein 3 white-tipped tail. abseus has strongly darkened (blackish-brown) underside markings and a costal spot in FW space 12. anella is larger with hair-brown underside and no spot in FW space 12.",
+    "question": "Are the underside markings much darkened, and is a costal spot present in FW space 12?",
+    "hint": "C&P 213–214. abseus: underside markings blackish-brown (much darkened), costal spot clearly present in FW space 12, HW spot mid-space 7 outlined whitish. anella: underside hair brown, markings not prominently darkened, NO spot in FW space 12, male upperside blue restricted to basal halves only with very wide fuscous borders.",
     "choices": [
       "Markings much darkened (blackish brown); costal spot present in FW space 12",
       "Underside hair brown; spots large and rounded; no spot in FW space 12; male with very wide fuscous borders on upperside"
     ],
-    "section": "Hindwing",
+    "section": "Group characters",
     "applicable_groups": [
       "abseus"
     ],
-    "applicable_tails": []
+    "applicable_tails": [
+      "tailed"
+    ]
   },
   {
     "id": "q_aedias_spot4",
