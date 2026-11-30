@@ -1,18 +1,5 @@
 [
   {
-    "id": "q_tail",
-    "question": "Does the hindwing have a tail?",
-    "hint": "Check the posterior margin of the hindwing for a projection. Most Arhopala tails are at vein 2.",
-    "choices": [
-      "Yes — hindwing is tailed",
-      "No — hindwing is tailless"
-    ],
-    "section": "Structure",
-    "applicable_groups": [],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
     "id": "q_tailed_vein3",
     "question": "Does the hindwing have tails at BOTH vein 2 and vein 3 — a normal vein 2 tail plus an additional short white-tipped tail at vein 3?",
     "hint": "In the vast majority of Arhopala the tail (when present) is at vein 2 only. Only 2 species in the entire genus bear a second tail at vein 3 — both in the abseus group: [A. abseus abseus](https://www.inaturalist.org/observations?verifiable=true&taxon_id=333427&preferred_place_id=6734) (small, deep violet-blue male) and [A. anella](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1294316&preferred_place_id=6734) (larger, very wide fuscous borders). Both species retain the normal vein 2 tail AND have this extra vein 3 tail, which is distinctively short and white-tipped — one vein closer to the forewing than the main tail. Also check for a spot at the base of hindwing space 1a.",
@@ -116,21 +103,6 @@
     "cp_confidence": "high"
   },
   {
-    "id": "q_tailed_moderate_camdeo",
-    "question": "Is there a restricted dark patch in FW space 1b (under the forewing cell), bounded outwardly by a pale line?",
-    "hint": "A small number of camdeo subgroup species have a moderate or short tail rather than the long (≥5 mm) tail typical of most camdeo members: [A. hellada ozana](https://www.inaturalist.org/observations?verifiable=true&taxon_id=980542&preferred_place_id=6734) (~2.5 mm) and [A. varro selama](https://www.inaturalist.org/search?q=Arhopala+varro) (~1.5 mm). The camdeo group is identified by a restricted dark patch in FW underside space 1b with a clearly defined pale bordering line. In field photos this area is often hidden under the hindwing — if FW space 1b is not clearly visible, select Cannot determine; the key will continue without this character.",
-    "choices": [
-      "Yes — restricted dark patch present in FW space 1b with pale bordering line (camdeo group)",
-      "No — no dark patch present in FW space 1b"
-    ],
-    "section": "FW space 1b",
-    "applicable_groups": [],
-    "applicable_tails": [
-      "tailed"
-    ],
-    "cp_ref": []
-  },
-  {
     "id": "q_long_tail_length",
     "question": "What is the underside ground colour and overall appearance?",
     "hint": "When FW space 1b and the HW spot arrangement are both unclear, use these field characters to separate the long-tailed species. [A. aedias](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498179&preferred_place_id=6734) (Large Metallic Oakblue): ground colour hair brown; spots narrowly outlined in pale buff lines; HW spots 5–6–7 in echelon (spot 6 nearer to spot 5); large species (FW 20–29 mm); rounded FW apex; tail ~6 mm. [A. corinda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=793494&preferred_place_id=6734): ground colour sometimes glazed with purple wash; large dark patch visible under FW cell when not obscured; FW apex distinctly pointed with straight termen; tail ~3.5 mm. [A. overdijkinki](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1390509&preferred_place_id=6734) (eumolphus group): hair brown underside; HW spot 6 directly below spot 7 (not in echelon); tail ~5 mm. Corinda subspecies: acestes (Malay Peninsula and Singapore), corestes (Langkawi). Aedias subspecies: agnis (standard); meritatas (Langkawi).",
@@ -148,22 +120,6 @@
       30
     ],
     "cp_confidence": "high"
-  },
-  {
-    "id": "q_long_tail_spot4",
-    "question": "On the hindwing underside, how are postdiscal spots 5, 6 and 7 arranged?",
-    "hint": "See main hint above for descriptions of each arrangement. In this branch (long-tailed species): ‘Widely out of line’ leads to the eumolphus group ([A. overdijkinki](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1390509&preferred_place_id=6734), [A. eumolphus](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498188&preferred_place_id=6734), [A. horsfieldi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=888216&preferred_place_id=6734) etc.); ‘In or near the postdiscal row’ covers all other long-tailed species including [A. aedias](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498179&preferred_place_id=6734) (echelon) and [A. corinda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=793494&preferred_place_id=6734) (near row).",
-    "choices": [
-      "Postdiscal spots in spaces 7, 6 and 5 with their centres widely out of line; the spot in space 6 with its inner edge in line with, or inside, the inner edge of the spot in space 7, and usually touching or overlapping the end-cell bar (except A. ace and A. azinis)",
-      "Postdiscal spots in spaces 7, 6 and 5 in echelon, and with their centres more or less in line; the spot in space 6 nearer the spot in space 5 than the end-cell bar",
-      "Postdiscal spots in spaces 7, 6 and 5 in echelon, and with their centres more or less in line; the spot in space 6 nearer the spot in space 5 than the end-cell bar"
-    ],
-    "section": "HW spot series",
-    "applicable_groups": [],
-    "applicable_tails": [
-      "tailed"
-    ],
-    "cp_ref": []
   },
   {
     "id": "q_ganesa_basal_s11",
@@ -258,34 +214,6 @@
       41
     ],
     "cp_confidence": "high"
-  },
-  {
-    "id": "q_alesia_ground_colour",
-    "question": "Is the underside ground colour pale grey-brown — distinctly paler than the typical hair-brown Arhopala underside — with the hindwing spaces 4–5 spots and end-cell bar pale and low-contrast (each ringed by a black border, then a white outer ring), while the forewing postdiscal band remains strongly dark and contrasts sharply against the pale ground?",
-    "hint": "(per field-photo review) Distinctive early-exit character for [A. alesia sacharja](https://www.inaturalist.org/search?q=Arhopala+alesia): underside ground colour pale grey-brown, not the typical hair-brown. HW postdiscal spots in spaces 4–5 and the end-cell bar are very pale, close to the ground colour with little contrast, each ringed by a black border and then a white outer ring — yet the FW postdiscal band is almost entirely dark/black, strongly contrasting against the pale ground. Its only close rival, [A. barami penanga](https://www.inaturalist.org/observations?verifiable=true&taxon_id=958932&preferred_place_id=6734), is typical hair-brown underside with solid spots darker than the ground colour — answer No for it. If unsure, answer No and continue; the spot-6/size characters ahead still separate the two.",
-    "choices": [
-      "Yes — pale grey-brown ground colour; HW spaces 4–5 spots and end-cell bar pale, ringed black then white, low-contrast; FW band strongly dark by contrast",
-      "No — typical hair-brown underside; spots solid, darker than the ground colour"
-    ],
-    "section": "Colour & upperside",
-    "applicable_groups": [],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
-    "id": "q_alaconia_wedge_tailed",
-    "question": "In hindwing underside spaces 4 and 5, are the submarginal spots prominently black and wedge-shaped (∧), with the postdiscal spots large and edged by a thick, pale border?",
-    "hint": "(per field-photo review) This combination — bold, blackish wedge-shaped (∧) submarginal spots in HW spaces 4–5, paired with large postdiscal spots bordered by a conspicuously thick pale margin — is unique to the tailed f. kempi form of [Arhopala alaconia media](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880741&preferred_place_id=6734) among Malaysian Arhopala and is usually clear even in average photos. If present, you can identify the species directly here without checking HW spot 6 position/shape.",
-    "choices": [
-      "Yes — HW spaces 4–5 submarginal spots black, wedge-shaped (∧); postdiscal spots large with a thick pale border",
-      "No — HW spaces 4–5 submarginal spots not wedge-shaped, or postdiscal spots not thickly pale-bordered"
-    ],
-    "section": "Group characters",
-    "applicable_groups": [],
-    "applicable_tails": [
-      "tailed"
-    ],
-    "cp_ref": []
   },
   {
     "id": "q_tailed_alitaeus",
@@ -436,39 +364,6 @@
       155
     ],
     "cp_confidence": "high"
-  },
-  {
-    "id": "q_amphimuta_sub",
-    "question": "Within the amphimuta group (echelon HW spots 5–7), which subgroup best fits the specimen?",
-    "hint": "Four subgroups. **Muta subgroup** ([A. muta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=780491&preferred_place_id=6734), [A. moorei](https://www.inaturalist.org/observations?verifiable=true&taxon_id=780493&preferred_place_id=6734), [A. tropaea](https://www.inaturalist.org/observations?verifiable=true&taxon_id=785409&preferred_place_id=6734)): HW postdiscal band **completely dislocated** at vein 2, AND FW postdiscal spots 2 and 3 in echelon (spot 3 shifted outward toward the termen). **Kurzi subgroup** ([A. kurzi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1149928&preferred_place_id=6734)): band completely dislocated; HW tornus very rounded; FW spot 3 elongated toward base; FW spot 1b placed midway between the end-cell bar and spot 2. **Perimuta subgroup** ([A. perimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=448212&preferred_place_id=6734), [A. metamuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340245&preferred_place_id=6734), [A. antimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498184&preferred_place_id=6734)): band completely dislocated; FW spots 2 and 3 roughly in line (not echelon). Two follow-up questions separate these three subgroups: first kurzi (via HW spot 4–5 alignment), then muta from perimuta (via FW spots 2–3 echelon). **Amphimuta subgroup** (largest, 12 spp.): spots rounded, band **partially** dislocated — the two portions remain connected at vein 2; cilia often prolonged into a short tooth at vein 2.\n\nIf you cannot judge the spot shape (quadrate/banded vs rounded) or whether the HW postdiscal band is dislocated at vein 2, choose 'Cannot determine' — [A. antimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498184&preferred_place_id=6734) (perimuta subgroup) is by far the most abundant species in this group and can still be recognized by its own characters (spot 6 positioned directly below spot 7, touching or overlapping the end-cell bar, with a thread-like male border), while [A. perimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=448212&preferred_place_id=6734) and [A. metamuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340245&preferred_place_id=6734) have their own distinctive HW colours.",
-    "choices": [
-      "HW underside postdiscal spots more quadrate/banded (muta subgroup)",
-      "HW postdiscal band completely dislocated at vein 2 — clear visible gap between the two separate portions (kurzi, muta, or perimuta subgroup)",
-      "Spots rounded; tailed — a distinct tail present at vein 2 (A. delta)",
-      "Spots rounded; tailless — cilia may be prolonged but no distinct tail at vein 2"
-    ],
-    "section": "HW spot series",
-    "applicable_groups": [
-      "amphimuta"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
-    "id": "q_amphimuta_dislocated_split",
-    "question": "On the hindwing underside, are postdiscal spots 4 and 5 in a precise, straight (vertical) alignment with each other, distinct from the broader 5-6-7 echelon?",
-    "hint": "[A. kurzi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1149928&preferred_place_id=6734) (sole member of the kurzi subgroup, tailless with a very rounded HW tornus): spots 5, 6 and 7 are roughly in echelon, but spots 4 and 5 specifically line up in a tight, straight vertical alignment — a more reliable cue than the broader 5-6-7 echelon. The FW underside also has a spot in space 1b shifted inward, placed midway between the end-cell bar and the postdiscal spot in space 2.\n\nIn the perimuta subgroup — [A. antimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498184&preferred_place_id=6734) (by far the most abundant amphimuta-group species), [A. perimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=448212&preferred_place_id=6734), and [A. metamuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340245&preferred_place_id=6734) — spots 4 and 5 are NOT in this tight alignment. Instead, spot 6 is displaced well past the postdiscal row, positioned directly below spot 7 (its inner edge in line with or inside the inner edge of spot 7), typically touching or overlapping the end-cell bar.\n\nIf the FW underside basal cell spot is absent, this points to [A. avathina avathina](https://www.inaturalist.org/observations?verifiable=true&taxon_id=888416&preferred_place_id=6734) (amphimuta subgroup) instead — select that option below.\n\nIf neither alignment is clearly visible, choose 'Cannot determine' — [A. antimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498184&preferred_place_id=6734) is far more common than [A. kurzi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1149928&preferred_place_id=6734), so the key will continue with the perimuta subgroup.",
-    "choices": [
-      "Yes — HW spots 4 and 5 precisely aligned in a straight vertical line (A. kurzi)",
-      "No — spot 6 displaced well past the row, positioned directly below spot 7, touching or overlapping the end-cell bar (not kurzi)",
-      "FW underside basal cell spot is absent (consider A. avathina avathina)"
-    ],
-    "section": "HW spot series",
-    "applicable_groups": [
-      "amphimuta"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
   },
   {
     "id": "q_amphimuta_fw_spaces",
@@ -732,21 +627,6 @@
     "cp_confidence": "high"
   },
   {
-    "id": "q_agelastus_vs_muta",
-    "question": "Are the hindwing underside postdiscal spots more quadrate (squarish or banded) rather than rounded, with the forewing postdiscal spot in space 2 stepped outward toward the termen?",
-    "hint": "In the muta subgroup ([A. moorei busa](https://www.inaturalist.org/observations?verifiable=true&taxon_id=780493&preferred_place_id=6734), [A. muta maranda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=780491&preferred_place_id=6734), [A. tropaea](https://www.inaturalist.org/observations?verifiable=true&taxon_id=780493&preferred_place_id=6734)) the postdiscal spots are more quadrate or banded, and the FW postdiscal spot in space 2 is stepped outward (displaced toward the termen) relative to the main band. The agelastus group has more rounded, macular spots and FW space 2 is not stepped outward.",
-    "choices": [
-      "Yes — HW spots more quadrate/banded; FW space 2 stepped outward toward the termen",
-      "No — HW spots more rounded/macular; FW space 2 not stepped outward"
-    ],
-    "section": "Hindwing",
-    "applicable_groups": [
-      "agelastus"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
     "id": "q_tailless_not_slightly_check",
     "question": "Is the HW postdiscal band at vein 2 fully separated into two distinct portions — a clear gap visible between them?",
     "hint": "The HW postdiscal band at vein 2 is fully broken into two distinct portions with a clear gap in [A. kurzi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1149928&preferred_place_id=6734) (band widely dislocated — diagnostic for the kurzi subgroup) and in [A. metamuta metamuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340245&preferred_place_id=6734) (even though spot 6 is only slightly displaced, the band still shows a clear break). In the camdeo, amphimuta and most other non-displaced tailless groups, the band is continuous across vein 2 with no such gap.",
@@ -898,21 +778,6 @@
       46
     ],
     "cp_confidence": "high"
-  },
-  {
-    "id": "q_eumolphus_vs_alea",
-    "question": "Does the hindwing have a projecting tornal lobe (a bulge at the anal angle)?",
-    "hint": "Separates the eumolphus group (no tornal lobe; FW spot 4 shifted basad) from the cleander/alea group (small but distinct tornal lobe; FW spot 4 in line). Even a subtle tornal lobe counts as 'Yes'.",
-    "choices": [
-      "Yes — a tornal lobe (bulge at the anal angle) is present, even if small",
-      "No — anal angle plain or rounded; no tornal lobe (bulge) at all"
-    ],
-    "section": "Group characters",
-    "applicable_groups": [
-      "eumolphus"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
   },
   {
     "id": "q_rama_eumolphus_gate",
@@ -1169,21 +1034,6 @@
     "cp_confidence": "high"
   },
   {
-    "id": "q_alitaeus_s1_marks",
-    "question": "Are the underside markings clearly visible and annular (ring-like), strongly contrasting with the ground colour?",
-    "hint": "[A. alitaeus](https://www.inaturalist.org/observations?verifiable=true&taxon_id=528441&preferred_place_id=6734): markings purple-brown, annular/macular, clearly contrasting with the pale slatey-purple ground colour; HW postdiscal spot 6 rounded, touching/overlapping the end-cell bar; spots 5, 6 and 7 widely out of line; HW postdiscal band completely dislocated at vein 2.\n[A. pseudomuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498185&preferred_place_id=6734): markings faint, hair-brown, barely darker than the ground colour; HW postdiscal spot 6 directly below spot 7, also touching/overlapping the end-cell bar, outer edge curved outward (convex); spots 5, 6 and 7 also widely out of line; HW postdiscal band completely dislocated at vein 2.",
-    "choices": [
-      "Yes — markings annular and clearly contrasting with the ground colour",
-      "No — markings faint, barely darker than ground colour"
-    ],
-    "section": "Wing shape",
-    "applicable_groups": [
-      "alitaeus"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
     "id": "q_alitaeus_s2_color",
     "question": "Which best describes the underside ground colour?",
     "hint": "[A. havilandi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1168050&preferred_place_id=6734): pale slatey-purple with strongly contrasting reddish-brown markings; male upperside has a thread-like black border. [A. ariana](https://www.inaturalist.org/observations?verifiable=true&taxon_id=816304&preferred_place_id=6734): dark brown with a faint purplish wash. [A. aida](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880740&preferred_place_id=6734): brown with a slatey to purplish glaze and a slightly produced FW apex. [A. elopura](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880746&preferred_place_id=6734) and [A. arianaga](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1556287&preferred_place_id=6734): hair-brown with markings barely darker than the ground colour.",
@@ -1401,36 +1251,6 @@
     "cp_confidence": "high"
   },
   {
-    "id": "q_amph_s7_cd",
-    "question": "What is the forewing length, and are the hindwing cilia prolonged into a short tooth at vein 2?",
-    "hint": "When the upperside is not visible, FW size and the HW cilia tooth are the best underside characters. [A. amphimuta amphimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498183&preferred_place_id=6734) is larger (FW 20–23 mm) and often has a short tooth-like prolongation of the cilia at vein 2 (may be inconspicuous in worn specimens). [A. zylda elioti](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340244&preferred_place_id=6734) is smaller (FW 16–17 mm) with evenly rounded HW cilia and no tooth at vein 2.",
-    "choices": [
-      "Larger (FW ~20–23 mm); HW cilia often form a short tooth at vein 2",
-      "Smaller (FW ~16–17 mm); HW cilia evenly rounded, no tooth at vein 2"
-    ],
-    "section": "Hindwing",
-    "applicable_groups": [
-      "amphimuta"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
-    "id": "q_amph_geo",
-    "question": "Is the specimen from Borneo (not the Malay Peninsula)?",
-    "hint": "Three amphimuta subgroup members are Bornean endemics: [A. alica](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1495881&preferred_place_id=6734) (thread-like border), [A. baluensis](https://www.inaturalist.org/observations?verifiable=true&taxon_id=888417&preferred_place_id=6734) (lacks white spot in HW cilia space 1a), and [A. dajagaka](https://www.inaturalist.org/search?q=Arhopala+dajagaka) (female has thick borders and darker venation). The remaining 6 species at this point are Malay Peninsula species.",
-    "choices": [
-      "Yes — Bornean specimen",
-      "No — Malay Peninsula specimen"
-    ],
-    "section": "Size & location",
-    "applicable_groups": [
-      "amphimuta"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
     "id": "q_amph_colour",
     "question": "What is the male's overall upperside colour?",
     "hint": "[A. major](https://www.inaturalist.org/observations?verifiable=true&taxon_id=429756&preferred_place_id=6734) is the brightest: cool, saturated blue with no violet tone. [A. stubbsi](https://www.inaturalist.org/search?q=Arhopala+stubbsi) is dull bluish-purple (blue still dominates). Both have the broad ≥1.5 mm border. All others have a violet component: [A. amphimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498183&preferred_place_id=6734) is warm violet-purple (reddish); [A. zylda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340244&preferred_place_id=6734) and [A. sceva](https://www.inaturalist.org/observations?verifiable=true&taxon_id=888422&preferred_place_id=6734) are violet-blue (cooler, but clearly violet); [A. moolaiana](https://www.inaturalist.org/observations?verifiable=true&taxon_id=549326&preferred_place_id=6734) is shining violet-blue. If the upperside is not visible, choose Cannot determine — the key continues using border width and underside characters.",
@@ -1576,21 +1396,6 @@
     "cp_confidence": "high"
   },
   {
-    "id": "q_kurzi_metamuta_check",
-    "question": "Do HW postdiscal spots 4 and 5 precisely align in a straight vertical line — distinct from the broader 5-6-7 echelon?",
-    "hint": "In [A. kurzi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1149928&preferred_place_id=6734) (sole member of the kurzi subgroup, tailless with a very rounded HW tornus): spots 5, 6 and 7 are roughly in echelon, and specifically spots 4 and 5 line up in a tight, straight vertical alignment — a reliable distinguishing cue. In [A. metamuta metamuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340245&preferred_place_id=6734), spots 4 and 5 are not in this precise alignment.",
-    "choices": [
-      "Yes — HW spots 4 and 5 precisely aligned in a straight vertical line (A. kurzi)",
-      "No — spots 4 and 5 not in tight vertical alignment (A. metamuta)"
-    ],
-    "section": "HW spot series",
-    "applicable_groups": [
-      "amphimuta"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
     "id": "q_anthelus_s1",
     "question": "Does the forewing underside have at least 3 spots in space 11, AND does the hindwing underside have 2 subbasal spots in space 8?",
     "hint": "[A. anthelus grahami](https://www.inaturalist.org/observations?verifiable=true&taxon_id=149211&preferred_place_id=6734) (anthelus subgroup): EXTRA spots — ≥3 in FW space 11 and 2 subbasal spots in HW space 8; spots on FW and upper HW half are deep purple-brown; FW 28 mm. [A. achelous achelous](https://www.inaturalist.org/observations?verifiable=true&taxon_id=940963&preferred_place_id=6734) (achelous subgroup): NO spots in FW space 11 and only a single spot at the base of HW space 8; FW 22 mm. The nominate shows a strong purple tinge on the underside; subspecies malu (Kedawi) lacks most of this purple tinge.",
@@ -1663,21 +1468,6 @@
     "cp_confidence": "high"
   },
   {
-    "id": "q_aurea_brown2",
-    "question": "In which region was this butterfly observed?",
-    "hint": "[A. aurea](https://www.inaturalist.org/observations?verifiable=true&taxon_id=429759&preferred_place_id=6734) is recorded from Peninsular Malaysia and Singapore only — it is not found in Borneo. [A. borneensis](https://www.inaturalist.org/observations?verifiable=true&taxon_id=925156&preferred_place_id=6734) is a Bornean endemic (Sabah, Sarawak, Brunei, Kalimantan) and has not been recorded from the Malay Peninsula. These two species are allopatric, so locality alone is decisive here.",
-    "choices": [
-      "Peninsular Malaysia or Singapore",
-      "Borneo (Sabah, Sarawak, Brunei, or Kalimantan)"
-    ],
-    "section": "Colour & upperside",
-    "applicable_groups": [
-      "alitaeus"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
     "id": "q_camdeo_c1",
     "question": "Is there a spot in forewing underside space 11?",
     "hint": "[A. anarte](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340240&preferred_place_id=6734) is one of the largest and most beautiful species in the genus, easily recognized by a central spot in FW space 11. Male: shining pale silvery blue overlaid with violet toward the margins. No other camdeo subgroup member has this spot.",
@@ -1748,22 +1538,6 @@
       38
     ],
     "cp_confidence": "high"
-  },
-  {
-    "id": "q_belphoebe_cell_spots_check",
-    "question": "On the hindwing underside, how large are the sub-discal spots, and how close is the row to the end-cell bar?",
-    "hint": "[A. belphoebe cowani](https://www.inaturalist.org/search?q=Arhopala+belphoebe) has notably large HW sub-discal spots that sit close to, almost touching, the end-cell bar. Compare against muta-subgroup species sharing the same echelon spot arrangement: [A. moorei busa](https://www.inaturalist.org/observations?verifiable=true&taxon_id=780493&preferred_place_id=6734) has normal-sized spots with a clear gap from the bar; [A. tropaea](https://www.inaturalist.org/observations?verifiable=true&taxon_id=785409&preferred_place_id=6734) has noticeably small spots.",
-    "choices": [
-      "Large — spots large, almost touching the end-cell bar",
-      "Normal — spots normal-sized, with a clear gap from the end-cell bar",
-      "Very small — spots noticeably small"
-    ],
-    "section": "Forewing",
-    "applicable_groups": [
-      "camdeo"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
   },
   {
     "id": "q_camdeo_c4",
@@ -2295,21 +2069,6 @@
     "cp_confidence": "high"
   },
   {
-    "id": "q_eumolphus_acute",
-    "question": "Where was this specimen found?",
-    "hint": "Both acute-apex species are similar; geography is the most reliable separator when the upperside is not visible. tameanga is a Bornean endemic; hellenore occurs on the Peninsula. If the upperside is visible: hellenore has a thread-width border above vein 4; tameanga has a broader border.",
-    "choices": [
-      "Borneo (Sabah / Sarawak / Brunei)",
-      "Malay Peninsula (or unknown locality)"
-    ],
-    "section": "Wing shape",
-    "applicable_groups": [
-      "eumolphus"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
-  },
-  {
     "id": "q_ganesa_s7_gap",
     "question": "Is the gap between the outer and central spots in hindwing space 7 conspicuously whitened?",
     "hint": "Three of the five Peninsular ganesa species ([A. ammon](https://www.inaturalist.org/observations?verifiable=true&taxon_id=506221&preferred_place_id=6734), [A. ammonides](https://www.inaturalist.org/observations?verifiable=true&taxon_id=470744&preferred_place_id=6734), [A. elizabethae](https://www.inaturalist.org/search?q=Arhopala+elizabethae)) have a conspicuously whitened gap between the outer and central spots in HW space 7. [A. ariel](https://www.inaturalist.org/observations?verifiable=true&taxon_id=885911&preferred_place_id=6734) and [A. paraganesa](https://www.inaturalist.org/observations?verifiable=true&taxon_id=333568&preferred_place_id=6734) lack this whitening.",
@@ -2578,21 +2337,6 @@
       61
     ],
     "cp_confidence": "high"
-  },
-  {
-    "id": "q_camdeo_c5_size",
-    "question": "What is the forewing length (base to apex)?",
-    "hint": "[A. semperi russelli](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1148362&preferred_place_id=6734) is a large, rare species with FW length approximately 28.0 mm. [A. camdana camdana](https://www.inaturalist.org/search?q=Arhopala+camdana) is distinctly smaller, FW approximately 21.0 mm. Forewing length alone can separate these two even when the male upperside (used in the previous question) is not visible.",
-    "choices": [
-      "Large — FW approximately 28.0 mm",
-      "Smaller — FW approximately 21.0 mm or less"
-    ],
-    "section": "Forewing",
-    "applicable_groups": [
-      "camdeo"
-    ],
-    "applicable_tails": [],
-    "cp_ref": []
   },
   {
     "id": "q_cleander_syndrome",
