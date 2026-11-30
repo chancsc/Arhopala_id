@@ -347,6 +347,38 @@
       .ed-prefill-clear-btn { border-color: #8a7020; color: #e8c860; }
     }
 
+    /* ── New question modal ── */
+    .ed-nq-choices { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.8rem; }
+    .ed-nq-choice-row { display: flex; gap: 0.4rem; align-items: center; }
+    .ed-nq-choice-row .ed-modal-input { margin-bottom: 0; flex: 1; }
+    .ed-nq-remove-btn {
+      background: none; border: 1px solid var(--border); border-radius: 4px;
+      color: var(--text-muted); padding: 0.2rem 0.45rem; cursor: pointer; font-size: 0.85rem; flex-shrink: 0;
+    }
+    .ed-nq-remove-btn:hover { border-color: #c0392b; color: #c0392b; }
+    .ed-nq-add-choice-btn {
+      background: none; border: 1px dashed var(--border); border-radius: 5px;
+      color: var(--text-muted); padding: 0.25rem 0.65rem; cursor: pointer; font-size: 0.78rem;
+      align-self: flex-start;
+    }
+    .ed-nq-add-choice-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .ed-nq-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .ed-nq-col { flex: 1; min-width: 120px; }
+    .ed-nq-checks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .ed-nq-check { display: flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; cursor: pointer; }
+    .ed-nq-check input { cursor: pointer; }
+    .ed-custom-q-badge {
+      display: inline-block; font-size: 0.65rem; font-weight: 700;
+      background: #e8f4e8; color: #2d5a27; border: 1px solid #a0cca0;
+      border-radius: 999px; padding: 0.05rem 0.4rem; margin-left: 0.3rem; vertical-align: middle;
+    }
+    @media (prefers-color-scheme: dark) {
+      .ed-custom-q-badge { background: #1a3020; color: #80cc80; border-color: #3a6040; }
+    }
+    .ed-nq-id-row { display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.8rem; }
+    .ed-nq-id-row .ed-modal-input { margin-bottom: 0; flex: 1; font-family: monospace; font-size: 0.82rem; }
+    .ed-nq-id-hint { font-size: 0.72rem; color: var(--text-muted); }
+
     /* ── Save banner ── */
     .ed-save-banner {
       position: fixed; bottom: 1rem; right: 1rem; z-index: 50;
@@ -376,6 +408,7 @@
     <div class="ed-topbar">
       <span class="ed-title">Arhopala — Edit Mode</span>
       <span class="ed-topbar-progress" id="ed-topbar-progress" style="display:none"></span>
+      <button class="ed-topbar-btn" onclick="edOpenNewQModal()">+ New question</button>
       <button class="ed-topbar-btn accent" onclick="edOpenPresetModal()">Load region preset</button>
       <button class="ed-topbar-btn" onclick="edShowExport()">Export JSON</button>
       <button class="ed-topbar-btn" onclick="edImport()">Import</button>
@@ -400,6 +433,7 @@
           <button onclick="edShowExport()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Export JSON</button>
           <button onclick="edImport()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Import JSON</button>
           <button onclick="edClearSession()" style="font-size:0.75rem;color:#c0392b;background:none;border:1px solid #e8b4b0;border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Clear session ✕</button>
+          <button onclick="edExportQuestions()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;" title="Download edit_questions.json with any new questions you added">↓ edit_questions.json</button>
         </div>
       </div>
 
@@ -459,13 +493,95 @@
     </div>
   </div>
 
+  <!-- New question modal -->
+  <div class="ed-modal-backdrop" id="ed-new-q-modal" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+    <div class="ed-modal" style="max-width:520px;max-height:90vh;overflow-y:auto;">
+      <h2>New question</h2>
+
+      <div class="ed-modal-label">Question text *</div>
+      <textarea class="ed-modal-input" id="ed-nq-text" rows="2"
+        style="resize:vertical;font-size:0.88rem"
+        oninput="edNqAutoId(this.value)" placeholder="e.g. Is spot 6 sinuous on its outer edge?"></textarea>
+
+      <div class="ed-modal-label">Hint (photo tip, optional)</div>
+      <textarea class="ed-modal-input" id="ed-nq-hint" rows="2"
+        style="resize:vertical;font-size:0.85rem;margin-bottom:0.8rem"
+        placeholder="e.g. Look at the lower part of the postdiscal series…"></textarea>
+
+      <div class="ed-modal-label">Answer choices * (min 2)</div>
+      <div class="ed-nq-choices" id="ed-nq-choices">
+        <div class="ed-nq-choice-row">
+          <input class="ed-modal-input" placeholder="Choice 1 (e.g. Yes)">
+          <button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>
+        </div>
+        <div class="ed-nq-choice-row">
+          <input class="ed-modal-input" placeholder="Choice 2 (e.g. No)">
+          <button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>
+        </div>
+      </div>
+      <button type="button" class="ed-nq-add-choice-btn" onclick="edAddQChoice()">+ Add choice</button>
+
+      <div class="ed-nq-row" style="margin-top:0.8rem">
+        <div class="ed-nq-col">
+          <div class="ed-modal-label">Section *</div>
+          <select class="ed-modal-input" id="ed-nq-section" style="margin-bottom:0">
+            <option value="Structure">Structure</option>
+            <option value="HW spot series">HW spot series</option>
+            <option value="FW space 1b">FW space 1b</option>
+            <option value="Forewing">Forewing</option>
+            <option value="Hindwing">Hindwing</option>
+            <option value="Spot shape">Spot shape</option>
+            <option value="Colour &amp; upperside">Colour &amp; upperside</option>
+            <option value="Wing shape">Wing shape</option>
+            <option value="Size &amp; location">Size &amp; location</option>
+            <option value="Group characters">Group characters</option>
+          </select>
+        </div>
+        <div class="ed-nq-col">
+          <div class="ed-modal-label">C&amp;P couplet # *</div>
+          <input class="ed-modal-input" id="ed-nq-cp" type="number" min="1" max="214"
+            style="margin-bottom:0" placeholder="e.g. 47">
+        </div>
+      </div>
+
+      <div class="ed-nq-row">
+        <div class="ed-nq-col">
+          <div class="ed-modal-label">Applicable groups</div>
+          <div class="ed-nq-checks">
+            <label class="ed-nq-check"><input type="checkbox" id="ed-nq-g-tailed" checked> Tailed</label>
+            <label class="ed-nq-check"><input type="checkbox" id="ed-nq-g-tailless"> Tailless</label>
+          </div>
+        </div>
+        <div class="ed-nq-col">
+          <div class="ed-modal-label">Applicable tails</div>
+          <div class="ed-nq-checks">
+            <label class="ed-nq-check"><input type="checkbox" id="ed-nq-t-long" checked> Long</label>
+            <label class="ed-nq-check"><input type="checkbox" id="ed-nq-t-short" checked> Short</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="ed-modal-label">Auto-generated ID (editable)</div>
+      <div class="ed-nq-id-row">
+        <input class="ed-modal-input" id="ed-nq-id" type="text" placeholder="q_..." spellcheck="false"
+          oninput="this._userEdited=!!this.value">
+        <span class="ed-nq-id-hint">Must start with q_</span>
+      </div>
+
+      <div class="ed-modal-btns">
+        <button class="ed-modal-cancel" onclick="document.getElementById('ed-new-q-modal').style.display='none'">Cancel</button>
+        <button class="ed-modal-ok" onclick="edConfirmNewQ()">Add question</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Hidden file input for import -->
   <input type="file" id="ed-import-file" accept=".json" style="display:none" onchange="edHandleImport(event)">
 
   <script>
   // ── State ──────────────────────────────────────────────────────────────
   const LS_KEY = 'arhopala_edit_v1';
-  let edState = { region: '', species: {} };
+  let edState = { region: '', species: {}, customQuestions: [] };
   let edQuestions = [];
   let edCurrentSp = null;
   let edInatTimer = null;
@@ -488,6 +604,11 @@
   async function edLoadQuestions() {
     const r = await fetch('data/edit_questions.json');
     edQuestions = await r.json();
+    // Merge custom questions saved in state (avoid duplicates by id)
+    if (edState.customQuestions && edState.customQuestions.length) {
+      const baseIds = new Set(edQuestions.map(q => q.id));
+      edState.customQuestions.forEach(q => { if (!baseIds.has(q.id)) edQuestions.push(q); });
+    }
   }
 
   async function edLoadMalaysiaPrefill() {
@@ -1181,6 +1302,110 @@
     const answered = Object.keys(sp.answers || {}).length;
     el.textContent = answered + ' / ' + edQuestions.length + ' answered';
     el.style.display = '';
+  }
+
+  // ── New question ──────────────────────────────────────────────────────
+  function edOpenNewQModal() {
+    document.getElementById('ed-nq-text').value = '';
+    document.getElementById('ed-nq-hint').value = '';
+    document.getElementById('ed-nq-cp').value = '';
+    document.getElementById('ed-nq-id').value = '';
+    document.getElementById('ed-nq-g-tailed').checked = true;
+    document.getElementById('ed-nq-g-tailless').checked = false;
+    document.getElementById('ed-nq-t-long').checked = true;
+    document.getElementById('ed-nq-t-short').checked = true;
+    document.getElementById('ed-nq-choices').innerHTML = `
+      <div class="ed-nq-choice-row">
+        <input class="ed-modal-input" placeholder="Choice 1 (e.g. Yes)">
+        <button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>
+      </div>
+      <div class="ed-nq-choice-row">
+        <input class="ed-modal-input" placeholder="Choice 2 (e.g. No)">
+        <button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>
+      </div>`;
+    document.getElementById('ed-new-q-modal').style.display = 'flex';
+    setTimeout(() => document.getElementById('ed-nq-text').focus(), 50);
+  }
+
+  function edAddQChoice() {
+    const wrap = document.getElementById('ed-nq-choices');
+    const n = wrap.querySelectorAll('.ed-nq-choice-row').length + 1;
+    const row = document.createElement('div');
+    row.className = 'ed-nq-choice-row';
+    row.innerHTML = `<input class="ed-modal-input" placeholder="Choice ${n}"><button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>`;
+    wrap.appendChild(row);
+    row.querySelector('input').focus();
+  }
+
+  function edRemoveQChoice(btn) {
+    if (document.querySelectorAll('#ed-nq-choices .ed-nq-choice-row').length <= 2) return;
+    btn.closest('.ed-nq-choice-row').remove();
+  }
+
+  function edNqAutoId(text) {
+    const id = 'q_' + text.toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30);
+    const el = document.getElementById('ed-nq-id');
+    if (!el._userEdited) el.value = id;
+  }
+
+  function edConfirmNewQ() {
+    const text = document.getElementById('ed-nq-text').value.trim();
+    if (!text) { alert('Question text is required.'); return; }
+
+    const cpVal = document.getElementById('ed-nq-cp').value.trim();
+    const cpNum = parseInt(cpVal);
+    if (!cpVal || isNaN(cpNum) || cpNum < 1 || cpNum > 214) {
+      alert('Enter a valid C&P couplet number (1–214).'); return;
+    }
+
+    const choices = [...document.querySelectorAll('#ed-nq-choices input')]
+      .map(i => i.value.trim()).filter(Boolean);
+    if (choices.length < 2) { alert('Add at least 2 choices.'); return; }
+
+    const section = document.getElementById('ed-nq-section').value;
+    const groups = [];
+    if (document.getElementById('ed-nq-g-tailed').checked) groups.push('tailed');
+    if (document.getElementById('ed-nq-g-tailless').checked) groups.push('tailless');
+    const tails = [];
+    if (document.getElementById('ed-nq-t-long').checked) tails.push('long');
+    if (document.getElementById('ed-nq-t-short').checked) tails.push('short');
+
+    let id = document.getElementById('ed-nq-id').value.trim();
+    if (!id || !id.startsWith('q_')) id = edNqAutoIdStr(text);
+    // Ensure uniqueness
+    const allIds = new Set(edQuestions.map(q => q.id));
+    if (allIds.has(id)) {
+      let i = 2; while (allIds.has(id + '_' + i)) i++;
+      id = id + '_' + i;
+    }
+
+    const hint = document.getElementById('ed-nq-hint').value.trim();
+    const newQ = { id, question: text, choices, section,
+      applicable_groups: groups, applicable_tails: tails,
+      cp_ref: [cpNum], cp_confidence: 'high' };
+    if (hint) newQ.hint = hint;
+
+    if (!edState.customQuestions) edState.customQuestions = [];
+    edState.customQuestions.push(newQ);
+    edQuestions.push(newQ);
+    edSave();
+    document.getElementById('ed-new-q-modal').style.display = 'none';
+    // Re-render if a species is selected so the new question appears
+    if (edCurrentSp) edRenderQuestionnaire();
+  }
+
+  function edNqAutoIdStr(text) {
+    return 'q_' + text.toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30);
+  }
+
+  function edExportQuestions() {
+    const blob = new Blob([JSON.stringify(edQuestions, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'edit_questions.json';
+    a.click();
   }
 
   // ── Init ───────────────────────────────────────────────────────────────
