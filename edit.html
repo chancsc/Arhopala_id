@@ -398,6 +398,11 @@
         padding: 0.5rem 0;
       }
       .ed-sp-item { padding: 0.38rem 0.75rem; }
+      /* Topbar: wrap and hide desktop-only buttons (available in sidebar) */
+      .ed-topbar { flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem 0.75rem; }
+      .ed-topbar-btn { font-size: 0.74rem; padding: 0.2rem 0.5rem; }
+      .ed-topbar-btn.desktop-only { display: none; }
+      .ed-topbar-progress { font-size: 0.72rem; }
     }
   </style>
 </head>
@@ -410,8 +415,8 @@
       <span class="ed-topbar-progress" id="ed-topbar-progress" style="display:none"></span>
       <button class="ed-topbar-btn" onclick="edOpenNewQModal()">+ New question</button>
       <button class="ed-topbar-btn accent" onclick="edOpenPresetModal()">Load region preset</button>
-      <button class="ed-topbar-btn" onclick="edShowExport()">Export JSON</button>
-      <button class="ed-topbar-btn" onclick="edImport()">Import</button>
+      <button class="ed-topbar-btn desktop-only" onclick="edShowExport()">Export JSON</button>
+      <button class="ed-topbar-btn desktop-only" onclick="edImport()">Import</button>
       <a href="index.html" class="ed-topbar-btn" style="text-decoration:none">← Back</a>
     </div>
 
@@ -420,6 +425,7 @@
       <span class="ed-region-label">Region:</span>
       <span class="ed-region-current" id="ed-region-display">—</span>
       <button class="ed-region-save-btn" onclick="edEditRegion()" style="font-size:0.75rem;padding:0.2rem 0.55rem;">Change</button>
+      <span id="ed-place-info" style="display:none;font-size:0.74rem;color:var(--text-muted);font-style:italic;"></span>
     </div>
 
     <!-- Main layout -->
@@ -632,6 +638,15 @@
   function edRenderRegion() {
     const d = document.getElementById('ed-region-display');
     d.textContent = edState.region || '(not set)';
+    const pi = document.getElementById('ed-place-info');
+    if (pi) {
+      if (edState.inat_place_name) {
+        pi.textContent = 'iNat place: ' + edState.inat_place_name;
+        pi.style.display = '';
+      } else {
+        pi.style.display = 'none';
+      }
+    }
     if (!edState.region) edEditRegion();
   }
   function edEditRegion() {
@@ -645,10 +660,37 @@
   function edSaveRegion() {
     const v = document.getElementById('ed-region-input').value.trim();
     if (!v) return;
+    const regionChanged = v !== edState.region;
     edState.region = v;
     edSave();
     edRenderRegion();
     document.getElementById('ed-region-modal').style.display = 'none';
+    if (regionChanged) edFetchInatPlace(v);
+  }
+
+  async function edFetchInatPlace(regionName) {
+    try {
+      const r = await fetch(
+        `https://api.inaturalist.org/v1/places/autocomplete?q=${encodeURIComponent(regionName)}&per_page=5`
+      );
+      const d = await r.json();
+      const places = (d.results || []);
+      // Prefer admin_level places (islands, provinces, countries) over community places
+      const admin = places.find(p => p.admin_level != null) || places[0];
+      if (admin) {
+        edState.inat_place_id = admin.id;
+        edState.inat_place_name = admin.display_name || admin.name;
+        edSave();
+        edRenderRegion();
+        if (edCurrentSp) edRenderQuestionnaire();
+      }
+    } catch(e) { /* silent — iNat links work without a place filter */ }
+  }
+
+  function edInatLink(spUrl) {
+    if (!spUrl) return null;
+    if (edState.inat_place_id) return spUrl + '?place_id=' + edState.inat_place_id;
+    return spUrl;
   }
 
   // ── Species list ───────────────────────────────────────────────────────
@@ -882,7 +924,7 @@
         </div>
         <div class="ed-inat-wrap">
           ${sp.inat_url
-            ? `<a class="ed-inat-link" href="${escAttr(sp.inat_url)}" target="_blank" rel="noopener">iNat ↗</a>`
+            ? `<a class="ed-inat-link" href="${escAttr(edInatLink(sp.inat_url))}" target="_blank" rel="noopener">iNat ↗${edState.inat_place_name ? ` <span style="font-size:0.68rem;opacity:0.7">(${escHtml(edState.region)})</span>` : ''}</a>`
             : `<span class="ed-inat-link" style="color:var(--text-muted)">No iNat link</span>`}
           <button class="ed-inat-search-btn" onclick='edRefetchInat(${JSON.stringify(edCurrentSp)})'>Search iNat</button>
           <span id="ed-inat-inline-status" style="font-size:0.72rem;color:var(--text-muted)"></span>
@@ -1413,6 +1455,8 @@
     edLoad();
     await Promise.all([edLoadQuestions(), edLoadMalaysiaPrefill()]);
     edRenderRegion();
+    // Auto-fetch iNat place if region is set but place not yet looked up
+    if (edState.region && !edState.inat_place_id) edFetchInatPlace(edState.region);
     edRenderSpeciesList();
     // Event delegation for sidebar — avoids inline onclick attribute quoting issues
     document.getElementById('ed-sp-list').addEventListener('click', e => {
