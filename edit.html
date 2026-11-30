@@ -13,12 +13,17 @@
   <style>
     /* ── Layout ── */
     .ed-topbar {
-      position: sticky; top: 0; z-index: 20;
       background: var(--primary); color: #fff;
       display: flex; align-items: center; gap: 0.6rem;
       padding: 0.55rem 1rem; margin: -1rem -1rem 0;
     }
     .ed-title { font-size: 0.92rem; font-weight: 600; flex: 1; }
+    .ed-topbar-progress {
+      font-size: 0.78rem; font-weight: 600;
+      background: rgba(255,255,255,0.18); border-radius: 999px;
+      padding: 0.18rem 0.65rem; white-space: nowrap;
+      opacity: 0.9;
+    }
     .ed-topbar-btn {
       background: none; border: 1px solid rgba(255,255,255,0.4);
       color: #fff; border-radius: 5px;
@@ -369,6 +374,7 @@
     <!-- Top bar -->
     <div class="ed-topbar">
       <span class="ed-title">Arhopala — Edit Mode</span>
+      <span class="ed-topbar-progress" id="ed-topbar-progress" style="display:none"></span>
       <button class="ed-topbar-btn accent" onclick="edOpenPresetModal()">Load region preset</button>
       <button class="ed-topbar-btn" onclick="edShowExport()">Export JSON</button>
       <button class="ed-topbar-btn" onclick="edImport()">Import</button>
@@ -719,6 +725,7 @@
     if (!spNames.length || !edCurrentSp || !edState.species[edCurrentSp]) {
       empty.style.display = '';
       wrap.style.display = 'none';
+      edUpdateTopbarProgress();
       return;
     }
     empty.style.display = 'none';
@@ -896,6 +903,7 @@
       </div>`;
 
     wrap.innerHTML = html;
+    edUpdateTopbarProgress();
   }
 
   function edAnswer(qid, val) {
@@ -969,6 +977,7 @@
         if (badge) { badge.textContent = `${answered} ans`; badge.title = `${answered} questions answered`; }
       }
     });
+    edUpdateTopbarProgress();
   }
 
   // ── Search / filter ───────────────────────────────────────────────────
@@ -1157,6 +1166,17 @@
     }
     parts.push(escHtml(text.slice(last)));
     return parts.join('').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  // ── Topbar progress ───────────────────────────────────────────────────
+  function edUpdateTopbarProgress() {
+    const el = document.getElementById('ed-topbar-progress');
+    if (!el) return;
+    if (!edCurrentSp || !edState.species[edCurrentSp]) { el.style.display = 'none'; return; }
+    const sp = edState.species[edCurrentSp];
+    const answered = Object.keys(sp.answers || {}).length;
+    el.textContent = answered + ' / ' + edQuestions.length + ' answered';
+    el.style.display = '';
   }
 
   // ── Init ───────────────────────────────────────────────────────────────
