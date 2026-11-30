@@ -57,7 +57,10 @@
     "section": "Hindwing",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      157
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_epimuta",
@@ -73,7 +76,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      47
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_epimuta_alitaeus_split",
@@ -86,7 +92,10 @@
     "section": "Forewing",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      101
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_long_dark",
@@ -101,7 +110,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      24
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_moderate_camdeo",
@@ -132,7 +144,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      30
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_long_tail_spot4",
@@ -164,7 +179,10 @@
       "ganesa"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      202
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_cell_silver",
@@ -236,7 +254,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      41
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alesia_ground_colour",
@@ -279,7 +300,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      101
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_cleander",
@@ -294,7 +318,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      127
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_cleander_sub",
@@ -309,7 +336,10 @@
       "cleander"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      147
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_agrata",
@@ -325,7 +355,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      121
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_spot_arrangement",
@@ -363,7 +396,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      168
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_barami_alesia",
@@ -378,7 +414,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      170
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_aurea_check",
@@ -393,7 +432,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      155
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_amphimuta_sub",
@@ -441,7 +483,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      87
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_fulla",
@@ -457,7 +502,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      8
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_inornata",
@@ -472,7 +520,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      98
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_perimuta",
@@ -487,7 +538,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      93
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_hypomuta",
@@ -502,7 +556,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      48
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_hypomuta_camdeo_check",
@@ -517,7 +574,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      41
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_agesias",
@@ -532,7 +592,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      56
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alaconia_wedge_tailless",
@@ -548,7 +611,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      168
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_epimuta",
@@ -565,7 +631,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      47
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_epimuta_vein2",
@@ -580,7 +649,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      96
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_vein2_rama_check",
@@ -617,7 +689,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      98
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_epimuta_midway",
@@ -651,7 +726,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      167
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agelastus_vs_muta",
@@ -681,7 +759,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      96
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_camdeo",
@@ -696,7 +777,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      24
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_band_early",
@@ -711,7 +795,10 @@
     "applicable_tails": [
       "tailless"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      37
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_echelon",
@@ -730,7 +817,10 @@
     "conceptPeers": [
       "q_echelon_sep_check"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      9
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailless_rama",
@@ -767,7 +857,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      57
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agrata_ace_s1",
@@ -835,7 +928,10 @@
       "rama"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      156
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_corinda_hw_cell_length",
@@ -850,7 +946,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      155
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_abseus_species",
@@ -884,7 +983,10 @@
     "section": "Forewing",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      46
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agelastus_s1",
@@ -899,7 +1001,10 @@
       "agelastus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      125
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agelastus_s3",
@@ -914,7 +1019,10 @@
       "agelastus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      172
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agelastus_s4",
@@ -929,7 +1037,10 @@
       "agelastus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      168
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agelastus_s5",
@@ -944,7 +1055,10 @@
       "agelastus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      175
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agelastus_s6",
@@ -959,7 +1073,10 @@
       "agelastus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      173
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agesias_s1",
@@ -974,7 +1091,10 @@
       "agesias"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      14
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agesias_s2",
@@ -989,7 +1109,10 @@
       "agesias"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      12
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alitaeus_s1",
@@ -1004,7 +1127,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      104
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alitaeus_s1_tail",
@@ -1019,7 +1145,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      118
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alitaeus_s1_color",
@@ -1034,7 +1163,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      115
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alitaeus_s1_marks",
@@ -1065,7 +1197,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      106
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alitaeus_s2_term",
@@ -1080,7 +1215,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      111
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_elopura_arianaga_size",
@@ -1093,7 +1231,10 @@
     "section": "Size & location",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      107
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alitaeus_s2_sp6",
@@ -1108,7 +1249,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      107
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_amph_s2",
@@ -1123,7 +1267,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      83
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_amph_s3",
@@ -1138,7 +1285,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      64
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_amph_s4",
@@ -1188,7 +1338,11 @@
     "applicable_groups": [
       "amphimuta"
     ],
-    "applicable_tails": []
+    "applicable_tails": [],
+    "cp_ref": [
+      66
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_amph_cilia_spot1a",
@@ -1204,7 +1358,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      64
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_amph_s6",
@@ -1219,7 +1376,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      65
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_amph_s7",
@@ -1235,7 +1395,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      79
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_amph_s7_cd",
@@ -1298,7 +1461,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      73
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_amph_bor2",
@@ -1314,7 +1480,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      75
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_muta_size",
@@ -1329,7 +1498,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      90
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_muta_s1",
@@ -1344,7 +1516,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      88
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_muta_s2",
@@ -1359,7 +1534,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      90
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_perimuta_s1",
@@ -1374,7 +1552,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      93
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_perimuta_s2",
@@ -1389,7 +1570,10 @@
       "amphimuta"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      93
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_kurzi_metamuta_check",
@@ -1419,7 +1603,10 @@
       "anthelus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      20
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_aurea_s1",
@@ -1434,7 +1621,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      195
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_aurea_purple",
@@ -1449,7 +1639,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      199
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_aurea_brown",
@@ -1464,7 +1657,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      194
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_aurea_brown2",
@@ -1494,7 +1690,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      10
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_camdeo_c2",
@@ -1509,7 +1708,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      30
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_camdeo_c3",
@@ -1524,7 +1726,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      37
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_camdeo_incomplete",
@@ -1539,7 +1744,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      38
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_belphoebe_cell_spots_check",
@@ -1570,7 +1778,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      42
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_camdeo_short_tail",
@@ -1585,7 +1796,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      46
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_camdeo_c5",
@@ -1600,7 +1814,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      33
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_camdeo_c6",
@@ -1615,7 +1832,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      32
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_camdeo_m1",
@@ -1630,7 +1850,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      42
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_centaurus_amantes",
@@ -1645,7 +1868,10 @@
       "centaurus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      3
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_centaurus_costal10",
@@ -1660,7 +1886,10 @@
       "centaurus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      3
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_centaurus_s1",
@@ -1675,7 +1904,10 @@
       "centaurus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      4
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_cleander_s1",
@@ -1690,7 +1922,10 @@
       "cleander"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      147
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_cleander_s2",
@@ -1705,7 +1940,10 @@
       "cleander"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      149
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_cleander_s3",
@@ -1720,7 +1958,10 @@
       "cleander"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      151
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_s1",
@@ -1736,7 +1977,10 @@
       "alea"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      128
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_s2",
@@ -1752,7 +1996,10 @@
       "alea"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      138
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_s3",
@@ -1768,7 +2015,10 @@
       "alea"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      144
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_s4",
@@ -1784,7 +2034,10 @@
       "alea"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      141
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_phanda_check",
@@ -1800,7 +2053,10 @@
       "alea"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      140
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_s5",
@@ -1816,7 +2072,10 @@
       "alea"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      131
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_s6",
@@ -1832,7 +2091,10 @@
       "alea"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      130
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_fw_space10",
@@ -1848,7 +2110,10 @@
       "alea"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      140
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_s7",
@@ -1864,7 +2129,10 @@
       "alea"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      135
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_alea_glist",
@@ -1879,7 +2147,11 @@
       "cleander",
       "alea"
     ],
-    "applicable_tails": []
+    "applicable_tails": [],
+    "cp_ref": [
+      134
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_democritus_s1",
@@ -1894,7 +2166,10 @@
       "alitaeus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      102
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_epimuta_s1",
@@ -1907,7 +2182,10 @@
     "section": "Group characters",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      51
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_epimuta_s2",
@@ -1920,7 +2198,10 @@
     "section": "Group characters",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      53
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_eumolphus_spot6_shape",
@@ -1935,7 +2216,10 @@
       "eumolphus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      185
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_eumolphus_s1",
@@ -1950,7 +2234,10 @@
       "eumolphus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      183
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_eumolphus_blue",
@@ -1965,7 +2252,10 @@
       "eumolphus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      180
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_eumolphus_green",
@@ -1980,7 +2270,10 @@
       "eumolphus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      185
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_eumolphus_rounded",
@@ -1996,7 +2289,10 @@
       "eumolphus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      185
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_eumolphus_acute",
@@ -2027,7 +2323,10 @@
       "ganesa"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      205
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_ganesa_s1",
@@ -2100,7 +2399,10 @@
       "rama"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      163
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_rama_s2",
@@ -2116,7 +2418,10 @@
       "rama"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      163
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_corinda_apex",
@@ -2131,7 +2436,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      192
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_corinda_tail_check",
@@ -2146,7 +2454,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      192
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_corinda_cell_gate_apex",
@@ -2161,7 +2472,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      155
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_long_tail_echelon_check",
@@ -2176,7 +2490,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      24
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_eumolphus_spot6_group",
@@ -2191,7 +2508,10 @@
       "eumolphus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      187
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_acta_vs_tameanga",
@@ -2204,7 +2524,10 @@
     "section": "Wing shape",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      185
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agelastus_spot3_align",
@@ -2219,7 +2542,10 @@
       "agelastus"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      173
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_echelon_oenea_check",
@@ -2232,7 +2558,10 @@
     "section": "Wing shape",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      61
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_delta_fw_band",
@@ -2245,7 +2574,10 @@
     "section": "Forewing",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      61
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_camdeo_c5_size",
@@ -2259,7 +2591,8 @@
     "applicable_groups": [
       "camdeo"
     ],
-    "applicable_tails": []
+    "applicable_tails": [],
+    "cp_ref": []
   },
   {
     "id": "q_cleander_syndrome",
@@ -2274,7 +2607,10 @@
       "cleander"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      125
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_myrzala_spot7",
@@ -2289,7 +2625,10 @@
       "camdeo"
     ],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      41
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_tailed_hw_band_partial_vein2",
@@ -2304,7 +2643,10 @@
     "applicable_tails": [
       "tailed"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      78
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_agaba_eumolphus_exit",
@@ -2317,7 +2659,10 @@
     "section": "Group characters",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      157
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_fully_sep_echelon",
@@ -2330,7 +2675,10 @@
     "section": "HW spot series",
     "applicable_groups": [],
     "applicable_tails": [],
-    "cp_ref": []
+    "cp_ref": [
+      83
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_echelon_sep_check",
@@ -2347,7 +2695,10 @@
     "conceptPeers": [
       "q_tailless_echelon"
     ],
-    "cp_ref": []
+    "cp_ref": [
+      9
+    ],
+    "cp_confidence": "high"
   },
   {
     "id": "q_norda_border",
