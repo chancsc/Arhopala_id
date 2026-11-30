@@ -703,7 +703,7 @@
 
   function edInatLink(spUrl) {
     if (!spUrl) return null;
-    if (edState.inat_place_id) return spUrl + '?place_id=' + edState.inat_place_id;
+    if (edState.inat_place_id) return spUrl + (spUrl.includes('?') ? '&' : '?') + 'place_id=' + edState.inat_place_id;
     return spUrl;
   }
 
