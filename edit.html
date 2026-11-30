@@ -326,6 +326,20 @@
       font-style: italic;
     }
 
+    /* ── Group baseline banner ── */
+    .ed-group-baseline-banner {
+      background: var(--surface-tint); border: 1px solid var(--border);
+      border-radius: 7px; padding: 0.5rem 0.85rem;
+      font-size: 0.8rem; color: var(--text);
+      margin-bottom: 0.9rem;
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .ed-group-baseline-btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 5px;
+      padding: 0.28rem 0.75rem; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
+    }
+    .ed-group-baseline-btn:hover { opacity: 0.85; }
+
     /* ── Malaysia prefill banner ── */
     .ed-prefill-banner {
       background: #fff8e6; border: 1px solid #e8d070;
@@ -942,6 +956,20 @@
         <span>Answers pre-filled from the <strong>Malaysia</strong> data for <em>${escHtml(sp._malaysia_prefill)}</em>. Review each answer — the Sulawesi subspecies may differ.</span>
         <button class="ed-prefill-clear-btn" onclick="edClearPrefill()">Clear prefill</button>
       </div>` : ''}
+    `;
+    // Group baseline banner — computed after sp is loaded
+    const baseline = edGetGroupBaseline(edCurrentSp);
+    const unansweredBaseline = baseline ? Object.fromEntries(
+      Object.entries(baseline).filter(([k]) => sp.answers[k] === undefined)
+    ) : null;
+    if (unansweredBaseline && Object.keys(unansweredBaseline).length > 0) {
+      const n = Object.keys(unansweredBaseline).length;
+      html += `<div class="ed-group-baseline-banner">
+        <span>Group baseline available — <strong>${escHtml(sp.group)} group</strong> shares ${n} common answer${n > 1 ? 's' : ''} across all species.</span>
+        <button class="ed-group-baseline-btn" onclick="edApplyGroupBaseline()">Apply ${n} answer${n > 1 ? 's' : ''}</button>
+      </div>`;
+    }
+    html += `
       <div class="ed-search-wrap">
         <input class="ed-search-input" id="ed-search" type="search" placeholder="Search questions…" oninput="edFilterQuestions(this.value)" autocomplete="off">
       </div>
@@ -983,11 +1011,9 @@
       if (isTailHidden) cardCls += ' tail-hidden';
       if (inMalaysiaSection) cardCls += ' ml-path';
       const mlBadge = inMalaysiaSection ? '' : (mlIdSet.has(q.id) ? '' : '');
-      const cpLabel = q.cp_ref && q.cp_ref.length
-        ? (q.cp_confidence === 'low' ? ' ~C&amp;P ' : ' C&amp;P ') + q.cp_ref.join('/')
-        : '';
-      let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr('q' + (idx + 1) + ' cp' + (q.cp_ref ? q.cp_ref.join(' cp') : '') + ' ' + q.question.toLowerCase())}">
-        <div class="ed-q-text"><span class="ed-q-num">Q${idx + 1}${cpLabel ? `<span class="ed-q-cp">${cpLabel}</span>` : ''}</span> ${renderMarkdown(q.question)}</div>
+      const cpLabel = q.cp_ref && q.cp_ref.length ? 'C&amp;P ' + q.cp_ref.join('/') : '';
+      let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr('cp' + (q.cp_ref ? q.cp_ref.join(' cp') : '') + ' ' + q.question.toLowerCase())}">
+        <div class="ed-q-text">${cpLabel ? `<span class="ed-q-cp" style="margin-right:0.35rem">${cpLabel}</span>` : ''}${renderMarkdown(q.question)}</div>
         ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
         <div class="ed-q-choices">`;
       q.choices.forEach((label, ci) => {
@@ -1344,6 +1370,58 @@
     const answered = Object.keys(sp.answers || {}).length;
     el.textContent = answered + ' / ' + edQuestions.length + ' answered';
     el.style.display = '';
+  }
+
+  // ── Group baseline ────────────────────────────────────────────────────
+  function edGetGroupBaseline(spName) {
+    const sp = edState.species[spName];
+    if (!sp || !sp.group) return null;
+    const group = sp.group.toLowerCase();
+
+    // Collect answer sets from all group siblings:
+    // 1. From other answered species in this session with the same group
+    // 2. From Malaysia prefill for all species in the group
+    const answerSets = [];
+    const seenNames = new Set([spName]);
+
+    for (const [n, s] of Object.entries(edState.species)) {
+      if (seenNames.has(n)) continue;
+      if ((s.group || '').toLowerCase() !== group) continue;
+      seenNames.add(n);
+      // Prefer session answers; fall back to Malaysia prefill
+      const src = (s.answers && Object.keys(s.answers).length > 0) ? s.answers : null;
+      const ml = edFindMalaysiaMatch(n);
+      if (src) answerSets.push(src);
+      else if (ml) answerSets.push(ml.answers);
+    }
+
+    if (answerSets.length < 1) return null; // need at least one sibling
+
+    // Intersect: only keep answers that ALL siblings agree on
+    const result = { ...answerSets[0] };
+    for (let i = 1; i < answerSets.length; i++) {
+      for (const k of Object.keys(result)) {
+        if (result[k] === 'skip' || answerSets[i][k] !== result[k]) delete result[k];
+      }
+    }
+    // Remove 'skip' answers
+    for (const k of Object.keys(result)) { if (result[k] === 'skip') delete result[k]; }
+
+    return Object.keys(result).length > 0 ? result : null;
+  }
+
+  function edApplyGroupBaseline() {
+    const sp = edState.species[edCurrentSp];
+    if (!sp) return;
+    const baseline = edGetGroupBaseline(edCurrentSp);
+    if (!baseline) return;
+    if (!sp.answers) sp.answers = {};
+    let applied = 0;
+    for (const [k, v] of Object.entries(baseline)) {
+      if (sp.answers[k] === undefined) { sp.answers[k] = v; applied++; }
+    }
+    edSave();
+    edRenderQuestionnaire();
   }
 
   // ── New question ──────────────────────────────────────────────────────
