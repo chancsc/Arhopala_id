@@ -819,7 +819,7 @@
       if (isTailHidden) cardCls += ' tail-hidden';
       if (inMalaysiaSection) cardCls += ' ml-path';
       const mlBadge = inMalaysiaSection ? '' : (mlIdSet.has(q.id) ? '' : '');
-      let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr(q.question.toLowerCase())}">
+      let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr('q' + (idx + 1) + ' ' + q.question.toLowerCase())}">
         <div class="ed-q-text"><span class="ed-q-num">Q${idx + 1}</span> ${renderMarkdown(q.question)}</div>
         ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
         <div class="ed-q-choices">`;
