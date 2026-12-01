@@ -1018,9 +1018,10 @@
         ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
         <div class="ed-q-choices">`;
       const MULTI_LABELS = ['A','B','C','D','E','F','G'];
+      const isTwo = q.choices.length === 2;
       q.choices.forEach((cpText, ci) => {
         const sel = ans === String(ci) ? ' selected' : '';
-        const lbl = MULTI_LABELS[ci] || String(ci+1);
+        const lbl = isTwo ? (ci === 0 ? 'Yes' : 'No') : MULTI_LABELS[ci] || String(ci+1);
         h += `<button class="ed-choice-btn${sel}" onclick='edAnswer(${JSON.stringify(q.id)}, "${ci}")'><span class="ed-choice-label">${escHtml(lbl)}</span><span class="ed-choice-desc">${escHtml(cpText)}</span></button>`;
       });
       const skipSel = isSkip ? ' selected' : '';
