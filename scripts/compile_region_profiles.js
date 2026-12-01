@@ -49,12 +49,13 @@ const nodes = tree.nodes;
 // Build question lookup: id → { question, choices }
 const qMap = new Map(questions.map(q => [q.id, q]));
 
-// ── Helper: derive a node id from a species name ───────────────────────────
-function makeNodeId(speciesName) {
-  // "Arhopala eumolphus" → "r_eumolphus"
-  // "Arhopala eumolphus maxwelli" → "r_eumolphus_maxwelli"
+// ── Helper: derive a node id from a species name + region ─────────────────
+function makeNodeId(speciesName, region) {
+  // "Arhopala eumolphus" + "sulawesi" → "r_eumolphus_sulawesi"
+  // "Arhopala eumolphus maxwelli" + "malaysia" → "r_eumolphus_maxwelli_malaysia"
   const parts = speciesName.trim().split(/\s+/).slice(1); // drop "Arhopala"
-  const base  = 'r_' + parts.map(p => p.toLowerCase().replace(/[^a-z0-9]/g, '')).join('_');
+  const regionSlug = region ? '_' + region.toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+  const base  = 'r_' + parts.map(p => p.toLowerCase().replace(/[^a-z0-9]/g, '')).join('_') + regionSlug;
   // Avoid collisions with existing ids
   if (!nodes[base]) return base;
   let n = 2;
@@ -88,31 +89,33 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
     continue;
   }
 
-  // Find existing result node by name
+  const region = profiles.region || null;
+
+  // Find existing result node by name AND region — same species from different
+  // regions get separate nodes so their features never mix.
   const existing = Object.entries(nodes).find(
-    ([, n]) => n.type === 'result' && n.name === speciesName
+    ([, n]) => n.type === 'result' && n.name === speciesName && (n.region || null) === region
   );
 
   if (existing) {
     // Merge: new features fill gaps; existing features are not overwritten
     const [nodeId, node] = existing;
     const before = Object.keys(node.features || {}).length;
-    node.features = { ...(node.features || {}), ...newFeatures };
-    // Don't overwrite — existing entries win
-    Object.assign(node.features, { ...newFeatures, ...(existing[1].features || {}) });
+    // Existing entries win over incoming ones
+    node.features = { ...newFeatures, ...(node.features || {}) };
     const after = Object.keys(node.features).length;
     console.log(`  UPDATE ${nodeId} (${speciesName}): +${after - before} features (${after} total)`);
     updated++;
   } else {
     // Create new result node
-    const nodeId = makeNodeId(speciesName);
+    const nodeId = makeNodeId(speciesName, region);
     nodes[nodeId] = {
       type:    'result',
       id:      nodeId,
       name:    speciesName,
       taxon_id: sp.inat_id   || null,
       inat_url: sp.inat_url  || null,
-      region:  profiles.region || null,
+      region,
       features: newFeatures,
     };
     console.log(`  CREATE ${nodeId} (${speciesName}): ${Object.keys(newFeatures).length} features`);
