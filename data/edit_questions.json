@@ -54,9 +54,8 @@
     "question": "On the hindwing underside, how are postdiscal spots 5, 6 and 7 arranged?",
     "hint": "Use the inner edge of spot 7 as the boundary between ‘midway’ and ‘widely out of line’:\n\n**Widely out of line** — spot 6’s inner edge has reached or passed spot 7’s inner edge; spots 5–7 form a steep staircase. Spot 6 usually overlaps the end-cell bar. This describes the alitaeus group ([A. pseudomuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498185&preferred_place_id=6734), [A. alitaeus](https://www.inaturalist.org/observations?verifiable=true&taxon_id=528441&preferred_place_id=6734) and relatives), the cleander group, the eumolphus group ([A. eumolphus](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498188&preferred_place_id=6734) etc.), the ganesa group, and [A. aurea](https://www.inaturalist.org/observations?verifiable=true&taxon_id=429759&preferred_place_id=6734) / [A. horsfieldi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=888216&preferred_place_id=6734). Exceptions: A. ace and A. azinis have spot 6 in this position but are flagged in the key choices.\n\n**Midway displaced** — spot 6 has risen above spot 5’s level but has NOT yet reached spot 7’s inner edge; a moderate shift, not the full staircase. This is the epimuta group: [A. atosia](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498181&preferred_place_id=6734) and [A. lurida](https://www.inaturalist.org/observations?verifiable=true&taxon_id=475784&preferred_place_id=6734).\n\n**In or near the postdiscal row** — spot 6 is at the same level as spot 5 (no displacement), or in echelon (spot 6 slightly closer to spot 5 than to the end-cell bar); spot 6 inner edge does not approach spot 7’s inner edge. Typical of the anthelus group and most other tailed Arhopala not covered above.",
     "choices": [
-      "Underside hindwing with the postdiscal spots in spaces 7, 6 and 5 with their centres widely out of line; the spot in space 6 with its inner edge in line with, or inside, the inner edge of the spot in space 7, and usually touching or overlapping the end-cell bar (except in A. ace and A. azinis).",
-      "Underside hindwing postdiscal spot in space 6 placed about midway between the spot in space 5 and the end-cell bar. ♂ upperside forewing with a discal patch contrasting feebly with the rest of the wing. (epimuta group).",
-      "Underside hindwing postdiscal spot in space 6 nearer to the postdiscal spot in space 5 than to the end-cell bar. ♂ upperside forewing no contrasting discal patch."
+      "Underside hindwing postdiscal spot in space 6 nearer to the postdiscal spot in space 5 than to the end-cell bar. ♂ upperside forewing no contrasting discal patch.",
+      "Underside hindwing postdiscal spot in space 6 placed about midway between the spot in space 5 and the end-cell bar. ♂ upperside forewing with a discal patch contrasting feebly with the rest of the wing. (epimuta group)."
     ],
     "section": "HW spot series",
     "applicable_groups": [],
@@ -108,8 +107,7 @@
     "hint": "When FW space 1b and the HW spot arrangement are both unclear, use these field characters to separate the long-tailed species. [A. aedias](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498179&preferred_place_id=6734) (Large Metallic Oakblue): ground colour hair brown; spots narrowly outlined in pale buff lines; HW spots 5–6–7 in echelon (spot 6 nearer to spot 5); large species (FW 20–29 mm); rounded FW apex; tail ~6 mm. [A. corinda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=793494&preferred_place_id=6734): ground colour sometimes glazed with purple wash; large dark patch visible under FW cell when not obscured; FW apex distinctly pointed with straight termen; tail ~3.5 mm. [A. overdijkinki](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1390509&preferred_place_id=6734) (eumolphus group): hair brown underside; HW spot 6 directly below spot 7 (not in echelon); tail ~5 mm. Corinda subspecies: acestes (Malay Peninsula and Singapore), corestes (Langkawi). Aedias subspecies: agnis (standard); meritatas (Langkawi).",
     "choices": [
       "Hindwing tail 5.0 mm long. ♂ upperside rich violet, forewing border 2.5 mm at tornus increasing to 7.0 mm at costa. ♀ upperside shining blue, forewing border evenly curved. Fwl 22.0 mm. (oenea group). ... Arhopala overdijkinki",
-      "Underside forewing postdiscal spot in space 9 shifted basad out of line with those in spaces 4, 5 and 6. Tail long, about 4-6 mm.",
-      "Underside forewing with postdiscal spot in space 4 shifted distad out of line with spots in spaces 5 and 6. Hindwing tail short, about 2.5 mm. ♂ upperside shining violet blue, border a thread. ♀ purplish blue. Fwl 28.0 mm. ...Arhopala hellada"
+      "Hindwing tail 3.0 mm. ♂ upperside forewing border regular and very narrow."
     ],
     "section": "Colour & upperside",
     "applicable_groups": [],
@@ -117,7 +115,7 @@
       "tailed"
     ],
     "cp_ref": [
-      30
+      183
     ],
     "cp_confidence": "high"
   },
@@ -164,9 +162,7 @@
     "hint": "Check the overall ground colour and look for an extra spot in the middle of HW space 8. The position of HW postdiscal spot 6 relative to spot 5 and the end-cell bar is also diagnostic: in this group, spot 6 sits clearly nearer to spot 5. If spot 6 appears midway between spot 5 and the end-cell bar — typical of the epimuta and agesilaus groups — select the last option.",
     "choices": [
       "Underside hindwing without spot mid-space 8. Underside crimson brown with markings outlined by white striae; hindwing central and outer spots in space 7 conjoined at their upper ends. (camdeo group; myrzala subgroup).",
-      "Underside hindwing with spot mid-space 8; without spot at extreme base of space 6. Underside purple brown with markings outlined by whitish striae; hindwing central and outer spots in space 7 separate. ♂ upperside dark violet blue, border regular, 2.0 mm wide. (camdeo group; bazaloides subgroup). ... Arhopala bazaloides",
-      "Underside hindwing postdiscal spot in space 6 nearer to the postdiscal spot in space 5 than to the end-cell bar. ♂ upperside forewing no contrasting discal patch.",
-      "Underside hindwing postdiscal spot in space 6 placed about midway between the spot in space 5 and the end-cell bar. ♂ upperside forewing with a discal patch contrasting feebly with the rest of the wing. (epimuta group)."
+      "Underside hindwing with spot mid-space 8; without spot at extreme base of space 6. Underside purple brown with markings outlined by whitish striae; hindwing central and outer spots in space 7 separate. ♂ upperside dark violet blue, border regular, 2.0 mm wide. (camdeo group; bazaloides subgroup). ... Arhopala bazaloides"
     ],
     "section": "Group characters",
     "applicable_groups": [
@@ -174,8 +170,7 @@
     ],
     "applicable_tails": [],
     "cp_ref": [
-      18,
-      22
+      41
     ],
     "cp_confidence": "high"
   },
@@ -275,8 +270,7 @@
     "hint": "The agrata group has two subgroups. The ace subgroup has a band-like HW central cell spot stretching right across the cell (C&P couplet 120): [A. ace](https://www.inaturalist.org/observations?verifiable=true&taxon_id=785837&preferred_place_id=6734) (Tytler's Dull Oakblue — FW postdiscal band clearly dislocated at vein 4, HW spot 6 outwardly concave) and [A. azinis](https://www.inaturalist.org/search?q=Arhopala+azinis) (FW band only sinuous or slightly dislocated, HW spot 6 outwardly straight or convex). The agrata subgroup lacks a FW postdiscal spot in space 9 and a costal spot in FW space 10.",
     "choices": [
       "Underside hindwing central cell spot band-like, stretching right cross the cell. (agrata group, ace subgroup).",
-      "Underside forewing postdiscal spot in space 9 absent or very faint, and no costal spot in space 10; hindwing postdiscal spot in space 6 considerably wider than that in space 7; all markings rather faint. ♂ upperside dark purplish blue, border a thread. ♀ bright blue to purple blue with hindwing border less than 1.0 mm between veins 2 and 6. (agrata group, agrata subgroup). ... Arhopala agrata",
-      "Underside forewing postdiscal spot in space 9 well-marked, costal spot in space 10 usually present; hindwing postdiscal spot in space 6 not much wider than that in space 7; all markings clearly defined. ♀ hindwing border solid and at least 1.5 mm wide. (cleander group)."
+      "Underside hindwing central cell spot rounded or oval, as usual."
     ],
     "section": "Spot shape",
     "applicable_groups": [],
@@ -294,12 +288,7 @@
     "hint": "HW spot 6 shape is the decisive character here. If spot 6 is outwardly sinuous or concave (C&P: rama group, couplet 162), choose that option regardless of FW spot 4 position — [A. buddha](https://www.inaturalist.org/observations?verifiable=true&taxon_id=885913&preferred_place_id=6734) (rama group) has both FW spot 4 out of line AND a sinuous/concave spot 6, so it belongs to the sinuous-or-concave choice. The 'FW spot 4 out of line' option applies only when spot 6 is not sinuous or concave (aurea and eumolphus groups).",
     "choices": [
       "Underside hindwing postdiscal spot in space 6 outwardly concave. Hindwing tail short, 1.5-2.0 mm long. Underside dark chocolate, with markings outlined by white striae and dots, and difficult to make out (ssp. democritus) or hair brown with striae pale buff (ssp. lycaenaria). (democritus group).... Arhopala democritus",
-      "Underside of hindwing postdiscal spot in space 6 outwardly straight or convex. Hindwing tail 3.5-4.0 mm long (except 2.5 mm in A. denta). (alitaeus group)",
-      "Underside hair brown with markings hardly darker than the ground colour; hindwing postdiscal spot in space 6 usually slightly oblique and not overlapping the end-cell bar. Fwl 19.0-20.0 mm.... Arhopala pseudomuta",
-      "Underside pale slatey purple with purple brown, rather macular markings; hindwing postdiscal spot in space 6 rounded and overlapping the end-cell bar. Fwl 16.0-17.0 mm.... Arhopala alitaeus",
-      "Underside pale slatey purple with contrasting reddish brown markings Hindwing tail 3.5-4.0 mm. ♂ upperside dark violet. Fwl 20.0 mm.... Arhopala sintanga",
-      "Underside hair brown, sometimes with faint pinkish wash. Hindwing tail 2.5 mm. ♂ upperside brilliant blue. Fwl 17.0-19.0 mm. ... Arhopala denta",
-      "Underside forewing with a spot at extreme base of space 10 above the central cell spot (occasionally absent on one or both sides)."
+      "Underside of hindwing postdiscal spot in space 6 outwardly straight or convex. Hindwing tail 3.5-4.0 mm long (except 2.5 mm in A. denta). (alitaeus group)"
     ],
     "section": "HW spot series",
     "applicable_groups": [],
@@ -388,9 +377,8 @@
     "question": "Are the underside markings almost entirely suppressed — the postdiscal spots replaced by a faint, obscure streak rather than a series of distinct separate spots, with most other typical markings absent?",
     "hint": "[A. fulla intaca](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880792&preferred_place_id=6734) is instantly recognisable by the near-total suppression of underside markings. In most Arhopala the underside shows a row of separate, distinct postdiscal spots and a small rectangular mark at the end of the forewing discal cell — in [A. fulla](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880792&preferred_place_id=6734) both are absent or nearly so. The postdiscal spots on both wings are replaced by an obscure diffuse streak; the rectangular mark at the end of the forewing cell is completely absent (and may also be absent on the hindwing). Only a few faint spots remain near the base of the hindwing. [A. alica](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1495881&preferred_place_id=6734) — markings almost entirely absent with only a faint trace of HW postdiscal marking visible; no postdiscal streak. If the underside shows normal, distinct postdiscal spots and a visible mark at the cell end, answer No.",
     "choices": [
-      "Underside without bar at end-cell on forewing, and sometimes none on hindwing; markings usually confined to obscure postdiscal and submarginal fasciae and a few obscure spots near the base of the hindwing. Tailless. ♂ upperside shining violet blue, border a thread. ♀ more violet. Fwl 18.0 mm. (fulla group). ... Arhopala fulla",
-      "Underside markings almost entirely absent — hindwing postdiscal band reduced to a faint trace; forewing with only vestigial spots.",
-      "Underside both wings with a bar at end of cell."
+      "Underside both wings with a bar at end of cell.",
+      "Underside without bar at end-cell on forewing, and sometimes none on hindwing; markings usually confined to obscure postdiscal and submarginal fasciae and a few obscure spots near the base of the hindwing. Tailless. ♂ upperside shining violet blue, border a thread. ♀ more violet. Fwl 18.0 mm. (fulla group). ... Arhopala fulla"
     ],
     "section": "HW spot series",
     "applicable_groups": [],
@@ -498,8 +486,7 @@
     "hint": "(per field-photo review) Bold, blackish wedge-shaped (∧) submarginal spots PAIRED WITH large postdiscal spots edged by a conspicuously thick pale border is unique to [Arhopala alaconia media](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880741&preferred_place_id=6734) — pick the first option and you can identify it directly here. Most other tailless species have uniform (not wedge-shaped) submarginal spots — pick No. The agelastus subgroup — [Arhopala wildeyana](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1294333&preferred_place_id=6734), [A. agelastus](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1294319&preferred_place_id=6734) and [A. labuana](https://www.inaturalist.org/search?q=Arhopala+labuana) — also shows dark brown, wedge-shaped submarginal spots (spaces 2–5) but WITHOUT the thick pale postdiscal border — pick the third option (they are then separated by later characters).",
     "choices": [
       "Underside inner submarginal spots in spaces 2 and 3 on forewing and spaces 4 and 5 on hindwing enlarged and darkened; hindwing postdiscal spot in space 6 outwardly concave or sinuous. Sexes alike. Upperside violet blue with forewing border 3.0 mm at tornus expanding to mid-costa. Normally tailless, but a form with a tail 2.5 mm long (f. kempi) occurs very rarely. Fwl 18.0–20.0 mm. (agelastus group; alesia subgroup). ... Arhopala alaconia",
-      "Underside all inner submarginal spots the same size and colour; hind wing postdiscal spot in space 6 outwardly convex. (agelastus group; agelastus subgroup).",
-      "Underside inner submarginal spots in spaces 2, 3, 4 and 5 on both wings enlarged and wedge-shaped (∧); brown; forewing postdiscal spots broader (broader alaconia form)."
+      "Underside all inner submarginal spots the same size and colour; hind wing postdiscal spot in space 6 outwardly convex. (agelastus group; agelastus subgroup)."
     ],
     "section": "Group characters",
     "applicable_groups": [],
@@ -517,9 +504,7 @@
     "hint": "If spot 6 looks borderline between two adjacent options, choose the more displaced one — e.g. choose 'Equidistant' rather than 'Not displaced / Slightly displaced'; choose 'Widely displaced' rather than 'Equidistant'.",
     "choices": [
       "Underside hindwing postdiscal spot in space 6 nearer to the postdiscal spot in space 5 than to the end-cell bar. ♂ upperside forewing no contrasting discal patch.",
-      "Underside hindwing postdiscal spot in space 6 placed about midway between the spot in space 5 and the end-cell bar. ♂ upperside forewing with a discal patch contrasting feebly with the rest of the wing. (epimuta group).",
-      "Underside hindwing postdiscal spot in space 6 nearer to the postdiscal spot in space 5 than to the end-cell bar. ♂ upperside forewing no contrasting discal patch.",
-      "Underside hindwing with the postdiscal spots in spaces 7, 6 and 5 with their centres widely out of line; the spot in space 6 with its inner edge in line with, or inside, the inner edge of the spot in space 7, and usually touching or overlapping the end-cell bar (except in A. ace and A. azinis)."
+      "Underside hindwing postdiscal spot in space 6 placed about midway between the spot in space 5 and the end-cell bar. ♂ upperside forewing with a discal patch contrasting feebly with the rest of the wing. (epimuta group)."
     ],
     "section": "HW spot series",
     "applicable_groups": [],
@@ -594,7 +579,6 @@
     "question": "On the hindwing underside, what best describes the position of postdiscal spot 6 relative to the postdiscal row and the end-cell bar?",
     "hint": "Four groups reach this point, all with full dislocation at vein 2 and green tornal scales. [A. antimuta antimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498184&preferred_place_id=6734): spot 6 displaced past midway, touching or overlapping the end-cell bar; spots 5, 6 and 7 widely out of line. The epimuta group ([A. atosia](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498181&preferred_place_id=6734), [A. lurida](https://www.inaturalist.org/observations?verifiable=true&taxon_id=475784&preferred_place_id=6734), [A. epimuta epiala](https://www.inaturalist.org/observations?verifiable=true&taxon_id=478196&preferred_place_id=6734)): spot 6 equidistant/midway. [A. kurzi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1149928&preferred_place_id=6734) and [A. metamuta metamuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340245&preferred_place_id=6734): spot 6 not displaced or only slightly displaced — separated by the alignment of spots 4 and 5.",
     "choices": [
-      "Underside hindwing with the postdiscal spots in spaces 7, 6 and 5 with their centres widely out of line; the spot in space 6 with its inner edge in line with, or inside, the inner edge of the spot in space 7, and usually touching or overlapping the end-cell bar (except in A. ace and A. azinis).",
       "Underside hindwing postdiscal spot in space 6 placed about midway between the spot in space 5 and the end-cell bar. ♂ upperside forewing with a discal patch contrasting feebly with the rest of the wing. (epimuta group).",
       "Underside hindwing postdiscal spot in space 6 nearer to the postdiscal spot in space 5 than to the end-cell bar. ♂ upperside forewing no contrasting discal patch."
     ],
@@ -1038,9 +1022,8 @@
     "question": "Which best describes the underside ground colour?",
     "hint": "[A. havilandi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1168050&preferred_place_id=6734): pale slatey-purple with strongly contrasting reddish-brown markings; male upperside has a thread-like black border. [A. ariana](https://www.inaturalist.org/observations?verifiable=true&taxon_id=816304&preferred_place_id=6734): dark brown with a faint purplish wash. [A. aida](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880740&preferred_place_id=6734): brown with a slatey to purplish glaze and a slightly produced FW apex. [A. elopura](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880746&preferred_place_id=6734) and [A. arianaga](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1556287&preferred_place_id=6734): hair-brown with markings barely darker than the ground colour.",
     "choices": [
-      "Underside pale slatey purple with contrasting reddish brown markings. ♂ border a thread. Fwl 17.0-20.0 mm.... Arhopala havilandi",
-      "Forewing termen slightly convex and apex not produced. Underside rather dark brown, usually with a faint purplish wash. ♂ forewing border 1.0-1.5 mm at tornus increasing slightly at apex. Fwl 20.0-21.0 mm.... Arhopala ariana",
-      "Underside markings barely darker than ground colour. ♂ border from a thread to just under 0.5 mm; hindwing space 6 partly fuscous. Fwl 17.0-19.0 mm.... Arhopala elopura"
+      "Underside hair brown with weakly contrasting markings.",
+      "Underside pale slatey purple with contrasting reddish brown markings. ♂ border a thread. Fwl 17.0-20.0 mm.... Arhopala havilandi"
     ],
     "section": "Colour & upperside",
     "applicable_groups": [
@@ -1199,8 +1182,7 @@
     "question": "On the hindwing underside, is there a very weak tooth at vein 2 (hindwing postdiscal band only partially dislocated at vein 2), and are the postdiscal spots more rounded or less rounded (more angular, like [A. norda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=887831&preferred_place_id=6734))?",
     "hint": "[A. moolaiana yajuna](https://www.inaturalist.org/observations?verifiable=true&taxon_id=549326&preferred_place_id=6734), [A. amphimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498183&preferred_place_id=6734) and [A. major](https://www.inaturalist.org/observations?verifiable=true&taxon_id=429756&preferred_place_id=6734) all have a very weak tooth at vein 2 (HW postdiscal band only partially dislocated at vein 2). [A. moolaiana](https://www.inaturalist.org/observations?verifiable=true&taxon_id=549326&preferred_place_id=6734)’s postdiscal spots are less rounded — like [A. norda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=887831&preferred_place_id=6734) — while [A. amphimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498183&preferred_place_id=6734) and [A. major](https://www.inaturalist.org/observations?verifiable=true&taxon_id=429756&preferred_place_id=6734) have more rounded spots and are themselves indistinguishable beneath. The small white spot in space 1a is unreliable here — absent or very obscure in A. major and easily overlooked in the others — so do not rely on it. [A. zylda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340244&preferred_place_id=6734) and [A. stubbsi](https://www.inaturalist.org/search?q=Arhopala+stubbsi) lack the tooth altogether and are separated from each other only by upperside characters (border colour and width).",
     "choices": [
-      "♂ upperside forewing border expands from 2.0 mm at tornus to 3.0 mm at apex. Fwl 20.0-21.0 mm. Distinguished from A. major by presence of a small white patch on hindwing cilia just above tornal lobe and by less rounded postdiscal spots. ... Arhopala norda",
-      "♂ upperside shining blue to violet blue, border a thread. ♀ hindwing border narrow, usually only about 1.0 mm between veins 2 and 6. Wings quadrate. Fwl 18.0-22.0 mm. ... Arhopala moolaiana",
+      "Hindwing cilia with a small white spot in space 1a and a very weak tooth at vein 2. ♂ valva unilobate.",
       "Hindwing cilia with white spot in space 1a absent or, rarely, present but very obscure."
     ],
     "section": "Hindwing",
@@ -1237,8 +1219,7 @@
     "hint": "[A. amphimuta amphimuta](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498183&preferred_place_id=6734) is violet-purple (warmer/redder than violet-blue) with the FW spot 3 usually an oblique oval, and the FW band slightly dislocated at vein 4. FW length 20–23 mm. [A. zylda elioti](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1340244&preferred_place_id=6734) is violet-blue, smaller (FW 16–17 mm), with female exceptionally narrow borders. Both are Peninsula species. Note: FW space 3 is usually hidden under the hindwing — the warm vs blue upperside colour and FW size are the more reliable characters. If the upperside is not visible, use the 'Cannot determine' option.",
     "choices": [
       "♂ upperside shining blue with a slight violet tinge, border 1.0 mm. ♀ paler blue, all borders narrower than usual. Fwl 16.0-17.0 mm. ... Arhopala zylda",
-      "♂ upperside dark, dull purple, border a thread. ♀ purple. Fwl 17.0 mm. Borneo. ... Arhopala alica",
-      "♂ upperside rather dull bluish purple, border 2.0 mm. ♀ bluer. Fwl 16.5 mm. ... Arhopala stubbsi"
+      "♂ upperside dark, dull purple, border a thread. ♀ purple. Fwl 17.0 mm. Borneo. ... Arhopala alica"
     ],
     "section": "Hindwing",
     "applicable_groups": [
@@ -1292,8 +1273,7 @@
     "hint": "Size is the most accessible separator: [A. dajagaka](https://www.inaturalist.org/search?q=Arhopala+dajagaka) is distinctly larger (FW 21–25 mm); [A. baluensis](https://www.inaturalist.org/observations?verifiable=true&taxon_id=888417&preferred_place_id=6734) is smaller (FW 18–20 mm). Confirm with female characters: [A. dajagaka](https://www.inaturalist.org/search?q=Arhopala+dajagaka) female has thick black borders and noticeably darker venation. [A. baluensis](https://www.inaturalist.org/observations?verifiable=true&taxon_id=888417&preferred_place_id=6734) female has narrower-than-typical borders; HW cilia in space 1a lacks a white spot (rarely obscurely present). Note: both have male valva unilobate; genitalia dissection gives certain identification.",
     "choices": [
       "♂ upperside dark bluish purple, border 0.5-1.0 mm. ♀ bluer. Fwl 20.0-23.0 mm. ... Arhopala amphimuta",
-      "♂ upperside violet blue, forewing border 2.0 mm at tornus expanding to 3.0 mm at apex. ♀ bluer than amphimuta. Fwl 20.0-21.0 mm. ... Arhopala major",
-      "♂ valva unilobate. ♂ upperside very dark purple blue, border 0.5 mm. ♀ purple blue, borders narrower than usual. Fwl 18.0-20.0 mm. Very difficult to separate from small individuals of A. amphimuta without dissection of male genitalia. Borneo. ... Arhopala baluensis"
+      "♂ upperside violet blue, forewing border 2.0 mm at tornus expanding to 3.0 mm at apex. ♀ bluer than amphimuta. Fwl 20.0-21.0 mm. ... Arhopala major"
     ],
     "section": "Wing shape",
     "applicable_groups": [
@@ -2055,8 +2035,7 @@
     "hint": "In this rounded-FW group, [A. horsfieldi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=888216&preferred_place_id=6734) has unusually dark, broad underside markings; [A. eumolphus](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498188&preferred_place_id=6734) is intermediate (standard contrast). [A. acta](https://www.inaturalist.org/search?q=Arhopala+acta) (faint markings, no FW space 10 costal spot, straight spot 6 outer edge) should have been separated earlier — if reached here, it has very faint markings.",
     "choices": [
       "Forewing rounded. Underside markings faint. ♂ upperside light violet blue. ♀ purple blue with hindwing border 1.0 mm wide between veins 2 and 6. Fwl 21.0–23.0 mm. ... Arhopala acta",
-      "♂ forewing with apex rather acute and termen nearly straight. Underside markings clearly defined. ♂ upperside dark violet blue. ♀ purple blue, hindwing border at least 2.0 mm wide. Borneo. ... Arhopala tameanga",
-      "Hindwing tail 3.0 mm. ♂ upperside forewing border regular and very narrow."
+      "♂ forewing with apex rather acute and termen nearly straight. Underside markings clearly defined. ♂ upperside dark violet blue. ♀ purple blue, hindwing border at least 2.0 mm wide. Borneo. ... Arhopala tameanga"
     ],
     "section": "Colour & upperside",
     "applicable_groups": [
