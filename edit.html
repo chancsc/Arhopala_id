@@ -1036,7 +1036,7 @@
       const mlQuestions = mlIds.map(id => {
         const idx = edQuestions.findIndex(x => x.id === id);
         return idx >= 0 ? { q: edQuestions[idx], idx } : null;
-      }).filter(Boolean);
+      }).filter(Boolean).sort((a, b) => Math.min(...(a.q.cp_ref || [9999])) - Math.min(...(b.q.cp_ref || [9999])));
       const mlAns = mlQuestions.filter(({ q }) => sp.answers[q.id] !== undefined).length;
       const mlTotal = mlQuestions.length;
       html += `<details class="ed-malaysia-section" id="sec-malaysia" open>
