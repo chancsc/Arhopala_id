@@ -4,7 +4,8 @@
  * build_edit_questions.js — generate data/edit_questions.json strictly from the
  * Corbet & Pendlebury key (notebook_data/keys.txt).
  *
- * One question per C&P couplet in id_key.json, in key order. Like the printed
+ * One question per C&P couplet in id_key.json, in key order (one 'C&P key'
+ * section, so edit mode lists them as the book does). Like the printed
  * key (and the C&P Key page), each question is the couplet's entry lead stated
  * verbatim: Yes = choice 0 (that lead), No = choice 1 (the alternate lead).
  * Lead text comes from keys.txt, never from id_key.json, which carries some
@@ -40,14 +41,6 @@ const all = (list, set) => list.length > 0 && list.every(s => set.has(s));
 // Same shape as scripts/apply_id_key_hints.js: a string, or { text, group }.
 const hintText = h => (typeof h === 'string' ? h : (h && typeof h.text === 'string' ? h.text : '')).trim();
 
-function section(text) {
-  if (/^(♂|♀|male|female)/i.test(text)) return 'Colour & upperside';
-  if (/^(underside )?fore ?wing/i.test(text)) return 'Forewing';
-  if (/^(underside )?hind ?wing/i.test(text)) return 'Hindwing';
-  if (/^under ?side/i.test(text)) return 'Underside';
-  return 'Structure';
-}
-
 const missing = [];
 const questions = couplets.map(c => {
   const a = leads[c.num_a], b = leads[c.num_b];
@@ -59,7 +52,7 @@ const questions = couplets.map(c => {
     question: a || '',
     hint: hintText(hints[c.id]) || c.hint || '',
     choices: [a || '', b || ''],
-    section: section(a || ''),
+    section: 'C&P key',
     applicable_groups: [],
     applicable_tails: all(species, tailed) ? ['tailed'] : all(species, tailless) ? ['tailless'] : [],
     cp_ref: [c.num_a],

@@ -122,3 +122,92 @@ console.log(`malaysia_prefill.json: ${Object.keys(out).length} species (${keyed}
 console.log(`Round-trip: ${roundTripOk}/${keyed} prefills reproduce their C&P book path`);
 if (unkeyed.length) console.log(`Not keyed in C&P (tail only): ${unkeyed.join(', ')}`);
 if (failures.length) { console.log('Round-trip failures:\n  ' + failures.join('\n  ')); process.exitCode = 1; }
+
+// ── Group / subgroup baselines (data/group_prefill.json) ─────────────────────
+// Groups are taken from the key itself: C&P label a route with a parenthetical
+// made only of group names, e.g. "(agelastus group; alesia subgroup)". (Names
+// in other parentheticals, such as "(except in epimuta and agesilaus groups)",
+// are not labels.) A species belongs to a group when its C&P path reaches that
+// label, and a group's baseline is its members' shared route up to the label.
+const qByCouplet = new Map(questions.filter(q => q.couplet).map(q => [q.couplet, q]));
+const cpById = new Map(idKey.couplets.map(c => [c.id, c]));
+
+function labelsIn(text) {
+  const out = [];
+  for (const m of (text || '').matchAll(/\(([^()]*)\)/g)) {
+    const parts = m[1].split(/[;,]/).map(p => p.trim()).filter(Boolean);
+    const parsed = parts.map(p => p.match(/^([a-z]+) (group|subgroup)$/i));
+    if (!parsed.length || parsed.some(p => !p)) continue;
+    let group = null;
+    for (const p of parsed) {
+      if (p[2].toLowerCase() === 'group') { group = p[1].toLowerCase(); out.push({ group, subgroup: null }); }
+      else out.push({ group, subgroup: p[1].toLowerCase() });
+    }
+  }
+  return out;
+}
+
+const groupData = {}; // group → { routes: [], subgroups: { name → routes[] } }, a route = { species, answers }
+for (const [species, leadNums] of Object.entries(idKey.species_paths)) {
+  const sides = sidesAlongPath(leadNums);
+  const terminal = walkKey(Object.fromEntries(sides.map(s => [s.coupletId, s.side]))).end;
+  let currentGroup = null;
+  const seen = new Set();
+  for (let i = 0; i < sides.length; i++) {
+    // The chosen lead, plus any connector leads before the next couplet (or
+    // the terminal lead after the last one).
+    const lead = leadNums[i];
+    const next = sides[i + 1] ? cpById.get(sides[i + 1].coupletId) : null;
+    const visit = [];
+    const until = next && next.num_a > lead && next.num_a - lead < 6 ? next.num_a : lead + 1;
+    for (let n = lead; n < until; n++) visit.push(n);
+    if (!next && terminal.lead != null && terminal.lead !== lead) visit.push(terminal.lead);
+    for (const n of visit) {
+      for (const lab of labelsIn(idKey.leads[String(n)])) {
+        const g = lab.group || currentGroup;
+        if (!g) continue;
+        currentGroup = g;
+        const key = lab.subgroup ? `${g}/${lab.subgroup}` : g;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const answers = {};
+        for (const s of sides.slice(0, i + 1)) {
+          const q = qByCouplet.get(s.coupletId);
+          if (q) answers[q.id] = s.side === 'A' ? '0' : '1';
+        }
+        const entry = groupData[g] = groupData[g] || { routes: [], subgroups: {} };
+        if (lab.subgroup) (entry.subgroups[lab.subgroup] = entry.subgroups[lab.subgroup] || []).push({ species, answers });
+        else entry.routes.push({ species, answers });
+      }
+    }
+  }
+}
+
+function intersect(sets) {
+  if (!sets.length) return {};
+  const res = { ...sets[0] };
+  for (const s of sets.slice(1)) for (const k of Object.keys(res)) if (s[k] !== res[k]) delete res[k];
+  return res;
+}
+
+const groupOut = {};
+for (const g of Object.keys(groupData).sort()) {
+  const d = groupData[g];
+  const entry = {
+    members: [...new Set(d.routes.map(r => r.species))].sort(),
+    answers: intersect(d.routes.map(r => r.answers)),
+    subgroups: {},
+  };
+  for (const sName of Object.keys(d.subgroups).sort()) {
+    const rs = d.subgroups[sName];
+    entry.subgroups[sName] = {
+      members: [...new Set(rs.map(r => r.species))].sort(),
+      answers: { ...entry.answers, ...intersect(rs.map(r => r.answers)) },
+    };
+  }
+  groupOut[g] = entry;
+}
+fs.writeFileSync(path.join(ROOT, 'data', 'group_prefill.json'), JSON.stringify(groupOut, null, 2) + '\n');
+const nSub = Object.values(groupOut).reduce((a, g) => a + Object.keys(g.subgroups).length, 0);
+console.log(`group_prefill.json: ${Object.keys(groupOut).length} C&P groups, ${nSub} subgroups`);
+

@@ -1,0 +1,766 @@
+{
+  "abseus": {
+    "members": [
+      "Arhopala abseus",
+      "Arhopala anella"
+    ],
+    "answers": {
+      "q_cp_1": "1"
+    },
+    "subgroups": {}
+  },
+  "aedias": {
+    "members": [
+      "Arhopala aedias"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "0",
+      "q_cp_10": "1",
+      "q_cp_24": "1",
+      "q_cp_46": "0",
+      "q_cp_47": "0",
+      "q_cp_48": "1"
+    },
+    "subgroups": {}
+  },
+  "agelastus": {
+    "members": [
+      "Arhopala agelastus",
+      "Arhopala alaconia",
+      "Arhopala alaconia f. kempi",
+      "Arhopala barami",
+      "Arhopala cardoni",
+      "Arhopala epimete",
+      "Arhopala labuana",
+      "Arhopala wildeyana"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "1",
+      "q_cp_154": "0",
+      "q_cp_155": "0",
+      "q_cp_156": "0",
+      "q_cp_157": "1",
+      "q_cp_159": "1"
+    },
+    "subgroups": {
+      "agelastus": {
+        "members": [
+          "Arhopala agelastus",
+          "Arhopala barami",
+          "Arhopala cardoni",
+          "Arhopala labuana",
+          "Arhopala wildeyana"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "1",
+          "q_cp_96": "1",
+          "q_cp_154": "0",
+          "q_cp_155": "0",
+          "q_cp_156": "0",
+          "q_cp_157": "1",
+          "q_cp_159": "1",
+          "q_cp_161": "0",
+          "q_cp_162": "1",
+          "q_cp_168": "1"
+        }
+      },
+      "alesia": {
+        "members": [
+          "Arhopala alaconia",
+          "Arhopala alaconia f. kempi"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "1",
+          "q_cp_96": "1",
+          "q_cp_154": "0",
+          "q_cp_155": "0",
+          "q_cp_156": "0",
+          "q_cp_157": "1",
+          "q_cp_159": "1",
+          "q_cp_161": "0",
+          "q_cp_162": "1",
+          "q_cp_168": "0"
+        }
+      },
+      "epimete": {
+        "members": [
+          "Arhopala epimete"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "1",
+          "q_cp_96": "1",
+          "q_cp_154": "0",
+          "q_cp_155": "0",
+          "q_cp_156": "0",
+          "q_cp_157": "1",
+          "q_cp_159": "1",
+          "q_cp_161": "1"
+        }
+      }
+    }
+  },
+  "agesias": {
+    "members": [
+      "Arhopala agesias",
+      "Arhopala kinabala",
+      "Arhopala similis"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "0",
+      "q_cp_10": "0",
+      "q_cp_11": "0"
+    },
+    "subgroups": {}
+  },
+  "agesilaus": {
+    "members": [
+      "Arhopala agesilaus",
+      "Arhopala avatha"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "0",
+      "q_cp_10": "1",
+      "q_cp_24": "1",
+      "q_cp_46": "1",
+      "q_cp_56": "0"
+    },
+    "subgroups": {}
+  },
+  "agrata": {
+    "members": [
+      "Arhopala ace",
+      "Arhopala agrata",
+      "Arhopala azinis"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "0",
+      "q_cp_97": "1",
+      "q_cp_101": "1"
+    },
+    "subgroups": {
+      "ace": {
+        "members": [
+          "Arhopala ace",
+          "Arhopala azinis"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "1",
+          "q_cp_96": "0",
+          "q_cp_97": "1",
+          "q_cp_101": "1",
+          "q_cp_121": "0"
+        }
+      },
+      "agrata": {
+        "members": [
+          "Arhopala agrata"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "1",
+          "q_cp_96": "0",
+          "q_cp_97": "1",
+          "q_cp_101": "1",
+          "q_cp_121": "1",
+          "q_cp_125": "0"
+        }
+      }
+    }
+  },
+  "alitaeus": {
+    "members": [
+      "Arhopala aida",
+      "Arhopala alitaeus",
+      "Arhopala ariana",
+      "Arhopala arianaga",
+      "Arhopala denta",
+      "Arhopala elopura",
+      "Arhopala havilandi",
+      "Arhopala pseudomuta",
+      "Arhopala sintanga"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "0",
+      "q_cp_97": "1",
+      "q_cp_101": "0",
+      "q_cp_102": "1"
+    },
+    "subgroups": {}
+  },
+  "amphimuta": {
+    "members": [
+      "Arhopala delta",
+      "Arhopala kurzi",
+      "Arhopala metamuta",
+      "Arhopala moorei",
+      "Arhopala muta",
+      "Arhopala perimuta",
+      "Arhopala tropaea"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "0",
+      "q_cp_10": "1",
+      "q_cp_24": "1",
+      "q_cp_46": "1",
+      "q_cp_56": "1"
+    },
+    "subgroups": {
+      "amphimuta": {
+        "members": [
+          "Arhopala delta"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "0",
+          "q_cp_10": "1",
+          "q_cp_24": "1",
+          "q_cp_46": "1",
+          "q_cp_56": "1",
+          "q_cp_60": "0",
+          "q_cp_61": "1"
+        }
+      },
+      "kurzi": {
+        "members": [
+          "Arhopala kurzi"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "0",
+          "q_cp_10": "1",
+          "q_cp_24": "1",
+          "q_cp_46": "1",
+          "q_cp_56": "1",
+          "q_cp_60": "1",
+          "q_cp_64": "1",
+          "q_cp_72": "1",
+          "q_cp_78": "1",
+          "q_cp_83": "1",
+          "q_cp_85": "0"
+        }
+      },
+      "muta": {
+        "members": [
+          "Arhopala moorei",
+          "Arhopala muta",
+          "Arhopala tropaea"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "0",
+          "q_cp_10": "1",
+          "q_cp_24": "1",
+          "q_cp_46": "1",
+          "q_cp_56": "1",
+          "q_cp_60": "1",
+          "q_cp_64": "1",
+          "q_cp_72": "1",
+          "q_cp_78": "1",
+          "q_cp_83": "1",
+          "q_cp_85": "1",
+          "q_cp_87": "0"
+        }
+      },
+      "perimuta": {
+        "members": [
+          "Arhopala metamuta",
+          "Arhopala perimuta"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "0",
+          "q_cp_10": "1",
+          "q_cp_24": "1",
+          "q_cp_46": "1",
+          "q_cp_56": "1",
+          "q_cp_60": "1",
+          "q_cp_64": "1",
+          "q_cp_72": "1",
+          "q_cp_78": "1",
+          "q_cp_83": "1",
+          "q_cp_85": "1",
+          "q_cp_87": "1"
+        }
+      }
+    }
+  },
+  "anthelus": {
+    "members": [
+      "Arhopala achelous",
+      "Arhopala anthelus"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "0",
+      "q_cp_10": "0",
+      "q_cp_11": "1",
+      "q_cp_17": "1",
+      "q_cp_19": "0"
+    },
+    "subgroups": {
+      "achelous": {
+        "members": [
+          "Arhopala achelous"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "0",
+          "q_cp_10": "0",
+          "q_cp_11": "1",
+          "q_cp_17": "1",
+          "q_cp_19": "0",
+          "q_cp_20": "1"
+        }
+      },
+      "anthelus": {
+        "members": [
+          "Arhopala anthelus"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "0",
+          "q_cp_10": "0",
+          "q_cp_11": "1",
+          "q_cp_17": "1",
+          "q_cp_19": "0",
+          "q_cp_20": "0"
+        }
+      }
+    }
+  },
+  "aurea": {
+    "members": [
+      "Arhopala aurea",
+      "Arhopala borneensis",
+      "Arhopala caeca",
+      "Arhopala stinga",
+      "Arhopala trogon"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "1",
+      "q_cp_154": "0",
+      "q_cp_155": "1",
+      "q_cp_192": "1"
+    },
+    "subgroups": {}
+  },
+  "camdeo": {
+    "members": [
+      "Arhopala anarte",
+      "Arhopala bazaloides",
+      "Arhopala myrzala",
+      "Arhopala myrzalina"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "0"
+    },
+    "subgroups": {
+      "bazaloides": {
+        "members": [
+          "Arhopala bazaloides"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "0",
+          "q_cp_10": "1",
+          "q_cp_24": "0",
+          "q_cp_25": "1",
+          "q_cp_41": "1"
+        }
+      },
+      "camdeo": {
+        "members": [
+          "Arhopala anarte"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "0",
+          "q_cp_10": "0",
+          "q_cp_11": "1",
+          "q_cp_17": "1",
+          "q_cp_19": "1"
+        }
+      },
+      "myrzala": {
+        "members": [
+          "Arhopala myrzala",
+          "Arhopala myrzalina"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "0",
+          "q_cp_10": "1",
+          "q_cp_24": "0",
+          "q_cp_25": "1",
+          "q_cp_41": "0"
+        }
+      }
+    }
+  },
+  "centaurus": {
+    "members": [
+      "Arhopala amantes",
+      "Arhopala araxes",
+      "Arhopala centaurus"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "0"
+    },
+    "subgroups": {}
+  },
+  "cleander": {
+    "members": [
+      "Arhopala aenigma",
+      "Arhopala agaba",
+      "Arhopala aroa",
+      "Arhopala athada",
+      "Arhopala aurelia",
+      "Arhopala cleander",
+      "Arhopala evansi",
+      "Arhopala milleri",
+      "Arhopala normani",
+      "Arhopala phaenops",
+      "Arhopala phanda",
+      "Arhopala selta",
+      "Arhopala silhetensis",
+      "Arhopala sublustris",
+      "Arhopala zambra"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1"
+    },
+    "subgroups": {
+      "agaba": {
+        "members": [
+          "Arhopala agaba"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "1",
+          "q_cp_96": "1",
+          "q_cp_154": "0",
+          "q_cp_155": "0",
+          "q_cp_156": "0",
+          "q_cp_157": "0"
+        }
+      },
+      "alea": {
+        "members": [
+          "Arhopala aenigma",
+          "Arhopala aroa",
+          "Arhopala aurelia",
+          "Arhopala evansi",
+          "Arhopala milleri",
+          "Arhopala normani",
+          "Arhopala phaenops",
+          "Arhopala phanda",
+          "Arhopala selta",
+          "Arhopala sublustris"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "1",
+          "q_cp_96": "0",
+          "q_cp_97": "1",
+          "q_cp_101": "1",
+          "q_cp_121": "1",
+          "q_cp_125": "1",
+          "q_cp_127": "0"
+        }
+      },
+      "cleander": {
+        "members": [
+          "Arhopala athada",
+          "Arhopala cleander",
+          "Arhopala silhetensis",
+          "Arhopala zambra"
+        ],
+        "answers": {
+          "q_cp_1": "0",
+          "q_cp_2": "1",
+          "q_cp_8": "0",
+          "q_cp_9": "1",
+          "q_cp_96": "0",
+          "q_cp_97": "1",
+          "q_cp_101": "1",
+          "q_cp_121": "1",
+          "q_cp_125": "1",
+          "q_cp_127": "1"
+        }
+      }
+    }
+  },
+  "corinda": {
+    "members": [
+      "Arhopala corinda"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "1",
+      "q_cp_154": "0",
+      "q_cp_155": "1",
+      "q_cp_192": "0"
+    },
+    "subgroups": {}
+  },
+  "democritus": {
+    "members": [
+      "Arhopala democritus"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "0",
+      "q_cp_97": "1",
+      "q_cp_101": "0",
+      "q_cp_102": "0"
+    },
+    "subgroups": {}
+  },
+  "epimuta": {
+    "members": [
+      "Arhopala atosia",
+      "Arhopala epimuta",
+      "Arhopala lurida"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "0",
+      "q_cp_10": "1",
+      "q_cp_24": "1",
+      "q_cp_46": "0",
+      "q_cp_47": "1"
+    },
+    "subgroups": {}
+  },
+  "eumolphus": {
+    "members": [
+      "Arhopala acta",
+      "Arhopala bazalus",
+      "Arhopala eumolphus",
+      "Arhopala hellenore",
+      "Arhopala horsfieldi",
+      "Arhopala overdijkinki",
+      "Arhopala tameanga"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "1",
+      "q_cp_154": "0",
+      "q_cp_155": "0",
+      "q_cp_156": "1"
+    },
+    "subgroups": {}
+  },
+  "fulla": {
+    "members": [
+      "Arhopala fulla"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "1"
+    },
+    "subgroups": {}
+  },
+  "ganesa": {
+    "members": [
+      "Arhopala ammon",
+      "Arhopala ammonides",
+      "Arhopala ariel",
+      "Arhopala elizabethae",
+      "Arhopala paraganesa"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "1",
+      "q_cp_154": "1"
+    },
+    "subgroups": {}
+  },
+  "hypomuta": {
+    "members": [
+      "Arhopala hypomuta"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "0",
+      "q_cp_10": "1",
+      "q_cp_24": "1",
+      "q_cp_46": "0",
+      "q_cp_47": "0",
+      "q_cp_48": "0"
+    },
+    "subgroups": {}
+  },
+  "ijanensis": {
+    "members": [
+      "Arhopala ijanensis"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "0",
+      "q_cp_10": "0",
+      "q_cp_11": "1",
+      "q_cp_17": "0"
+    },
+    "subgroups": {}
+  },
+  "inornata": {
+    "members": [
+      "Arhopala inornata"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "0",
+      "q_cp_97": "0",
+      "q_cp_98": "1"
+    },
+    "subgroups": {}
+  },
+  "oenea": {
+    "members": [
+      "Arhopala allata",
+      "Arhopala overdijkinki"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0"
+    },
+    "subgroups": {}
+  },
+  "rama": {
+    "members": [
+      "Arhopala arvina",
+      "Arhopala buddha",
+      "Arhopala paralea"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "1",
+      "q_cp_154": "0",
+      "q_cp_155": "0",
+      "q_cp_156": "0",
+      "q_cp_157": "1",
+      "q_cp_159": "1",
+      "q_cp_161": "0",
+      "q_cp_162": "0"
+    },
+    "subgroups": {}
+  },
+  "vihara": {
+    "members": [
+      "Arhopala vihara"
+    ],
+    "answers": {
+      "q_cp_1": "0",
+      "q_cp_2": "1",
+      "q_cp_8": "0",
+      "q_cp_9": "1",
+      "q_cp_96": "1",
+      "q_cp_154": "0",
+      "q_cp_155": "0",
+      "q_cp_156": "0",
+      "q_cp_157": "1",
+      "q_cp_159": "0"
+    },
+    "subgroups": {}
+  }
+}

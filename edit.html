@@ -133,6 +133,15 @@
       padding: 0.1rem 0.5rem; margin-right: 0.3rem;
     }
     .ed-group-badge.uncertain { color: var(--text-muted); font-style: italic; }
+    .ed-group-picker { display: inline-flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin-right: 0.5rem; align-items: center; }
+    .ed-group-picker label { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .ed-group-picker select {
+      font: inherit; font-size: 0.8rem; font-weight: 500; text-transform: none; letter-spacing: 0;
+      color: var(--primary); background: var(--surface-tint);
+      border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.5rem; cursor: pointer;
+    }
+    .ed-group-picker select:disabled { color: var(--text-muted); cursor: default; }
+    .ed-group-picker select:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
     .ed-inat-wrap { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
     .ed-inat-link {
       font-size: 0.78rem; color: var(--primary);
@@ -611,6 +620,7 @@
   let edInatChoice = null; // { id, name, url }
   let edMalaysiaPrefill = {}; // { "Arhopala cleander aphadantas": { q_tail: "0", ... } }
   let edLegacy = {}; // old question id → { id, choices: { oldIdx: newIdx } }
+  let edGroups = {}; // C&P group → { members, answers, subgroups: { name → { members, answers } } }
 
   function edLoad() {
     try { edState = JSON.parse(localStorage.getItem(LS_KEY)) || { region: '', species: {} }; }
@@ -633,6 +643,13 @@
       const baseIds = new Set(edQuestions.map(q => q.id));
       edState.customQuestions.forEach(q => { if (!baseIds.has(q.id)) edQuestions.push(q); });
     }
+  }
+
+  async function edLoadGroups() {
+    try {
+      const r = await fetch('data/group_prefill.json');
+      edGroups = await r.json();
+    } catch(e) { edGroups = {}; }
   }
 
   async function edLoadLegacy() {
@@ -959,12 +976,30 @@
     const total = edQuestions.length;
     const pct = Math.round(answered / total * 100);
 
-    const groupBadge = sp.group
-      ? `<span class="ed-group-badge${sp.group_uncertain ? ' uncertain' : ''}">${escHtml(sp.group)} group${sp.group_uncertain ? ' ⚠' : ''}</span>`
-      : '';
-    const subgroupBadge = sp.subgroup
-      ? `<span class="ed-group-badge">${escHtml(sp.subgroup)} subgroup</span>`
-      : '';
+    // Group / subgroup pickers — C&P's own groups (data/group_prefill.json).
+    const curGroup = (sp.group || '').toLowerCase();
+    const curSub = (sp.subgroup || '').toLowerCase();
+    const groupNames = Object.keys(edGroups);
+    if (curGroup && !groupNames.includes(curGroup)) groupNames.push(curGroup);
+    groupNames.sort();
+    const subNames = Object.keys((edGroups[curGroup] || {}).subgroups || {});
+    if (curSub && !subNames.includes(curSub)) subNames.push(curSub);
+    subNames.sort();
+    const opt = (v, label, sel) => `<option value="${escAttr(v)}"${sel ? ' selected' : ''}>${escHtml(label)}</option>`;
+    const groupPicker = `<span class="ed-group-picker">
+        <label>Group
+          <select onchange="edSetGroup(this.value)">
+            ${opt('', '— not set —', !curGroup)}
+            ${groupNames.map(g => opt(g, g + ' group', g === curGroup)).join('')}
+          </select>${sp.group_uncertain ? ' <span class="ed-group-badge uncertain" title="Group uncertain in the source">⚠ uncertain</span>' : ''}
+        </label>
+        <label>Subgroup
+          <select onchange="edSetSubgroup(this.value)"${subNames.length ? '' : ' disabled'}>
+            ${opt('', subNames.length ? '— not set —' : '— none in C&P —', !curSub)}
+            ${subNames.map(s => opt(s, s + ' subgroup', s === curSub)).join('')}
+          </select>
+        </label>
+      </span>`;
     const endemicBadge = sp.endemic_code && sp.endemic_code !== '?'
       ? `<span class="ed-group-badge" style="background:var(--surface-alt)">${sp.endemic_code}: ${escHtml(sp.endemic_detail || sp.endemic || '')}</span>`
       : '';
@@ -977,7 +1012,7 @@
       <div class="ed-sp-header">
         <div>
           <div class="ed-sp-header-name">${escHtml(edCurrentSp)}${sp.author ? ` <span style="font-weight:400;font-style:normal;font-size:0.85em;color:var(--text-muted)">${escHtml(sp.author)}</span>` : ''}</div>
-          <div style="margin-top:0.3rem">${groupBadge}${subgroupBadge}${endemicBadge}</div>
+          <div style="margin-top:0.3rem">${groupPicker}${endemicBadge}</div>
           ${subspeciesLine}
           ${notesLine}
         </div>
@@ -1002,16 +1037,22 @@
         <button class="ed-prefill-clear-btn" onclick="edClearPrefill()">Clear prefill</button>
       </div>` : ''}
     `;
-    // Group baseline banner — computed after sp is loaded
-    const baseline = edGetGroupBaseline(edCurrentSp);
-    const unansweredBaseline = baseline ? Object.fromEntries(
-      Object.entries(baseline).filter(([k]) => sp.answers[k] === undefined)
-    ) : null;
-    if (unansweredBaseline && Object.keys(unansweredBaseline).length > 0) {
-      const n = Object.keys(unansweredBaseline).length;
+    // Group prefill banners: what was filled from the C&P route into the group,
+    // and any route answers still open (e.g. a preset species with a group).
+    const gp = sp._group_prefill;
+    const gpCount = gp ? Object.keys(gp.answers || {}).filter(k => sp.answers[k] === gp.answers[k]).length : 0;
+    if (gpCount > 0) {
       html += `<div class="ed-group-baseline-banner">
-        <span>Group baseline available — <strong>${escHtml(sp.group)} group</strong> shares ${n} common answer${n > 1 ? 's' : ''} across all species.</span>
-        <button class="ed-group-baseline-btn" onclick="edApplyGroupBaseline()">Apply ${n} answer${n > 1 ? 's' : ''}</button>
+        <span>${gpCount} answer${gpCount > 1 ? 's' : ''} pre-filled from the C&amp;P route into the <strong>${escHtml(gp.label)}</strong>. Review each answer.</span>
+        <button class="ed-prefill-clear-btn" onclick="edClearGroupPrefill()">Clear group prefill</button>
+      </div>`;
+    }
+    const baseline = edGetGroupBaseline(edCurrentSp);
+    const openBaseline = baseline ? Object.keys(baseline).filter(k => sp.answers[k] === undefined).length : 0;
+    if (openBaseline > 0) {
+      html += `<div class="ed-group-baseline-banner">
+        <span>The C&amp;P route into the <strong>${escHtml(edGroupLabel(sp))}</strong> has ${openBaseline} unanswered question${openBaseline > 1 ? 's' : ''}.</span>
+        <button class="ed-group-baseline-btn" onclick="edApplyGroupBaseline()">Fill ${openBaseline}</button>
       </div>`;
     }
     html += `
@@ -1022,7 +1063,7 @@
     `;
 
     // Group questions by section
-    const SECTION_ORDER = ['Structure','HW spot series','FW space 1b','Forewing','Hindwing','Underside',
+    const SECTION_ORDER = ['C&P key', 'Structure','HW spot series','FW space 1b','Forewing','Hindwing','Underside',
       'Spot shape','Colour & upperside','Wing shape','Size & location','Group characters'];
     const sections = {};
     edQuestions.forEach((q, idx) => {
@@ -1074,7 +1115,7 @@
     }
 
     // ── Malaysia path section (shown before anatomical sections) ──
-    if (mlIds.length > 0) {
+    if (mlIds.some(id => edQuestions.some(q => q.id === id))) {
       const mlQuestions = mlIds.map(id => {
         const idx = edQuestions.findIndex(x => x.id === id);
         return idx >= 0 ? { q: edQuestions[idx], idx } : null;
@@ -1280,6 +1321,8 @@
       out.species[name] = {
         inat_id: sp.inat_id || null,
         inat_url: sp.inat_url || null,
+        group: sp.group || null,
+        subgroup: sp.subgroup || null,
         answers: sp.answers || {}
       };
     }
@@ -1420,55 +1463,72 @@
   }
 
   // ── Group baseline ────────────────────────────────────────────────────
+  // C&P groups and the key's route into each (data/group_prefill.json, built
+  // from the C&P group labels by scripts/build_malaysia_prefill.js).
+  function edGroupEntry(sp) {
+    const g = edGroups[(sp.group || '').toLowerCase()];
+    if (!g) return null;
+    return (sp.subgroup && g.subgroups[sp.subgroup.toLowerCase()]) || g;
+  }
+  function edGroupLabel(sp) {
+    return sp.subgroup ? `${sp.group} group › ${sp.subgroup} subgroup` : `${sp.group} group`;
+  }
   function edGetGroupBaseline(spName) {
     const sp = edState.species[spName];
-    if (!sp || !sp.group) return null;
-    const group = sp.group.toLowerCase();
-
-    // Collect answer sets from all group siblings:
-    // 1. From other answered species in this session with the same group
-    // 2. From Malaysia prefill for all species in the group
-    const answerSets = [];
-    const seenNames = new Set([spName]);
-
-    for (const [n, s] of Object.entries(edState.species)) {
-      if (seenNames.has(n)) continue;
-      if ((s.group || '').toLowerCase() !== group) continue;
-      seenNames.add(n);
-      // Prefer session answers; fall back to Malaysia prefill
-      const src = (s.answers && Object.keys(s.answers).length > 0) ? s.answers : null;
-      const ml = edFindMalaysiaMatch(n);
-      if (src) answerSets.push(src);
-      else if (ml) answerSets.push(ml.answers);
-    }
-
-    if (answerSets.length < 1) return null; // need at least one sibling
-
-    // Intersect: only keep answers that ALL siblings agree on
-    const result = { ...answerSets[0] };
-    for (let i = 1; i < answerSets.length; i++) {
-      for (const k of Object.keys(result)) {
-        if (result[k] === 'skip' || answerSets[i][k] !== result[k]) delete result[k];
-      }
-    }
-    // Remove 'skip' answers
-    for (const k of Object.keys(result)) { if (result[k] === 'skip') delete result[k]; }
-
-    return Object.keys(result).length > 0 ? result : null;
+    const entry = sp && edGroupEntry(sp);
+    return entry && Object.keys(entry.answers).length ? entry.answers : null;
   }
 
+  // Fill unanswered questions from the group route, remembering what was
+  // filled so a later group change or "Clear" can take it back out.
   function edApplyGroupBaseline() {
     const sp = edState.species[edCurrentSp];
     if (!sp) return;
-    const baseline = edGetGroupBaseline(edCurrentSp);
-    if (!baseline) return;
     if (!sp.answers) sp.answers = {};
-    let applied = 0;
+    const baseline = edGetGroupBaseline(edCurrentSp) || {};
+    const filled = { ...((sp._group_prefill || {}).answers || {}) };
     for (const [k, v] of Object.entries(baseline)) {
-      if (sp.answers[k] === undefined) { sp.answers[k] = v; applied++; }
+      if (sp.answers[k] === undefined) { sp.answers[k] = v; filled[k] = v; }
     }
+    if (Object.keys(filled).length) sp._group_prefill = { label: edGroupLabel(sp), answers: filled };
     edSave();
+    edRenderSpeciesList();
     edRenderQuestionnaire();
+  }
+
+  // Remove answers the group prefill set that the user has not changed since.
+  function edRemoveGroupPrefill(sp) {
+    const gp = sp._group_prefill;
+    if (!gp) return;
+    for (const [k, v] of Object.entries(gp.answers || {})) if (sp.answers[k] === v) delete sp.answers[k];
+    delete sp._group_prefill;
+  }
+  function edClearGroupPrefill() {
+    const sp = edState.species[edCurrentSp];
+    if (!sp) return;
+    edRemoveGroupPrefill(sp);
+    edSave();
+    edRenderSpeciesList();
+    edRenderQuestionnaire();
+  }
+
+  function edSetGroup(value) {
+    const sp = edState.species[edCurrentSp];
+    if (!sp) return;
+    edRemoveGroupPrefill(sp);
+    sp.group = value || null;
+    sp.subgroup = null;
+    sp.group_uncertain = false;
+    edRenderSpeciesList();
+    if (sp.group) edApplyGroupBaseline();
+    else { edSave(); edRenderSpeciesList(); edRenderQuestionnaire(); }
+  }
+  function edSetSubgroup(value) {
+    const sp = edState.species[edCurrentSp];
+    if (!sp) return;
+    edRemoveGroupPrefill(sp);
+    sp.subgroup = value || null;
+    edApplyGroupBaseline();
   }
 
   // ── New question ──────────────────────────────────────────────────────
@@ -1578,7 +1638,7 @@
   // ── Init ───────────────────────────────────────────────────────────────
   async function edInit() {
     edLoad();
-    await Promise.all([edLoadQuestions(), edLoadMalaysiaPrefill(), edLoadLegacy()]);
+    await Promise.all([edLoadQuestions(), edLoadMalaysiaPrefill(), edLoadLegacy(), edLoadGroups()]);
     edMigrateState();
     edRenderRegion();
     // Auto-fetch iNat place if region is set but place not yet looked up

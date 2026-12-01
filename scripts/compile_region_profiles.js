@@ -132,6 +132,7 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
   }
   if (!node.taxon_id && sp.inat_id) node.taxon_id = sp.inat_id;
   if (!node.inat_url && sp.inat_url) node.inat_url = sp.inat_url;
+  if (sp.group) node.group = `${sp.group} group` + (sp.subgroup ? ` — ${sp.subgroup} subgroup` : '');
 
   // Raw answers (uploaded wins; 'skip' clears a previous answer) drive the C&P data.
   const editAnswers = migrate(node.edit_answers || {});
