@@ -64,6 +64,9 @@ function sideOf(sp, split) {
   if (split.kind === 'cp') return sp.cp[split.cp.id] || null;
   const q = split.q;
   if (q.type === 'identify') return q.identifies[split.j] === sp.name ? 'A' : 'B';
+  // A question that belongs to one species describes only that species: every
+  // other species is "not as described".
+  if (q.species && q.species !== sp.name) return 'B';
   const a = sp.answers[q.id];
   if (a === undefined || a === 'skip') return null;
   return Number(a) === split.j ? 'A' : 'B';
@@ -88,6 +91,11 @@ function splitTexts(split) {
     return { a: q.choices[j], b: others.length === 1 ? others[0] : `Not as above: ${others.join(' / ')}` };
   }
   const yesNo = q.choices.length === 2 && /^yes$/i.test(q.choices[0]) && /^no$/i.test(q.choices[1]);
+  if (q.species) {
+    // The owning species' answer vs every other species.
+    const a = yesNo ? (j === 0 ? q.question : `Not so: ${q.question}`) : `${q.question} — ${q.choices[j]}`;
+    return { a, b: 'Not as described above.' };
+  }
   if (yesNo) return j === 0 ? { a: q.question, b: `Not so: ${q.question}` } : { a: `Not so: ${q.question}`, b: q.question };
   const others = q.choices.filter((_, i) => i !== j);
   return { a: `${q.question} — ${q.choices[j]}`, b: `${q.question} — ${others.join(' / ')}` };
@@ -138,7 +146,10 @@ function buildTree(species, ownQs) {
     // then any other C&P couplet the species have answered.
     const candidates = [];
     ownQs.forEach((q, qi) => {
-      const js = q.type === 'identify' ? q.choices.map((_, j) => j) : q.choices.length === 2 ? [0] : q.choices.map((_, j) => j);
+      const ownerAns = q.species ? (species.find(sp => sp.name === q.species) || { answers: {} }).answers[q.id] : undefined;
+      const js = q.type === 'identify' ? q.choices.map((_, j) => j)
+        : q.species ? (ownerAns !== undefined && ownerAns !== 'skip' ? [Number(ownerAns)] : [])
+        : q.choices.length === 2 ? [0] : q.choices.map((_, j) => j);
       for (const j of js) candidates.push({ split: { kind: 'own', q, j }, pref: 0, order: qi });
     });
     book.forEach((c, i) => candidates.push({ split: { kind: 'cp', cp: c }, pref: 1, order: i }));

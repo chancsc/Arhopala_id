@@ -674,7 +674,10 @@
   }
 
   function edRegionQs() { return ((edState.regionQs || {})[edState.region || '']) || []; }
-  function edTotalQuestions() { return edQuestions.length + edRegionQs().length; }
+  // Questions a species is asked: its own, plus any shared ones (made before
+  // questions were tied to a species).
+  function edSpeciesQs(name) { return edRegionQs().filter(q => !q.species || q.species === name); }
+  function edTotalQuestions() { return edQuestions.length + edSpeciesQs(edCurrentSp).length; }
 
   async function edLoadGroups() {
     try {
@@ -981,8 +984,15 @@
   }
 
   function edDeleteSp(spName) {
-    if (!confirm(`Delete all data for ${spName}?`)) return;
+    const owned = edRegionQs().filter(q => q.species === spName);
+    if (!confirm(`Delete all data for ${spName}?` + (owned.length ? `\nIts ${owned.length} own question${owned.length > 1 ? 's are' : ' is'} deleted too.` : ''))) return;
     delete edState.species[spName];
+    if (owned.length) {
+      const region = edState.region || '';
+      edState.regionQs[region] = edRegionQs().filter(q => q.species !== spName);
+      edState.regionQsDeleted = edState.regionQsDeleted || {};
+      (edState.regionQsDeleted[region] = edState.regionQsDeleted[region] || []).push(...owned.map(q => q.id));
+    }
     if (edCurrentSp === spName) edCurrentSp = null;
     edSave();
     edRenderSpeciesList();
@@ -1148,13 +1158,12 @@
       });
       const skipSel = isSkip ? ' selected' : '';
       h += `<button class="ed-skip-btn${skipSel}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>`;
-      const regionLbl = escHtml(edState.region || 'region');
       // The alternative lead (the book's "(49)") is shown in full: it is what "No" means.
       h += `</div>
         ${numB != null && q.choices[1] ? `<div class="ed-q-alt"><span class="ed-q-alt-num">No → C&amp;P ${numB}</span> ${renderMarkdown(q.choices[1])}</div>` : ''}
         <div class="ed-q-actions">
-          <button class="ed-q-action" onclick='edCopyQuestion(${JSON.stringify(q.id)}, "A")'>Copy C&amp;P ${numA} as new ${regionLbl} question</button>
-          ${numB != null && q.choices[1] ? `<button class="ed-q-action" onclick='edCopyQuestion(${JSON.stringify(q.id)}, "B")'>Copy C&amp;P ${numB} as new ${regionLbl} question</button>` : ''}
+          <button class="ed-q-action" onclick='edCopyQuestion(${JSON.stringify(q.id)}, "A")'>Copy C&amp;P ${numA} as new question</button>
+          ${numB != null && q.choices[1] ? `<button class="ed-q-action" onclick='edCopyQuestion(${JSON.stringify(q.id)}, "B")'>Copy C&amp;P ${numB} as new question</button>` : ''}
         </div>
       </div>`;
       return h;
@@ -1192,7 +1201,8 @@
       const isSkip = ans === 'skip';
       const cls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
       const basis = q.based_on ? edQuestions.find(x => x.id === q.based_on) : null;
-      const tag = basis ? `Edited from C&amp;P ${q.based_on_lead ?? edCoupletNums(basis)[0]}` : escHtml(edState.region || 'Region');
+      const owner = q.species ? 'This species only' : `Shared — all ${escHtml(edState.region || '')} species`;
+      const tag = (basis ? `Edited from C&amp;P ${q.based_on_lead ?? edCoupletNums(basis)[0]} · ` : '') + owner;
       const basisNums = basis ? edCoupletNums(basis).filter(n => n != null).join(' ') : '';
       let h = `<div class="ed-q-card ed-q-card--region${cls}" id="card-${escAttr(q.id)}" data-keys="${escAttr(basisNums)}" data-q-text="${escAttr([q.question, ...q.choices].join(' ').toLowerCase())}">
         <div class="ed-q-text"><span class="ed-q-cp" style="margin-right:0.35rem">${tag}</span>${renderMarkdown(q.question)}</div>
@@ -1273,20 +1283,21 @@
       html += `</div></details>`;
     });
 
-    // ── The country's own questions (not C&P), then the button to add more ──
-    const rqs = edRegionQs();
+    // ── This species' own questions (not C&P), then the button to add more ──
+    const rqs = edSpeciesQs(edCurrentSp);
     const regionName = escHtml(edState.region || 'Region');
+    const spShort = escHtml(edCurrentSp.replace(/^Arhopala /, 'A. '));
     const rqAns = rqs.filter(q => sp.answers[q.id] !== undefined).length;
     html += `<details class="ed-section ed-region-section" id="sec-region" open>
       <summary class="ed-section-header">
-        <span class="ed-section-title">${regionName} questions <span style="font-weight:400;font-size:0.72rem;opacity:0.75">(not in C&amp;P)</span></span>
+        <span class="ed-section-title">Own questions for <em>${spShort}</em> <span style="font-weight:400;font-size:0.72rem;opacity:0.75">(not in C&amp;P)</span></span>
         <span class="ed-section-meta">
           ${rqAns > 0 ? `<span class="ed-section-answered">${rqAns}/${rqs.length}</span>` : `<span>${rqs.length}</span>`}
           <span class="ed-section-arrow">▶</span>
         </span>
       </summary>
       <div class="ed-section-body">
-        ${rqs.length ? '' : `<p class="ed-region-empty">Characters the C&amp;P key does not cover. A question added here is asked for every ${regionName} species; the C&amp;P key is not changed. You can also start from any C&amp;P question with <em>Edit as new question</em>.</p>`}
+        ${rqs.length ? '' : `<p class="ed-region-empty">Characters the C&amp;P key does not cover. A question added here belongs to <em>${spShort}</em> only; other species do not see it, and the C&amp;P key is not changed. You can also start from any C&amp;P question with <em>Copy … as new question</em>.</p>`}
         ${rqs.map(buildRegionCard).join('')}
         <button class="ed-add-q-btn" onclick="edOpenNewQModal()">+ Add a question</button>
       </div>
@@ -1454,6 +1465,7 @@
       generated: new Date().toISOString().slice(0, 10),
       // The country's own questions (not C&P), shared by its species.
       questions: edRegionQs().map(q => ({ id: q.id, question: q.question, hint: q.hint || '', choices: q.choices,
+        ...(q.species ? { species: q.species } : {}),
         ...(q.type === 'identify' ? { type: 'identify', identifies: q.identifies } : {}),
         ...(q.based_on ? { based_on: q.based_on } : {}),
         ...(q.based_on_lead != null ? { based_on_lead: q.based_on_lead } : {}) })),
@@ -1709,7 +1721,8 @@
       wrap.innerHTML = '';
       const kept = identify ? rows.filter(r => r.sp || (r.text && !/^(yes|no)$/i.test(r.text))) : rows;
       (kept.length ? kept : identify ? [{ text: '', sp: '' }] : [{ text: '', sp: '' }, { text: '', sp: '' }])
-        .forEach(r => edAddQChoice(identify && /^(yes|no)$/i.test(r.text) ? '' : r.text, false, r.sp));
+        .forEach((r, i) => edAddQChoice(identify && /^(yes|no)$/i.test(r.text) ? '' : r.text, false,
+          r.sp || (identify && i === 0 ? (edCurrentSp || '') : '')));
     }
   }
 
@@ -1732,8 +1745,8 @@
     const region = edState.region || 'this country';
     edQModal = { mode: 'new', id: null, basedOn: null, type: 'character' };
     edFillQModal({
-      title: `New ${region} question`,
-      intro: `Added to ${region}'s own questions, below the C&P key, for every ${region} species. The C&P key is not changed.`,
+      title: `New question for ${edCurrentSp || 'this species'}`,
+      intro: `Belongs to ${edCurrentSp || 'this species'} only (${region}); other species do not see it. The C&P key is not changed.`,
       choices: ['Yes', 'No'],
     });
   }
@@ -1747,8 +1760,8 @@
     const lead = side === 'B' ? numB : numA;
     edQModal = { mode: 'copy', id: null, basedOn: qid, basedOnLead: lead, type: 'character' };
     edFillQModal({
-      title: `Copy C&P ${lead} as a new ${region} question`,
-      intro: `Starts from C&P Key ${lead}. Your version is added to ${region}'s own questions; the C&P key stays as it is.`,
+      title: `Copy C&P ${lead} as a new question for ${edCurrentSp || 'this species'}`,
+      intro: `Starts from C&P Key ${lead}. Your version belongs to ${edCurrentSp || 'this species'} only; the C&P key stays as it is.`,
       text: side === 'B' ? q.choices[1] : q.question,
       hint: q.hint,
       choices: ['Yes', 'No'],
@@ -1763,7 +1776,9 @@
       title: 'Edit question',
       intro: q.type === 'identify'
         ? 'Each description names one species; that species is answered automatically.'
-        : `Changes apply to every ${edState.region || ''} species. Answers stay with their position in the list.`,
+        : q.species
+          ? `This question belongs to ${q.species}. Its answer stays with its position in the list.`
+          : `A shared question: changes apply to every ${edState.region || ''} species. Answers stay with their position in the list.`,
       text: q.question, hint: q.hint, choices: q.choices, type: q.type || 'character', identifies: q.identifies || [],
     });
   }
@@ -1830,7 +1845,8 @@
       const ids = new Set(list.map(x => x.id));
       let id = base, n = 2;
       while (ids.has(id)) id = `${base}_${n++}`;
-      const q = { id, question: text, hint, choices, type: edQModal.type };
+      // A new question belongs to the species it was created on.
+      const q = { id, question: text, hint, choices, type: edQModal.type, species: edCurrentSp };
       if (identifies) q.identifies = identifies;
       if (edQModal.basedOn) q.based_on = edQModal.basedOn;
       if (edQModal.basedOnLead != null) q.based_on_lead = edQModal.basedOnLead;
