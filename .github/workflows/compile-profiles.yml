@@ -1,0 +1,90 @@
+name: Compile Region Profiles
+
+# Two ways to trigger:
+#
+# A) AUTOMATIC — upload a profiles JSON to data/ via the GitHub web UI.
+#    The file must be named *-profiles.json (e.g. arhopala-sulawesi-profiles.json).
+#    The action detects the new file and compiles it automatically.
+#
+# B) MANUAL — go to Actions → "Compile Region Profiles" → Run workflow.
+#    Enter the path to a profiles JSON already in the repo
+#    (e.g. data/arhopala-sulawesi-profiles.json).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/*-profiles.json'
+  workflow_dispatch:
+    inputs:
+      profiles_file:
+        description: 'Path to profiles JSON in repo (e.g. data/arhopala-sulawesi-profiles.json)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # need HEAD~1 to detect changed files on push
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # ── Determine which profiles file to use ─────────────────────────────
+
+      - name: Find changed profiles file (push trigger)
+        if: github.event_name == 'push'
+        run: |
+          FILE=$(git diff --name-only HEAD~1 HEAD -- 'data/*-profiles.json' | head -1)
+          if [ -z "$FILE" ]; then
+            echo "No *-profiles.json file changed in this push."
+            echo "SKIP=true" >> $GITHUB_ENV
+          else
+            echo "PROFILES_FILE=$FILE" >> $GITHUB_ENV
+            echo "Using: $FILE"
+          fi
+
+      - name: Use specified profiles file (manual trigger)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          echo "PROFILES_FILE=${{ inputs.profiles_file }}" >> $GITHUB_ENV
+          echo "Using: ${{ inputs.profiles_file }}"
+
+      # ── Compile ───────────────────────────────────────────────────────────
+
+      - name: Compile profiles into tree.json
+        if: env.SKIP != 'true'
+        run: node scripts/compile_region_profiles.js "$PROFILES_FILE"
+
+      - name: Validate (regen-validate)
+        if: env.SKIP != 'true'
+        run: npm run regen-validate
+
+      # ── Commit results ────────────────────────────────────────────────────
+
+      - name: Commit updated data files
+        if: env.SKIP != 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/tree.json data/sim_cd_paths.json data/feature_scoring_paths.json
+          if git diff --staged --quiet; then
+            echo "Nothing changed — tree.json already up to date."
+          else
+            git commit -m "feat: compile region profiles from $PROFILES_FILE [skip ci]"
+            git push
+          fi
