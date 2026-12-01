@@ -237,6 +237,7 @@
       color: var(--primary); font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
     .ed-add-q-btn:hover { border-color: var(--primary); background: var(--surface-tint); }
+    .ed-search-note { font-size: 0.76rem; color: var(--text-muted); margin: 0.35rem 0 0; }
     .ed-nq-intro { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; margin: -0.3rem 0 0.8rem; }
     .ed-nq-type { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; }
     .ed-nq-type label { display: flex; gap: 0.45rem; align-items: baseline; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
@@ -1088,7 +1089,8 @@
     }
     html += `
       <div class="ed-search-wrap">
-        <input class="ed-search-input" id="ed-search" type="search" placeholder="Search questions…" oninput="edFilterQuestions(this.value)" autocomplete="off">
+        <input class="ed-search-input" id="ed-search" type="search" placeholder="Search questions or a key number, e.g. 49" oninput="edFilterQuestions(this.value)" autocomplete="off">
+        <p class="ed-search-note" id="ed-search-note" style="display:none"></p>
       </div>
       <div id="ed-cards">
     `;
@@ -1128,8 +1130,10 @@
       if (isGroupRestricted) cardCls += ' restricted';
       if (isTailHidden) cardCls += ' tail-hidden';
       if (inMalaysiaSection) cardCls += ' ml-path';
-        const cpLabel = q.cp_ref && q.cp_ref.length ? 'C&amp;P ' + q.cp_ref.join('/') : '';
-      let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr('cp' + (q.cp_ref ? q.cp_ref.join(' cp') : '') + ' ' + q.question.toLowerCase())}">
+      // Labelled as in the book: "48 (49)" = statement 48, alternative (No) 49.
+      const [numA, numB] = edCoupletNums(q);
+      const cpLabel = numA != null ? `C&amp;P ${numA}${numB != null ? ` (${numB})` : ''}` : '';
+      let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-keys="${escAttr([numA, numB].filter(n => n != null).join(' '))}" data-q-text="${escAttr([q.question, ...q.choices].join(' ').toLowerCase())}">
         <div class="ed-q-text">${cpLabel ? `<span class="ed-q-cp" style="margin-right:0.35rem">${cpLabel}</span>` : ''}${renderMarkdown(q.question)}</div>
         ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
         <div class="ed-q-choices">`;
@@ -1180,8 +1184,9 @@
       const isSkip = ans === 'skip';
       const cls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
       const basis = q.based_on ? edQuestions.find(x => x.id === q.based_on) : null;
-      const tag = basis ? `Edited from C&amp;P ${(basis.cp_ref || []).join('/')}` : escHtml(edState.region || 'Region');
-      let h = `<div class="ed-q-card ed-q-card--region${cls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr(q.question.toLowerCase())}">
+      const tag = basis ? `Edited from C&amp;P ${edCoupletNums(basis)[0]}` : escHtml(edState.region || 'Region');
+      const basisNums = basis ? edCoupletNums(basis).filter(n => n != null).join(' ') : '';
+      let h = `<div class="ed-q-card ed-q-card--region${cls}" id="card-${escAttr(q.id)}" data-keys="${escAttr(basisNums)}" data-q-text="${escAttr([q.question, ...q.choices].join(' ').toLowerCase())}">
         <div class="ed-q-text"><span class="ed-q-cp" style="margin-right:0.35rem">${tag}</span>${renderMarkdown(q.question)}</div>
         ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
         <div class="ed-q-choices">`;
@@ -1364,13 +1369,34 @@
   }
 
   // ── Search / filter ───────────────────────────────────────────────────
+  // A C&P question's lead numbers [statement, alternative], from its couplet id (cp_48_49).
+  function edCoupletNums(q) {
+    const m = (q.couplet || '').match(/^cp_(\d+)_(\d+)$/);
+    if (m) return [Number(m[1]), Number(m[2])];
+    return [(q.cp_ref || [])[0] ?? null, null];
+  }
+
   function edFilterQuestions(term) {
     const q = (term || '').toLowerCase().trim();
+    // "49", "key 49", "C&P 49", "cp49" → the card holding lead 49, on either side.
+    const num = (q.match(/^(?:key|c\s*&\s*p|cp)?\s*#?\s*(\d+)$/) || [])[1];
+    let found = null;
     document.querySelectorAll('.ed-q-card').forEach(card => {
-      const match = !q || (card.dataset.qText || '').includes(q);
-      // Respect tail-hidden and restricted — search can't surface these
-      card.style.display = (match && !card.classList.contains('tail-hidden')) ? '' : 'none';
+      const keys = (card.dataset.keys || '').split(' ');
+      const match = !q || (num ? keys.includes(num) : (card.dataset.qText || '').includes(q));
+      if (match && num && !found && !card.classList.contains('ed-q-card--region')) found = { card, side: keys.indexOf(num) };
+      // A key number searched for shows even if the tail filter hid it; text search respects the filter.
+      card.style.display = (match && (num || !card.classList.contains('tail-hidden'))) ? '' : 'none';
     });
+    const note = document.getElementById('ed-search-note');
+    if (note) {
+      let msg = '';
+      if (num && found && found.side === 1) msg = `Lead ${num} is the alternative (No) of C&P ${found.card.dataset.keys.split(' ')[0]}.`;
+      else if (num && !found) msg = `No question holds lead ${num}: in the C&P key it names a species or heads a group, so there is nothing to answer.`;
+      if (num && found && found.card.classList.contains('tail-hidden')) msg += (msg ? ' ' : '') + 'It is normally hidden for this species by the tailed/tailless filter.';
+      note.textContent = msg;
+      note.style.display = msg ? '' : 'none';
+    }
     // Auto-open sections that have visible matches
     document.querySelectorAll('.ed-section, .ed-malaysia-section').forEach(sec => {
       const visible = [...sec.querySelectorAll('.ed-q-card')].filter(c => c.style.display !== 'none');
