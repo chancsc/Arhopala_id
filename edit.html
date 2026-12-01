@@ -219,6 +219,25 @@
     }
     .ed-choice-label { font-size: 0.82rem; font-weight: 700; flex-shrink: 0; min-width: 2.2rem; }
     .ed-choice-desc { font-size: 0.74rem; color: var(--text-muted); line-height: 1.35; }
+    /* The country's own questions: answers carry their own text */
+    .ed-choice-btn--text .ed-choice-label { flex-shrink: 1; font-weight: 600; line-height: 1.35; }
+    .ed-q-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.55rem; }
+    .ed-q-action {
+      background: none; border: none; padding: 0; cursor: pointer;
+      font-size: 0.74rem; color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px;
+    }
+    .ed-q-action:hover { color: var(--primary); }
+    .ed-q-action--danger:hover { color: #c0392b; }
+    .ed-q-action:focus-visible, .ed-add-q-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .ed-q-card--region { border-left: 3px solid var(--primary); }
+    .ed-region-empty { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin: 0.2rem 0 0.8rem; max-width: 62ch; }
+    .ed-add-q-btn {
+      display: block; width: 100%; margin-top: 0.4rem; padding: 0.6rem;
+      border: 1.5px dashed var(--border); border-radius: 7px; background: none;
+      color: var(--primary); font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .ed-add-q-btn:hover { border-color: var(--primary); background: var(--surface-tint); }
+    .ed-nq-intro { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; margin: -0.3rem 0 0.8rem; }
     .ed-choice-btn.selected .ed-choice-desc { color: rgba(255,255,255,0.85); }
     .ed-skip-btn {
       font-size: 0.75rem; color: var(--text-muted);
@@ -438,7 +457,7 @@
     <div class="ed-topbar">
       <span class="ed-title">Arhopala — Edit Mode</span>
       <span class="ed-topbar-progress" id="ed-topbar-progress" style="display:none"></span>
-      <button class="ed-topbar-btn" onclick="edOpenNewQModal()">+ New question</button>
+      <button class="ed-topbar-btn" onclick="edOpenNewQModal()" title="Add a question to this country's own set (not C&amp;P)">+ Add question</button>
       <button class="ed-topbar-btn accent" onclick="edOpenPresetModal()">Load region preset</button>
       <button class="ed-topbar-btn desktop-only" onclick="edShowExport()">Export JSON</button>
       <button class="ed-topbar-btn desktop-only" onclick="edImport()">Import</button>
@@ -464,7 +483,6 @@
           <button onclick="edShowExport()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Export JSON</button>
           <button onclick="edImport()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Import JSON</button>
           <button onclick="edClearSession()" style="font-size:0.75rem;color:#c0392b;background:none;border:1px solid #e8b4b0;border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;">Clear session ✕</button>
-          <button onclick="edExportQuestions()" style="font-size:0.75rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:5px;padding:0.25rem 0.5rem;cursor:pointer;text-align:left;" title="Download edit_questions.json with any new questions you added">↓ edit_questions.json</button>
         </div>
       </div>
 
@@ -524,85 +542,30 @@
     </div>
   </div>
 
-  <!-- New question modal -->
-  <div class="ed-modal-backdrop" id="ed-new-q-modal" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <!-- Region question modal: a question for this country's own set (not C&P) -->
+  <div class="ed-modal-backdrop" id="ed-new-q-modal" style="display:none" onclick="if(event.target===this)edCloseQModal()">
     <div class="ed-modal" style="max-width:520px;max-height:90vh;overflow-y:auto;">
-      <h2>New question</h2>
+      <h2 id="ed-nq-title">New question</h2>
+      <p class="ed-nq-intro" id="ed-nq-intro"></p>
 
-      <div class="ed-modal-label">Question text *</div>
-      <textarea class="ed-modal-input" id="ed-nq-text" rows="2"
+      <div class="ed-modal-label">Question *</div>
+      <textarea class="ed-modal-input" id="ed-nq-text" rows="3"
         style="resize:vertical;font-size:0.88rem"
-        oninput="edNqAutoId(this.value)" placeholder="e.g. Is spot 6 sinuous on its outer edge?"></textarea>
+        placeholder="e.g. Underside ground colour pale grey-brown, paler than the usual hair brown."></textarea>
 
       <div class="ed-modal-label">Hint (photo tip, optional)</div>
       <textarea class="ed-modal-input" id="ed-nq-hint" rows="2"
         style="resize:vertical;font-size:0.85rem;margin-bottom:0.8rem"
-        placeholder="e.g. Look at the lower part of the postdiscal series…"></textarea>
+        placeholder="e.g. Compare with the hindwing end-cell bar, which stays dark."></textarea>
 
-      <div class="ed-modal-label">Answer choices * (min 2)</div>
-      <div class="ed-nq-choices" id="ed-nq-choices">
-        <div class="ed-nq-choice-row">
-          <input class="ed-modal-input" placeholder="Choice 1 (e.g. Yes)">
-          <button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>
-        </div>
-        <div class="ed-nq-choice-row">
-          <input class="ed-modal-input" placeholder="Choice 2 (e.g. No)">
-          <button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>
-        </div>
-      </div>
-      <button type="button" class="ed-nq-add-choice-btn" onclick="edAddQChoice()">+ Add choice</button>
-
-      <div class="ed-nq-row" style="margin-top:0.8rem">
-        <div class="ed-nq-col">
-          <div class="ed-modal-label">Section *</div>
-          <select class="ed-modal-input" id="ed-nq-section" style="margin-bottom:0">
-            <option value="Structure">Structure</option>
-            <option value="HW spot series">HW spot series</option>
-            <option value="FW space 1b">FW space 1b</option>
-            <option value="Forewing">Forewing</option>
-            <option value="Hindwing">Hindwing</option>
-            <option value="Underside">Underside</option>
-            <option value="Spot shape">Spot shape</option>
-            <option value="Colour &amp; upperside">Colour &amp; upperside</option>
-            <option value="Wing shape">Wing shape</option>
-            <option value="Size &amp; location">Size &amp; location</option>
-            <option value="Group characters">Group characters</option>
-          </select>
-        </div>
-        <div class="ed-nq-col">
-          <div class="ed-modal-label">C&amp;P couplet # *</div>
-          <input class="ed-modal-input" id="ed-nq-cp" type="number" min="1" max="214"
-            style="margin-bottom:0" placeholder="e.g. 47">
-        </div>
-      </div>
-
-      <div class="ed-nq-row">
-        <div class="ed-nq-col">
-          <div class="ed-modal-label">Applicable groups</div>
-          <div class="ed-nq-checks">
-            <label class="ed-nq-check"><input type="checkbox" id="ed-nq-g-tailed" checked> Tailed</label>
-            <label class="ed-nq-check"><input type="checkbox" id="ed-nq-g-tailless"> Tailless</label>
-          </div>
-        </div>
-        <div class="ed-nq-col">
-          <div class="ed-modal-label">Applicable tails</div>
-          <div class="ed-nq-checks">
-            <label class="ed-nq-check"><input type="checkbox" id="ed-nq-t-long" checked> Long</label>
-            <label class="ed-nq-check"><input type="checkbox" id="ed-nq-t-short" checked> Short</label>
-          </div>
-        </div>
-      </div>
-
-      <div class="ed-modal-label">Auto-generated ID (editable)</div>
-      <div class="ed-nq-id-row">
-        <input class="ed-modal-input" id="ed-nq-id" type="text" placeholder="q_..." spellcheck="false"
-          oninput="this._userEdited=!!this.value">
-        <span class="ed-nq-id-hint">Must start with q_</span>
-      </div>
+      <div class="ed-modal-label">Answers * (at least 2)</div>
+      <div class="ed-nq-choices" id="ed-nq-choices"></div>
+      <button type="button" class="ed-nq-add-choice-btn" onclick="edAddQChoice()">+ Add answer</button>
 
       <div class="ed-modal-btns">
-        <button class="ed-modal-cancel" onclick="document.getElementById('ed-new-q-modal').style.display='none'">Cancel</button>
-        <button class="ed-modal-ok" onclick="edConfirmNewQ()">Add question</button>
+        <button class="ed-modal-cancel" onclick="edCloseQModal()">Cancel</button>
+        <button class="ed-modal-cancel" id="ed-nq-save-another" onclick="edSaveRegionQ(true)">Save and add another</button>
+        <button class="ed-modal-ok" onclick="edSaveRegionQ(false)">Save</button>
       </div>
     </div>
   </div>
@@ -613,7 +576,7 @@
   <script>
   // ── State ──────────────────────────────────────────────────────────────
   const LS_KEY = 'arhopala_edit_v1';
-  let edState = { region: '', species: {}, customQuestions: [] };
+  let edState = { region: '', species: {}, regionQuestions: [] };
   let edQuestions = [];
   let edCurrentSp = null;
   let edInatTimer = null;
@@ -638,12 +601,45 @@
   async function edLoadQuestions() {
     const r = await fetch('data/edit_questions.json');
     edQuestions = await r.json();
-    // Merge custom questions saved in state (avoid duplicates by id)
-    if (edState.customQuestions && edState.customQuestions.length) {
-      const baseIds = new Set(edQuestions.map(q => q.id));
-      edState.customQuestions.forEach(q => { if (!baseIds.has(q.id)) edQuestions.push(q); });
+    // edQuestions holds only the C&P key; the country's own questions live in
+    // edState.regionQuestions (see edRegionQs).
+  }
+
+  // ── The country's own questions (not C&P) ─────────────────────────────
+  // Shared by every species of the country. Stored per country in
+  // edState.regionQs; questions already uploaded and compiled are published in
+  // data/region_questions.json and merged in (local edits win).
+  let edPublishedRegionQs = {}; // country → [question]
+
+  async function edLoadRegionQuestions() {
+    try {
+      const r = await fetch('data/region_questions.json', { cache: 'no-cache' });
+      edPublishedRegionQs = r.ok ? await r.json() : {};
+    } catch(e) { edPublishedRegionQs = {}; }
+  }
+
+  function edMergeRegionQuestions() {
+    if (!edState.regionQs) edState.regionQs = {};
+    if (!edState.regionQsDeleted) edState.regionQsDeleted = {};
+    const region = edState.region || '';
+    // Questions from the former "+ New question" (stored for every region).
+    for (const key of ['customQuestions', 'regionQuestions']) {
+      if (Array.isArray(edState[key]) && edState[key].length) {
+        edState.regionQs[region] = [...(edState.regionQs[region] || []), ...edState[key]
+          .map(q => ({ id: q.id, question: q.question, hint: q.hint || '', choices: q.choices }))];
+      }
+      delete edState[key];
+    }
+    const list = edState.regionQs[region] = edState.regionQs[region] || [];
+    const have = new Set(list.map(q => q.id));
+    const deleted = new Set(edState.regionQsDeleted[region] || []);
+    for (const q of edPublishedRegionQs[region] || []) {
+      if (!have.has(q.id) && !deleted.has(q.id)) list.push({ ...q });
     }
   }
+
+  function edRegionQs() { return ((edState.regionQs || {})[edState.region || '']) || []; }
+  function edTotalQuestions() { return edQuestions.length + edRegionQs().length; }
 
   async function edLoadGroups() {
     try {
@@ -738,8 +734,10 @@
     if (!v) return;
     const regionChanged = v !== edState.region;
     edState.region = v;
+    edMergeRegionQuestions();
     edSave();
     edRenderRegion();
+    if (regionChanged && edCurrentSp) edRenderQuestionnaire();
     document.getElementById('ed-region-modal').style.display = 'none';
     if (regionChanged) edFetchInatPlace(v);
   }
@@ -973,7 +971,7 @@
 
     const sp = edState.species[edCurrentSp];
     const answered = Object.keys(sp.answers || {}).length;
-    const total = edQuestions.length;
+    const total = edTotalQuestions();
     const pct = Math.round(answered / total * 100);
 
     // Group / subgroup pickers — C&P's own groups (data/group_prefill.json).
@@ -1111,7 +1109,34 @@
       });
       const skipSel = isSkip ? ' selected' : '';
       h += `<button class="ed-skip-btn${skipSel}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>`;
-      h += `</div></div>`;
+      h += `</div>
+        <div class="ed-q-actions"><button class="ed-q-action" onclick='edCopyQuestion(${JSON.stringify(q.id)})'>Edit as new ${escHtml(edState.region || 'region')} question</button></div>
+      </div>`;
+      return h;
+    }
+
+    // A card for one of the country's own questions: answers show their text.
+    function buildRegionCard(q) {
+      const ans = sp.answers[q.id];
+      const isSkip = ans === 'skip';
+      const cls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
+      const basis = q.based_on ? edQuestions.find(x => x.id === q.based_on) : null;
+      const tag = basis ? `Edited from C&amp;P ${(basis.cp_ref || []).join('/')}` : escHtml(edState.region || 'Region');
+      let h = `<div class="ed-q-card ed-q-card--region${cls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr(q.question.toLowerCase())}">
+        <div class="ed-q-text"><span class="ed-q-cp" style="margin-right:0.35rem">${tag}</span>${renderMarkdown(q.question)}</div>
+        ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
+        <div class="ed-q-choices">`;
+      q.choices.forEach((c, ci) => {
+        const sel = ans === String(ci) ? ' selected' : '';
+        h += `<button class="ed-choice-btn ed-choice-btn--text${sel}" onclick='edAnswer(${JSON.stringify(q.id)}, "${ci}")'><span class="ed-choice-label">${escHtml(c)}</span></button>`;
+      });
+      h += `<button class="ed-skip-btn${isSkip ? ' selected' : ''}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>
+        </div>
+        <div class="ed-q-actions">
+          <button class="ed-q-action" onclick='edEditRegionQ(${JSON.stringify(q.id)})'>Edit question</button>
+          <button class="ed-q-action ed-q-action--danger" onclick='edDeleteRegionQ(${JSON.stringify(q.id)})'>Delete</button>
+        </div>
+      </div>`;
       return h;
     }
 
@@ -1175,6 +1200,25 @@
       restrictedCount = 0;
       html += `</div></details>`;
     });
+
+    // ── The country's own questions (not C&P), then the button to add more ──
+    const rqs = edRegionQs();
+    const regionName = escHtml(edState.region || 'Region');
+    const rqAns = rqs.filter(q => sp.answers[q.id] !== undefined).length;
+    html += `<details class="ed-section ed-region-section" id="sec-region" open>
+      <summary class="ed-section-header">
+        <span class="ed-section-title">${regionName} questions <span style="font-weight:400;font-size:0.72rem;opacity:0.75">(not in C&amp;P)</span></span>
+        <span class="ed-section-meta">
+          ${rqAns > 0 ? `<span class="ed-section-answered">${rqAns}/${rqs.length}</span>` : `<span>${rqs.length}</span>`}
+          <span class="ed-section-arrow">▶</span>
+        </span>
+      </summary>
+      <div class="ed-section-body">
+        ${rqs.length ? '' : `<p class="ed-region-empty">Characters the C&amp;P key does not cover. A question added here is asked for every ${regionName} species; the C&amp;P key is not changed. You can also start from any C&amp;P question with <em>Edit as new question</em>.</p>`}
+        ${rqs.map(buildRegionCard).join('')}
+        <button class="ed-add-q-btn" onclick="edOpenNewQModal()">+ Add a question</button>
+      </div>
+    </details>`;
 
     html += `</div>
       <div class="ed-export-bar">
@@ -1245,11 +1289,11 @@
     });
     // Update progress bar
     const answered = Object.keys(sp.answers).length;
-    const pct = Math.round(answered / edQuestions.length * 100);
+    const pct = Math.round(answered / edTotalQuestions() * 100);
     const fill = document.querySelector('.ed-progress-fill');
     if (fill) fill.style.width = pct + '%';
     const prog = document.querySelector('.ed-progress-wrap span');
-    if (prog) prog.textContent = `${answered} / ${edQuestions.length} answered`;
+    if (prog) prog.textContent = `${answered} / ${edTotalQuestions()} answered`;
     // Update sidebar count badge in-place
     document.querySelectorAll('.ed-sp-item').forEach(el => {
       if (el.dataset.spName === edCurrentSp) {
@@ -1278,7 +1322,7 @@
         sec.style.display = '';
         const hasUnanswered = [...sec.querySelectorAll('.ed-q-card')].some(c =>
           !c.classList.contains('answered') && !c.classList.contains('skipped') && !c.classList.contains('tail-hidden'));
-        sec.open = hasUnanswered || sec.classList.contains('ed-malaysia-section');
+        sec.open = hasUnanswered || sec.classList.contains('ed-malaysia-section') || sec.classList.contains('ed-region-section');
       }
     });
   }
@@ -1314,6 +1358,9 @@
     const out = {
       region: edState.region,
       generated: new Date().toISOString().slice(0, 10),
+      // The country's own questions (not C&P), shared by its species.
+      questions: edRegionQs().map(q => ({ id: q.id, question: q.question, hint: q.hint || '', choices: q.choices, ...(q.based_on ? { based_on: q.based_on } : {}) })),
+      deleted_questions: (edState.regionQsDeleted || {})[edState.region || ''] || [],
       species: {}
     };
     for (const [name, sp] of Object.entries(edState.species)) {
@@ -1350,8 +1397,18 @@
               inat_id: sp.inat_id || null,
               inat_name: sp.inat_name || null,
               inat_url: sp.inat_url || null,
+              group: sp.group || null,
+              subgroup: sp.subgroup || null,
               answers: edMigrateAnswers(sp.answers || {}).answers
             };
+          }
+        }
+        if (Array.isArray(data.questions)) {
+          edMergeRegionQuestions();
+          const list = edState.regionQs[edState.region || ''];
+          for (const q of data.questions) {
+            const i = list.findIndex(x => x.id === q.id);
+            if (i >= 0) list[i] = { ...q }; else list.push({ ...q });
           }
         }
         edSave();
@@ -1457,7 +1514,7 @@
     if (!edCurrentSp || !edState.species[edCurrentSp]) { el.style.display = 'none'; return; }
     const sp = edState.species[edCurrentSp];
     const answered = Object.keys(sp.answers || {}).length;
-    el.textContent = answered + ' / ' + edQuestions.length + ' answered';
+    el.textContent = answered + ' / ' + edTotalQuestions() + ' answered';
     el.style.display = '';
   }
 
@@ -1530,37 +1587,71 @@
     edApplyGroupBaseline();
   }
 
-  // ── New question ──────────────────────────────────────────────────────
-  function edOpenNewQModal() {
-    document.getElementById('ed-nq-text').value = '';
-    document.getElementById('ed-nq-hint').value = '';
-    document.getElementById('ed-nq-cp').value = '';
-    document.getElementById('ed-nq-id').value = '';
-    document.getElementById('ed-nq-g-tailed').checked = true;
-    document.getElementById('ed-nq-g-tailless').checked = false;
-    document.getElementById('ed-nq-t-long').checked = true;
-    document.getElementById('ed-nq-t-short').checked = true;
-    document.getElementById('ed-nq-choices').innerHTML = `
-      <div class="ed-nq-choice-row">
-        <input class="ed-modal-input" placeholder="Choice 1 (e.g. Yes)">
-        <button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>
-      </div>
-      <div class="ed-nq-choice-row">
-        <input class="ed-modal-input" placeholder="Choice 2 (e.g. No)">
-        <button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>
-      </div>`;
+  // ── Region question modal ─────────────────────────────────────────────
+  // mode: new | copy (from a C&P card; the C&P question itself is untouched) | edit
+  let edQModal = { mode: 'new', id: null, basedOn: null };
+
+  function edFillQModal({ title, intro, text, hint, choices }) {
+    document.getElementById('ed-nq-title').textContent = title;
+    document.getElementById('ed-nq-intro').textContent = intro;
+    document.getElementById('ed-nq-text').value = text || '';
+    document.getElementById('ed-nq-hint').value = hint || '';
+    const wrap = document.getElementById('ed-nq-choices');
+    wrap.innerHTML = '';
+    (choices && choices.length >= 2 ? choices : ['', '']).forEach(c => edAddQChoice(c, false));
+    document.getElementById('ed-nq-save-another').style.display = edQModal.mode === 'edit' ? 'none' : '';
     document.getElementById('ed-new-q-modal').style.display = 'flex';
     setTimeout(() => document.getElementById('ed-nq-text').focus(), 50);
   }
 
-  function edAddQChoice() {
+  function edOpenNewQModal() {
+    const region = edState.region || 'this country';
+    edQModal = { mode: 'new', id: null, basedOn: null };
+    edFillQModal({
+      title: `New ${region} question`,
+      intro: `Added to ${region}'s own questions, below the C&P key, for every ${region} species. The C&P key is not changed.`,
+      choices: ['Yes', 'No'],
+    });
+  }
+
+  function edCopyQuestion(qid) {
+    const q = edQuestions.find(x => x.id === qid);
+    if (!q) return;
+    const region = edState.region || 'this country';
+    edQModal = { mode: 'copy', id: null, basedOn: qid };
+    edFillQModal({
+      title: `Edit as a new ${region} question`,
+      intro: `Starts from C&P Key ${(q.cp_ref || []).join('/')}. Your version is added to ${region}'s own questions; the C&P question stays as it is.`,
+      text: q.question,
+      hint: q.hint,
+      choices: ['Yes', 'No'],
+    });
+  }
+
+  function edEditRegionQ(qid) {
+    const q = edRegionQs().find(x => x.id === qid);
+    if (!q) return;
+    edQModal = { mode: 'edit', id: qid, basedOn: q.based_on || null };
+    edFillQModal({
+      title: 'Edit question',
+      intro: `Changes apply to every ${edState.region || ''} species. Answers stay with their position in the list.`,
+      text: q.question, hint: q.hint, choices: q.choices,
+    });
+  }
+
+  function edCloseQModal() {
+    document.getElementById('ed-new-q-modal').style.display = 'none';
+  }
+
+  function edAddQChoice(value = '', focus = true) {
     const wrap = document.getElementById('ed-nq-choices');
     const n = wrap.querySelectorAll('.ed-nq-choice-row').length + 1;
     const row = document.createElement('div');
     row.className = 'ed-nq-choice-row';
-    row.innerHTML = `<input class="ed-modal-input" placeholder="Choice ${n}"><button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)">✕</button>`;
+    row.innerHTML = `<input class="ed-modal-input" placeholder="Answer ${n}"><button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)" aria-label="Remove answer">✕</button>`;
+    row.querySelector('input').value = value;
     wrap.appendChild(row);
-    row.querySelector('input').focus();
+    if (focus) row.querySelector('input').focus();
   }
 
   function edRemoveQChoice(btn) {
@@ -1568,77 +1659,63 @@
     btn.closest('.ed-nq-choice-row').remove();
   }
 
-  function edNqAutoId(text) {
-    const id = 'q_' + text.toLowerCase()
-      .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30);
-    const el = document.getElementById('ed-nq-id');
-    if (!el._userEdited) el.value = id;
-  }
-
-  function edConfirmNewQ() {
+  function edSaveRegionQ(addAnother) {
     const text = document.getElementById('ed-nq-text').value.trim();
-    if (!text) { alert('Question text is required.'); return; }
-
-    const cpVal = document.getElementById('ed-nq-cp').value.trim();
-    const cpNum = parseInt(cpVal);
-    if (!cpVal || isNaN(cpNum) || cpNum < 1 || cpNum > 214) {
-      alert('Enter a valid C&P couplet number (1–214).'); return;
-    }
-
-    const choices = [...document.querySelectorAll('#ed-nq-choices input')]
-      .map(i => i.value.trim()).filter(Boolean);
-    if (choices.length < 2) { alert('Add at least 2 choices.'); return; }
-
-    const section = document.getElementById('ed-nq-section').value;
-    const groups = [];
-    if (document.getElementById('ed-nq-g-tailed').checked) groups.push('tailed');
-    if (document.getElementById('ed-nq-g-tailless').checked) groups.push('tailless');
-    const tails = [];
-    if (document.getElementById('ed-nq-t-long').checked) tails.push('long');
-    if (document.getElementById('ed-nq-t-short').checked) tails.push('short');
-
-    let id = document.getElementById('ed-nq-id').value.trim();
-    if (!id || !id.startsWith('q_')) id = edNqAutoIdStr(text);
-    // Ensure uniqueness
-    const allIds = new Set(edQuestions.map(q => q.id));
-    if (allIds.has(id)) {
-      let i = 2; while (allIds.has(id + '_' + i)) i++;
-      id = id + '_' + i;
-    }
-
+    if (!text) { alert('Enter the question.'); return; }
+    const choices = [...document.querySelectorAll('#ed-nq-choices input')].map(i => i.value.trim()).filter(Boolean);
+    if (choices.length < 2) { alert('Give at least 2 answers.'); return; }
     const hint = document.getElementById('ed-nq-hint').value.trim();
-    const newQ = { id, question: text, choices, section,
-      applicable_groups: groups, applicable_tails: tails,
-      cp_ref: [cpNum], cp_confidence: 'high' };
-    if (hint) newQ.hint = hint;
+    edMergeRegionQuestions();
+    const list = edState.regionQs[edState.region || ''];
 
-    if (!edState.customQuestions) edState.customQuestions = [];
-    edState.customQuestions.push(newQ);
-    edQuestions.push(newQ);
+    if (edQModal.mode === 'edit') {
+      const q = list.find(x => x.id === edQModal.id);
+      if (!q) return;
+      Object.assign(q, { question: text, hint, choices });
+      // An answer pointing past the shortened list no longer exists.
+      for (const sp of Object.values(edState.species)) {
+        const a = sp.answers && sp.answers[q.id];
+        if (a != null && a !== 'skip' && Number(a) >= choices.length) delete sp.answers[q.id];
+      }
+    } else {
+      const slug = (edState.region || 'region').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      const base = `r_${slug}_` + text.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+/, '').slice(0, 30).replace(/_+$/, '');
+      const ids = new Set(list.map(x => x.id));
+      let id = base, n = 2;
+      while (ids.has(id)) id = `${base}_${n++}`;
+      const q = { id, question: text, hint, choices };
+      if (edQModal.basedOn) q.based_on = edQModal.basedOn;
+      list.push(q);
+    }
     edSave();
-    document.getElementById('ed-new-q-modal').style.display = 'none';
-    // Re-render if a species is selected so the new question appears
     if (edCurrentSp) edRenderQuestionnaire();
+    if (addAnother) edOpenNewQModal();
+    else {
+      edCloseQModal();
+      const card = document.getElementById('sec-region');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
-  function edNqAutoIdStr(text) {
-    return 'q_' + text.toLowerCase()
-      .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30);
-  }
-
-  function edExportQuestions() {
-    const blob = new Blob([JSON.stringify(edQuestions, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'edit_questions.json';
-    a.click();
+  function edDeleteRegionQ(qid) {
+    const q = edRegionQs().find(x => x.id === qid);
+    if (!q) return;
+    const answered = Object.values(edState.species).filter(sp => sp.answers && sp.answers[qid] !== undefined).length;
+    if (!confirm(`Delete "${q.question.slice(0, 80)}"?` + (answered ? `\nIts answers for ${answered} species are removed too.` : ''))) return;
+    const region = edState.region || '';
+    edState.regionQs[region] = edRegionQs().filter(x => x.id !== qid);
+    (edState.regionQsDeleted[region] = edState.regionQsDeleted[region] || []).push(qid);
+    for (const sp of Object.values(edState.species)) if (sp.answers) delete sp.answers[qid];
+    edSave();
+    if (edCurrentSp) edRenderQuestionnaire();
   }
 
   // ── Init ───────────────────────────────────────────────────────────────
   async function edInit() {
     edLoad();
-    await Promise.all([edLoadQuestions(), edLoadMalaysiaPrefill(), edLoadLegacy(), edLoadGroups()]);
+    await Promise.all([edLoadQuestions(), edLoadMalaysiaPrefill(), edLoadLegacy(), edLoadGroups(), edLoadRegionQuestions()]);
     edMigrateState();
+    edMergeRegionQuestions();
     edRenderRegion();
     // Auto-fetch iNat place if region is set but place not yet looked up
     if (edState.region && !edState.inat_place_id) edFetchInatPlace(edState.region);

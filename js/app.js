@@ -26,6 +26,7 @@ const state = {
   speciesIndex: [],    // [{name, region, common_name, note, taxon_photos, inat_url, cp, tailed}] sorted A-Z
   idKeyData: null,     // { couplets, leads, species_paths } from id_key.json (C&P key)
   region: 'Malaysia',  // country selected on the species page
+  regionQuestions: {}, // country → its own questions (not C&P), from data/region_questions.json
   currentNodeId: null,
   history: []          // [{ nodeId, choiceLabel }, ...]
 };
@@ -105,7 +106,8 @@ function buildSpeciesIndex(treeData, speciesData) {
         || `https://www.inaturalist.org/search?q=${encodeURIComponent(sp2)}`,
       resultFeatures: node.features || {},
       cp: Array.isArray(node.cp_path) ? { path: node.cp_path, end: node.cp_path_end || null } : null,
-      tailed: typeof node.tailed === 'boolean' ? node.tailed : null
+      tailed: typeof node.tailed === 'boolean' ? node.tailed : null,
+      editAnswers: node.edit_answers || {}
     });
   }
 
@@ -622,12 +624,14 @@ async function initSpeciesPage() {
   const loadingEl = document.getElementById('loading');
   const appEl = document.getElementById('species-app');
   try {
-    const [treeRes, speciesRes, idKeyRes] = await Promise.all([
+    const [treeRes, speciesRes, idKeyRes, regionQRes] = await Promise.all([
       fetch('data/tree.json', { cache: 'no-cache' }),
       fetch('data/species.json', { cache: 'no-cache' }),
-      fetch('data/id_key.json', { cache: 'no-cache' }).catch(() => null)
+      fetch('data/id_key.json', { cache: 'no-cache' }).catch(() => null),
+      fetch('data/region_questions.json', { cache: 'no-cache' }).catch(() => null)
     ]);
     if (!treeRes.ok || !speciesRes.ok) throw new Error('Failed to load data');
+    state.regionQuestions = (regionQRes && regionQRes.ok) ? await regionQRes.json().catch(() => ({})) : {};
     const [treeData, speciesData] = await Promise.all([treeRes.json(), speciesRes.json()]);
     state.tree = treeData;
     state.speciesIndex = buildSpeciesIndex(treeData, speciesData);
@@ -745,6 +749,22 @@ function cpPathSource(sp) {
   }
   if (sp.cp && sp.cp.path.length) return { leadNums: sp.cp.path, derived: true, end: sp.cp.end };
   return null;
+}
+
+// The species' answers to its country's own questions (added in edit mode,
+// not part of the C&P key).
+function buildRegionCharacters(sp) {
+  const qs = state.regionQuestions[sp.region] || [];
+  const rows = qs.map(q => {
+    const a = sp.editAnswers[q.id];
+    if (a === undefined || a === 'skip' || !q.choices[Number(a)]) return '';
+    return `<li class="region-char"><span class="region-char-q">${escapeHtml(q.question)}</span><span class="region-char-a">↳ ${escapeHtml(q.choices[Number(a)])}</span></li>`;
+  }).filter(Boolean);
+  if (!rows.length) return '';
+  return `<details class="path-details region-chars" open>
+      <summary class="path-summary"><span class="path-summary-label">${escapeHtml(sp.region)} characters (not in C&amp;P) — ${rows.length}</span></summary>
+      <div class="path-content"><ul class="region-char-list">${rows.join('')}</ul></div>
+    </details>`;
 }
 
 // Explains a profile-derived path, or why a species has no C&P path at all.
@@ -1087,6 +1107,7 @@ function showSpeciesDetailInline(sp) {
     ${buildCPPathNote(sp)}
     ${buildCPKeyPath(sp)}
     ${buildCPPlusUndersidePath(sp)}
+    ${buildRegionCharacters(sp)}
     <a class="btn-inat" href="${escapeAttr(sp.inat_url)}" target="_blank" rel="noopener noreferrer">
       ${iconExternal()} View on iNaturalist
     </a>

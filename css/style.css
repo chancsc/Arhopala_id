@@ -786,6 +786,12 @@ body {
 }
 .cp-path-note em { font-style: italic; }
 
+/* A country's own characters (edit mode, not C&P) on the species page */
+.region-char-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.region-char { display: grid; gap: 0.15rem; font-size: 0.85rem; line-height: 1.45; }
+.region-char-q { color: var(--text); }
+.region-char-a { color: var(--primary); font-weight: 600; }
+
 /* ===== Search results list ===== */
 .search-results {
   flex: 1;

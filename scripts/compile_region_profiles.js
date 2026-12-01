@@ -19,7 +19,8 @@
  *   5. Stores the raw answers (edit_answers), tail status (tailed), the C&P
  *      couplet sides they imply (cp_answers) and the resulting C&P key walk
  *      (cp_path, cp_path_end). The species page and C&P+ page read these.
- *   6. Writes the updated tree.json.
+ *   6. Publishes the country's own questions (not C&P) to data/region_questions.json.
+ *   7. Writes the updated tree.json.
  *
  */
 
@@ -31,6 +32,7 @@ const TREE_PATH    = path.join(ROOT, 'data', 'tree.json');
 const QUESTIONS_PATH = path.join(ROOT, 'data', 'edit_questions.json');
 const ID_KEY_PATH  = path.join(ROOT, 'data', 'id_key.json');
 const LEGACY_PATH  = path.join(ROOT, 'data', 'edit_question_legacy.json');
+const REGION_Q_PATH = path.join(ROOT, 'data', 'region_questions.json');
 
 // ── Args ───────────────────────────────────────────────────────────────────
 const profilesPath = process.argv[2];
@@ -50,8 +52,26 @@ const profiles  = JSON.parse(fs.readFileSync(profilesPath,  'utf8'));
 
 const nodes = tree.nodes;
 
-// Build question lookup: id → { question, choices }
-const qMap = new Map(questions.map(q => [q.id, q]));
+// ── The country's own questions (not C&P) ─────────────────────────────────
+// Published per country in data/region_questions.json so edit mode and the
+// species page can show them. Uploaded questions replace earlier versions with
+// the same id; deleted_questions removes them. The C&P files are never touched.
+const regionQs = fs.existsSync(REGION_Q_PATH) ? JSON.parse(fs.readFileSync(REGION_Q_PATH, 'utf8')) : {};
+if (profiles.region && (Array.isArray(profiles.questions) || Array.isArray(profiles.deleted_questions))) {
+  const deleted = new Set(profiles.deleted_questions || []);
+  const list = (regionQs[profiles.region] || []).filter(q => !deleted.has(q.id));
+  for (const q of profiles.questions || []) {
+    if (!q || !q.id || !q.question || !Array.isArray(q.choices) || q.choices.length < 2) continue;
+    const clean = { id: q.id, question: q.question, hint: q.hint || '', choices: q.choices, ...(q.based_on ? { based_on: q.based_on } : {}) };
+    const i = list.findIndex(x => x.id === q.id);
+    if (i >= 0) list[i] = clean; else list.push(clean);
+  }
+  regionQs[profiles.region] = list;
+  console.log(`  ${profiles.region}: ${list.length} own question${list.length === 1 ? '' : 's'} (not C&P)`);
+}
+
+// Question lookup: id → { question, choices } — C&P questions plus this country's own.
+const qMap = new Map([...questions, ...(regionQs[profiles.region] || [])].map(q => [q.id, q]));
 
 // ── Helper: derive a node id from a species name + region ─────────────────
 function makeNodeId(speciesName, region) {
@@ -153,5 +173,6 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
 
 // ── Write output ───────────────────────────────────────────────────────────
 fs.writeFileSync(TREE_PATH, JSON.stringify(tree, null, 2) + '\n');
+fs.writeFileSync(REGION_Q_PATH, JSON.stringify(regionQs, null, 2) + '\n');
 
 console.log(`\nDone: ${created} created, ${updated} updated, ${skipped} skipped.`);
