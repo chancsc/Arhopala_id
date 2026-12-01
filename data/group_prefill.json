@@ -28,14 +28,14 @@
   },
   "agelastus": {
     "members": [
-      "Arhopala agelastus",
-      "Arhopala alaconia",
-      "Arhopala alaconia f. kempi",
-      "Arhopala barami",
+      "Arhopala agelastus agelastus",
+      "Arhopala alaconia media",
+      "Arhopala alaconia media f. kempi",
+      "Arhopala barami penanga",
       "Arhopala cardoni",
-      "Arhopala epimete",
+      "Arhopala epimete suedas",
       "Arhopala labuana",
-      "Arhopala wildeyana"
+      "Arhopala wildeyana wildeyana"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -52,11 +52,11 @@
     "subgroups": {
       "agelastus": {
         "members": [
-          "Arhopala agelastus",
-          "Arhopala barami",
+          "Arhopala agelastus agelastus",
+          "Arhopala barami penanga",
           "Arhopala cardoni",
           "Arhopala labuana",
-          "Arhopala wildeyana"
+          "Arhopala wildeyana wildeyana"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -76,8 +76,8 @@
       },
       "alesia": {
         "members": [
-          "Arhopala alaconia",
-          "Arhopala alaconia f. kempi"
+          "Arhopala alaconia media",
+          "Arhopala alaconia media f. kempi"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -97,7 +97,7 @@
       },
       "epimete": {
         "members": [
-          "Arhopala epimete"
+          "Arhopala epimete suedas"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -133,7 +133,7 @@
   },
   "agesilaus": {
     "members": [
-      "Arhopala agesilaus",
+      "Arhopala agesilaus gesa",
       "Arhopala avatha"
     ],
     "answers": {
@@ -150,9 +150,9 @@
   },
   "agrata": {
     "members": [
-      "Arhopala ace",
-      "Arhopala agrata",
-      "Arhopala azinis"
+      "Arhopala ace ace",
+      "Arhopala agrata agrata",
+      "Arhopala azinis azinis"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -166,8 +166,8 @@
     "subgroups": {
       "ace": {
         "members": [
-          "Arhopala ace",
-          "Arhopala azinis"
+          "Arhopala ace ace",
+          "Arhopala azinis azinis"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -182,7 +182,7 @@
       },
       "agrata": {
         "members": [
-          "Arhopala agrata"
+          "Arhopala agrata agrata"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -224,28 +224,44 @@
   },
   "amphimuta": {
     "members": [
+      "Arhopala alica",
+      "Arhopala amphimuta amphimuta",
+      "Arhopala antimuta antimuta",
+      "Arhopala avathina avathina",
+      "Arhopala baluensis",
+      "Arhopala dajagaka",
       "Arhopala delta",
       "Arhopala kurzi",
-      "Arhopala metamuta",
-      "Arhopala moorei",
-      "Arhopala muta",
-      "Arhopala perimuta",
-      "Arhopala tropaea"
+      "Arhopala major major",
+      "Arhopala metamuta metamuta",
+      "Arhopala moolaiana yajuna",
+      "Arhopala moorei busa",
+      "Arhopala muta maranda",
+      "Arhopala norda",
+      "Arhopala perimuta regina",
+      "Arhopala sceva indra",
+      "Arhopala stubbsi",
+      "Arhopala tropaea",
+      "Arhopala zylda elioti"
     ],
     "answers": {
       "q_cp_1": "0",
       "q_cp_2": "1",
-      "q_cp_8": "0",
-      "q_cp_9": "0",
-      "q_cp_10": "1",
-      "q_cp_24": "1",
-      "q_cp_46": "1",
-      "q_cp_56": "1"
+      "q_cp_8": "0"
     },
     "subgroups": {
       "amphimuta": {
         "members": [
-          "Arhopala delta"
+          "Arhopala amphimuta amphimuta",
+          "Arhopala avathina avathina",
+          "Arhopala dajagaka",
+          "Arhopala delta",
+          "Arhopala major major",
+          "Arhopala moolaiana yajuna",
+          "Arhopala norda",
+          "Arhopala sceva indra",
+          "Arhopala stubbsi",
+          "Arhopala zylda elioti"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -255,13 +271,13 @@
           "q_cp_10": "1",
           "q_cp_24": "1",
           "q_cp_46": "1",
-          "q_cp_56": "1",
-          "q_cp_60": "0",
-          "q_cp_61": "1"
+          "q_cp_56": "1"
         }
       },
       "kurzi": {
         "members": [
+          "Arhopala alica",
+          "Arhopala baluensis",
           "Arhopala kurzi"
         ],
         "answers": {
@@ -274,17 +290,13 @@
           "q_cp_46": "1",
           "q_cp_56": "1",
           "q_cp_60": "1",
-          "q_cp_64": "1",
-          "q_cp_72": "1",
-          "q_cp_78": "1",
-          "q_cp_83": "1",
-          "q_cp_85": "0"
+          "q_cp_64": "1"
         }
       },
       "muta": {
         "members": [
-          "Arhopala moorei",
-          "Arhopala muta",
+          "Arhopala moorei busa",
+          "Arhopala muta maranda",
           "Arhopala tropaea"
         ],
         "answers": {
@@ -307,33 +319,22 @@
       },
       "perimuta": {
         "members": [
-          "Arhopala metamuta",
-          "Arhopala perimuta"
+          "Arhopala antimuta antimuta",
+          "Arhopala metamuta metamuta",
+          "Arhopala perimuta regina"
         ],
         "answers": {
           "q_cp_1": "0",
           "q_cp_2": "1",
-          "q_cp_8": "0",
-          "q_cp_9": "0",
-          "q_cp_10": "1",
-          "q_cp_24": "1",
-          "q_cp_46": "1",
-          "q_cp_56": "1",
-          "q_cp_60": "1",
-          "q_cp_64": "1",
-          "q_cp_72": "1",
-          "q_cp_78": "1",
-          "q_cp_83": "1",
-          "q_cp_85": "1",
-          "q_cp_87": "1"
+          "q_cp_8": "0"
         }
       }
     }
   },
   "anthelus": {
     "members": [
-      "Arhopala achelous",
-      "Arhopala anthelus"
+      "Arhopala achelous achelous",
+      "Arhopala anthelus grahami"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -348,7 +349,7 @@
     "subgroups": {
       "achelous": {
         "members": [
-          "Arhopala achelous"
+          "Arhopala achelous achelous"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -364,7 +365,7 @@
       },
       "anthelus": {
         "members": [
-          "Arhopala anthelus"
+          "Arhopala anthelus grahami"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -403,9 +404,17 @@
   "camdeo": {
     "members": [
       "Arhopala anarte",
-      "Arhopala bazaloides",
-      "Arhopala myrzala",
-      "Arhopala myrzalina"
+      "Arhopala bazaloides bazaloides",
+      "Arhopala belphoebe cowani",
+      "Arhopala camdana camdana",
+      "Arhopala dispar pendleburyi",
+      "Arhopala hellada ozana",
+      "Arhopala johoreana johoreana",
+      "Arhopala myrzala lammas",
+      "Arhopala myrzalina",
+      "Arhopala opalina azata",
+      "Arhopala semperi russelli",
+      "Arhopala varro selama"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -416,7 +425,7 @@
     "subgroups": {
       "bazaloides": {
         "members": [
-          "Arhopala bazaloides"
+          "Arhopala bazaloides bazaloides"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -446,7 +455,7 @@
       },
       "myrzala": {
         "members": [
-          "Arhopala myrzala",
+          "Arhopala myrzala lammas",
           "Arhopala myrzalina"
         ],
         "answers": {
@@ -466,7 +475,7 @@
     "members": [
       "Arhopala amantes",
       "Arhopala araxes",
-      "Arhopala centaurus"
+      "Arhopala centaurus nakula"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -478,19 +487,19 @@
     "members": [
       "Arhopala aenigma",
       "Arhopala agaba",
-      "Arhopala aroa",
-      "Arhopala athada",
+      "Arhopala aroa aroa",
+      "Arhopala athada athada",
       "Arhopala aurelia",
-      "Arhopala cleander",
+      "Arhopala cleander aphadantas",
       "Arhopala evansi",
       "Arhopala milleri",
       "Arhopala normani",
-      "Arhopala phaenops",
-      "Arhopala phanda",
-      "Arhopala selta",
-      "Arhopala silhetensis",
-      "Arhopala sublustris",
-      "Arhopala zambra"
+      "Arhopala phaenops sandakani",
+      "Arhopala phanda phanda",
+      "Arhopala selta selta",
+      "Arhopala silhetensis adorea",
+      "Arhopala sublustris ridleyi",
+      "Arhopala zambra zambra"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -518,15 +527,15 @@
       "alea": {
         "members": [
           "Arhopala aenigma",
-          "Arhopala aroa",
+          "Arhopala aroa aroa",
           "Arhopala aurelia",
           "Arhopala evansi",
           "Arhopala milleri",
           "Arhopala normani",
-          "Arhopala phaenops",
-          "Arhopala phanda",
-          "Arhopala selta",
-          "Arhopala sublustris"
+          "Arhopala phaenops sandakani",
+          "Arhopala phanda phanda",
+          "Arhopala selta selta",
+          "Arhopala sublustris ridleyi"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -543,10 +552,10 @@
       },
       "cleander": {
         "members": [
-          "Arhopala athada",
-          "Arhopala cleander",
-          "Arhopala silhetensis",
-          "Arhopala zambra"
+          "Arhopala athada athada",
+          "Arhopala cleander aphadantas",
+          "Arhopala silhetensis adorea",
+          "Arhopala zambra zambra"
         ],
         "answers": {
           "q_cp_1": "0",
@@ -565,7 +574,7 @@
   },
   "corinda": {
     "members": [
-      "Arhopala corinda"
+      "Arhopala corinda acestes"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -581,7 +590,7 @@
   },
   "democritus": {
     "members": [
-      "Arhopala democritus"
+      "Arhopala democritus lycaenaria"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -597,8 +606,8 @@
   },
   "epimuta": {
     "members": [
-      "Arhopala atosia",
-      "Arhopala epimuta",
+      "Arhopala atosia malayana",
+      "Arhopala epimuta epiala",
       "Arhopala lurida"
     ],
     "answers": {
@@ -616,11 +625,10 @@
   "eumolphus": {
     "members": [
       "Arhopala acta",
-      "Arhopala bazalus",
-      "Arhopala eumolphus",
-      "Arhopala hellenore",
-      "Arhopala horsfieldi",
-      "Arhopala overdijkinki",
+      "Arhopala bazalus zalinda",
+      "Arhopala eumolphus maxwelli",
+      "Arhopala hellenore siroes",
+      "Arhopala horsfieldi basiviridis",
       "Arhopala tameanga"
     ],
     "answers": {
@@ -637,7 +645,7 @@
   },
   "fulla": {
     "members": [
-      "Arhopala fulla"
+      "Arhopala fulla intaca"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -648,11 +656,11 @@
   },
   "ganesa": {
     "members": [
-      "Arhopala ammon",
-      "Arhopala ammonides",
+      "Arhopala ammon ammon",
+      "Arhopala ammonides chunsu",
       "Arhopala ariel",
       "Arhopala elizabethae",
-      "Arhopala paraganesa"
+      "Arhopala paraganesa mendava"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -666,7 +674,7 @@
   },
   "hypomuta": {
     "members": [
-      "Arhopala hypomuta"
+      "Arhopala hypomuta hypomuta"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -698,7 +706,7 @@
   },
   "inornata": {
     "members": [
-      "Arhopala inornata"
+      "Arhopala inornata inornata"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -713,8 +721,8 @@
   },
   "oenea": {
     "members": [
-      "Arhopala allata",
-      "Arhopala overdijkinki"
+      "Arhopala allata pandora",
+      "Arhopala overdijkinki unda"
     ],
     "answers": {
       "q_cp_1": "0",
@@ -725,8 +733,8 @@
   },
   "rama": {
     "members": [
-      "Arhopala arvina",
-      "Arhopala buddha",
+      "Arhopala arvina adalitas",
+      "Arhopala buddha cooperi",
       "Arhopala paralea"
     ],
     "answers": {

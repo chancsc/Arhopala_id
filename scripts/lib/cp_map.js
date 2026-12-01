@@ -109,5 +109,33 @@ module.exports = function makeCpMap(idKey, questions, legacy = {}) {
     return out;
   }
 
-  return { keyCps, choiceSides, migrate, tailedFrom, cpAnswersFrom, walkKey, sidesAlongPath };
+  // Leads a species actually matches along a species_paths lead list, as
+  // [{ lead, step }] (step = index into the path). A lead counts when it is the
+  // statement answered Yes, a connector passed through, or the terminal. Being
+  // sent to a lead by a "No" does not count when that lead is itself the next
+  // couplet's statement — that couplet decides.
+  function affirmedLeads(leadNums) {
+    const out = [];
+    const isConnector = t => leads[String(t)] !== undefined && !cpByNumA.has(t) && !isTerminal(t);
+    let cp = keyCps[0];
+    for (let i = 0; i < leadNums.length && cp; i++) {
+      const lead = leadNums[i];
+      const side = lead === cp.num_a ? 'A' : lead === cp.num_b ? 'B' : null;
+      if (!side) break;
+      let t;
+      if (side === 'A') {
+        out.push({ lead: cp.num_a, step: i });
+        if (isTerminal(cp.num_a)) break;
+        t = cp.num_a + 1;
+      } else {
+        t = cp.num_b;
+      }
+      for (let s = 0; isConnector(t) && s < 500; s++, t++) out.push({ lead: t, step: i });
+      if (isTerminal(t) && !cpByNumA.has(t)) { out.push({ lead: t, step: i }); break; }
+      cp = cpByNumA.get(t);
+    }
+    return out;
+  }
+
+  return { keyCps, choiceSides, migrate, tailedFrom, cpAnswersFrom, walkKey, sidesAlongPath, affirmedLeads };
 };

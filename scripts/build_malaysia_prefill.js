@@ -25,7 +25,7 @@ const tree = read('tree.json');
 const idKey = read('id_key.json');
 const questions = read('edit_questions.json');
 const legacy = read('edit_question_legacy.json');
-const { choiceSides, migrate, cpAnswersFrom, walkKey, sidesAlongPath } = require('./lib/cp_map')(idKey, questions, legacy);
+const { choiceSides, migrate, cpAnswersFrom, walkKey, sidesAlongPath, affirmedLeads } = require('./lib/cp_map')(idKey, questions, legacy);
 
 const bookNames = Object.keys(idKey.species_paths);
 const gate = idKey.couplets.find(c => c.cpplus_only);
@@ -124,63 +124,60 @@ if (unkeyed.length) console.log(`Not keyed in C&P (tail only): ${unkeyed.join(',
 if (failures.length) { console.log('Round-trip failures:\n  ' + failures.join('\n  ')); process.exitCode = 1; }
 
 // ── Group / subgroup baselines (data/group_prefill.json) ─────────────────────
-// Groups are taken from the key itself: C&P label a route with a parenthetical
-// made only of group names, e.g. "(agelastus group; alesia subgroup)". (Names
-// in other parentheticals, such as "(except in epimuta and agesilaus groups)",
-// are not labels.) A species belongs to a group when its C&P path reaches that
-// label, and a group's baseline is its members' shared route up to the label.
+// A group's baseline is the C&P route its members share into it.
+// Membership: the group labels on tree.json result nodes (kept in line with
+// C&P), plus C&P's own labels for keyed species with no result node. C&P label
+// a route with a parenthetical made only of group names, e.g. "(agelastus
+// group; alesia subgroup)"; names inside other parentheticals ("except in
+// epimuta and agesilaus groups") are not labels, and a label only counts on a
+// lead the species actually matches (affirmedLeads).
+// Each member's route runs to the step where it matches its group's label; a
+// member C&P never labels contributes its whole route bar the final couplet.
+// The intersection over members keeps only the answers they all share.
 const qByCouplet = new Map(questions.filter(q => q.couplet).map(q => [q.couplet, q]));
-const cpById = new Map(idKey.couplets.map(c => [c.id, c]));
 
 function labelsIn(text) {
-  const out = [];
+  const res = [];
   for (const m of (text || '').matchAll(/\(([^()]*)\)/g)) {
-    const parts = m[1].split(/[;,]/).map(p => p.trim()).filter(Boolean);
-    const parsed = parts.map(p => p.match(/^([a-z]+) (group|subgroup)$/i));
+    const parsed = m[1].split(/[;,]/).map(p => p.trim()).filter(Boolean).map(p => p.match(/^([a-z]+) (group|subgroup)$/i));
     if (!parsed.length || parsed.some(p => !p)) continue;
     let group = null;
     for (const p of parsed) {
-      if (p[2].toLowerCase() === 'group') { group = p[1].toLowerCase(); out.push({ group, subgroup: null }); }
-      else out.push({ group, subgroup: p[1].toLowerCase() });
+      if (p[2].toLowerCase() === 'group') { group = p[1].toLowerCase(); res.push({ group, subgroup: null }); }
+      else res.push({ group, subgroup: p[1].toLowerCase() });
     }
   }
-  return out;
+  return res;
 }
 
-const groupData = {}; // group → { routes: [], subgroups: { name → routes[] } }, a route = { species, answers }
-for (const [species, leadNums] of Object.entries(idKey.species_paths)) {
+// For one keyed species: its couplet sides, and the step at which each group /
+// subgroup label is first matched.
+function routeInfo(bookKey) {
+  const leadNums = idKey.species_paths[bookKey];
   const sides = sidesAlongPath(leadNums);
-  const terminal = walkKey(Object.fromEntries(sides.map(s => [s.coupletId, s.side]))).end;
-  let currentGroup = null;
-  const seen = new Set();
-  for (let i = 0; i < sides.length; i++) {
-    // The chosen lead, plus any connector leads before the next couplet (or
-    // the terminal lead after the last one).
-    const lead = leadNums[i];
-    const next = sides[i + 1] ? cpById.get(sides[i + 1].coupletId) : null;
-    const visit = [];
-    const until = next && next.num_a > lead && next.num_a - lead < 6 ? next.num_a : lead + 1;
-    for (let n = lead; n < until; n++) visit.push(n);
-    if (!next && terminal.lead != null && terminal.lead !== lead) visit.push(terminal.lead);
-    for (const n of visit) {
-      for (const lab of labelsIn(idKey.leads[String(n)])) {
-        const g = lab.group || currentGroup;
-        if (!g) continue;
-        currentGroup = g;
-        const key = lab.subgroup ? `${g}/${lab.subgroup}` : g;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        const answers = {};
-        for (const s of sides.slice(0, i + 1)) {
-          const q = qByCouplet.get(s.coupletId);
-          if (q) answers[q.id] = s.side === 'A' ? '0' : '1';
-        }
-        const entry = groupData[g] = groupData[g] || { routes: [], subgroups: {} };
-        if (lab.subgroup) (entry.subgroups[lab.subgroup] = entry.subgroups[lab.subgroup] || []).push({ species, answers });
-        else entry.routes.push({ species, answers });
-      }
+  const labelStep = new Map(); // "group" or "group/subgroup" → step
+  let current = null, cpGroup = null, cpSub = null;
+  for (const { lead, step } of affirmedLeads(leadNums)) {
+    for (const lab of labelsIn(idKey.leads[String(lead)])) {
+      const g = lab.group || current;
+      if (!g) continue;
+      current = g;
+      const key = lab.subgroup ? `${g}/${lab.subgroup}` : g;
+      if (!labelStep.has(key)) labelStep.set(key, step);
+      cpGroup = g; cpSub = lab.subgroup || (lab.group ? null : cpSub);
     }
   }
+  return { sides, labelStep, cpGroup, cpSub };
+}
+
+function answersTo(info, key) {
+  const step = info.labelStep.has(key) ? info.labelStep.get(key) : info.sides.length - 2;
+  const answers = {};
+  for (const s of info.sides.slice(0, step + 1)) {
+    const q = qByCouplet.get(s.coupletId);
+    if (q) answers[q.id] = s.side === 'A' ? '0' : '1';
+  }
+  return answers;
 }
 
 function intersect(sets) {
@@ -190,24 +187,55 @@ function intersect(sets) {
   return res;
 }
 
-const groupOut = {};
-for (const g of Object.keys(groupData).sort()) {
-  const d = groupData[g];
-  const entry = {
-    members: [...new Set(d.routes.map(r => r.species))].sort(),
-    answers: intersect(d.routes.map(r => r.answers)),
-    subgroups: {},
-  };
-  for (const sName of Object.keys(d.subgroups).sort()) {
-    const rs = d.subgroups[sName];
-    entry.subgroups[sName] = {
-      members: [...new Set(rs.map(r => r.species))].sort(),
-      answers: { ...entry.answers, ...intersect(rs.map(r => r.answers)) },
-    };
+const members = new Map(); // bookKey → { name, group, subgroup }
+for (const node of Object.values(tree.nodes)) {
+  if (node.type !== 'result' || !(node.name || '').startsWith('Arhopala ')) continue;
+  if ((node.region || 'Malaysia') !== 'Malaysia') continue;
+  const bookKey = bookKeyFor(node.name);
+  const m = (node.group || '').match(/^(.+?) group(?: — (.+?) subgroup)?$/);
+  if (!bookKey || !m) continue;
+  members.set(bookKey, { name: node.name, group: m[1], subgroup: m[2] || null });
+}
+// Group labels on result nodes must agree with the labels C&P print on the path.
+const labelConflicts = [];
+for (const [bookKey, m] of members) {
+  const { cpGroup, cpSub } = routeInfo(bookKey);
+  if (cpGroup && (cpGroup !== m.group || (cpSub && cpSub !== m.subgroup)))
+    labelConflicts.push(`${m.name}: tree.json "${m.group}${m.subgroup ? '/' + m.subgroup : ''}" vs C&P "${cpGroup}${cpSub ? '/' + cpSub : ''}"`);
+}
+for (const bookKey of bookNames) {
+  if (members.has(bookKey)) continue;
+  const info = routeInfo(bookKey);
+  if (info.cpGroup) members.set(bookKey, { name: bookKey, group: info.cpGroup, subgroup: info.cpSub });
+}
+
+const byGroup = {};
+for (const [bookKey, m] of members) {
+  const info = routeInfo(bookKey);
+  const g = byGroup[m.group] = byGroup[m.group] || { names: [], routes: [], subgroups: {} };
+  g.names.push(m.name);
+  g.routes.push(answersTo(info, m.group));
+  if (m.subgroup) {
+    const s = g.subgroups[m.subgroup] = g.subgroups[m.subgroup] || { names: [], routes: [] };
+    s.names.push(m.name);
+    s.routes.push(answersTo(info, `${m.group}/${m.subgroup}`));
   }
-  groupOut[g] = entry;
+}
+
+const groupOut = {};
+for (const gName of Object.keys(byGroup).sort()) {
+  const g = byGroup[gName];
+  const entry = { members: g.names.sort(), answers: intersect(g.routes), subgroups: {} };
+  for (const sName of Object.keys(g.subgroups).sort()) {
+    const s = g.subgroups[sName];
+    entry.subgroups[sName] = { members: s.names.sort(), answers: { ...entry.answers, ...intersect(s.routes) } };
+  }
+  groupOut[gName] = entry;
 }
 fs.writeFileSync(path.join(ROOT, 'data', 'group_prefill.json'), JSON.stringify(groupOut, null, 2) + '\n');
 const nSub = Object.values(groupOut).reduce((a, g) => a + Object.keys(g.subgroups).length, 0);
-console.log(`group_prefill.json: ${Object.keys(groupOut).length} C&P groups, ${nSub} subgroups`);
-
+console.log(`group_prefill.json: ${Object.keys(groupOut).length} groups, ${nSub} subgroups`);
+if (labelConflicts.length) {
+  console.log('Group labels that disagree with C&P:\n  ' + labelConflicts.join('\n  '));
+  process.exitCode = 1;
+}
