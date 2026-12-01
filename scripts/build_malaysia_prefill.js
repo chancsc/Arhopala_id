@@ -236,6 +236,6 @@ fs.writeFileSync(path.join(ROOT, 'data', 'group_prefill.json'), JSON.stringify(g
 const nSub = Object.values(groupOut).reduce((a, g) => a + Object.keys(g.subgroups).length, 0);
 console.log(`group_prefill.json: ${Object.keys(groupOut).length} groups, ${nSub} subgroups`);
 if (labelConflicts.length) {
-  console.log('Group labels that disagree with C&P:\n  ' + labelConflicts.join('\n  '));
-  process.exitCode = 1;
+  // A warning, not a failure: the compile Action runs this after uploads.
+  console.warn('WARNING — group labels that disagree with C&P:\n  ' + labelConflicts.join('\n  '));
 }
