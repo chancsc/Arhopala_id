@@ -13,7 +13,7 @@
  *   2. For each species + answered question, maps the Yes/No answer to the
  *      corresponding C&P lead text using edit_questions.json.
  *   3. For species already in tree.json: merges new features into the existing
- *      result node (does not overwrite existing features).
+ *      result node (uploaded answers overwrite existing ones).
  *   4. For species not yet in tree.json: creates a new result node and appends
  *      it to tree.nodes. Does NOT wire it into the decision-tree walk (that is a
  *      separate authoring step); Feature Scoring reads all result nodes directly.
@@ -98,11 +98,10 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
   );
 
   if (existing) {
-    // Merge: new features fill gaps; existing features are not overwritten
+    // Merge: new answers overwrite existing ones (uploaded data wins)
     const [nodeId, node] = existing;
     const before = Object.keys(node.features || {}).length;
-    // Existing entries win over incoming ones
-    node.features = { ...newFeatures, ...(node.features || {}) };
+    node.features = { ...(node.features || {}), ...newFeatures };
     const after = Object.keys(node.features).length;
     console.log(`  UPDATE ${nodeId} (${speciesName}): +${after - before} features (${after} total)`);
     updated++;
