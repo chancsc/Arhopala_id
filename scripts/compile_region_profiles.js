@@ -30,6 +30,7 @@ const ROOT         = path.resolve(__dirname, '..');
 const TREE_PATH    = path.join(ROOT, 'data', 'tree.json');
 const QUESTIONS_PATH = path.join(ROOT, 'data', 'edit_questions.json');
 const ID_KEY_PATH  = path.join(ROOT, 'data', 'id_key.json');
+const LEGACY_PATH  = path.join(ROOT, 'data', 'edit_question_legacy.json');
 
 // ── Args ───────────────────────────────────────────────────────────────────
 const profilesPath = process.argv[2];
@@ -68,13 +69,15 @@ function makeNodeId(speciesName, region) {
 
 // ── C&P key mapping ────────────────────────────────────────────────────────
 const idKey = JSON.parse(fs.readFileSync(ID_KEY_PATH, 'utf8'));
-const { cpAnswersFrom, walkKey } = require('./lib/cp_map')(idKey, questions);
+const legacy = JSON.parse(fs.readFileSync(LEGACY_PATH, 'utf8'));
+const { migrate, tailedFrom, cpAnswersFrom, walkKey } = require('./lib/cp_map')(idKey, questions, legacy);
 
 // ── Process each species ───────────────────────────────────────────────────
 let created = 0, updated = 0, skipped = 0;
 
 for (const [speciesName, sp] of Object.entries(profiles.species)) {
-  const answers = sp.answers || {};
+  // Exports made before the strict C&P question set use older question ids.
+  const answers = migrate(sp.answers || {});
 
   // Build features from answered questions
   const newFeatures = {};
@@ -131,13 +134,13 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
   if (!node.inat_url && sp.inat_url) node.inat_url = sp.inat_url;
 
   // Raw answers (uploaded wins; 'skip' clears a previous answer) drive the C&P data.
-  const editAnswers = { ...(node.edit_answers || {}) };
+  const editAnswers = migrate(node.edit_answers || {});
   for (const [qid, a] of Object.entries(answers)) {
     if (a === 'skip') delete editAnswers[qid]; else editAnswers[qid] = String(a);
   }
   node.edit_answers = editAnswers;
-  node.tailed = editAnswers.q_tail === '0' ? true : editAnswers.q_tail === '1' ? false : null;
-  node.cp_answers = cpAnswersFrom(editAnswers, speciesName);
+  node.tailed = tailedFrom(editAnswers);
+  node.cp_answers = cpAnswersFrom(editAnswers);
   const walk = walkKey(node.cp_answers);
   node.cp_path = walk.path;
   node.cp_path_end = walk.end;

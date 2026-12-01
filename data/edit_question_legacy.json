@@ -1,0 +1,940 @@
+{
+  "q_tailed_vein3": {
+    "id": "q_cp_1",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_cell_silver": {
+    "id": "q_cp_2",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_centaurus_amantes": {
+    "id": "q_cp_3",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_centaurus_costal10": {
+    "id": "q_cp_3",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_centaurus_s1": {
+    "id": "q_cp_4",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_fulla": {
+    "id": "q_cp_8",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_echelon": {
+    "id": "q_cp_9",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_echelon_sep_check": {
+    "id": "q_cp_9",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_camdeo_c1": {
+    "id": "q_cp_10",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agesias_s2": {
+    "id": "q_cp_12",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agesias_s1": {
+    "id": "q_cp_14",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_ijanensis_hw_streak": {
+    "id": "q_cp_17",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_anthelus": {
+    "id": "q_cp_19",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_anthelus_s1": {
+    "id": "q_cp_20",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_long_dark": {
+    "id": "q_cp_24",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_camdeo": {
+    "id": "q_cp_24",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_long_tail_echelon_check": {
+    "id": "q_cp_24",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_camdeo_c2": {
+    "id": "q_cp_30",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_camdeo_c6": {
+    "id": "q_cp_32",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_camdeo_c5": {
+    "id": "q_cp_33",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_band_early": {
+    "id": "q_cp_26",
+    "choices": {
+      "0": "1",
+      "1": "0"
+    }
+  },
+  "q_camdeo_c3": {
+    "id": "q_cp_26",
+    "choices": {
+      "0": "1",
+      "1": "0"
+    }
+  },
+  "q_camdeo_incomplete": {
+    "id": "q_cp_38",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_camdeo_sub": {
+    "id": "q_cp_41",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_macular": {
+    "id": "q_cp_41",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_hypomuta_camdeo_check": {
+    "id": "q_cp_41",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_myrzala_spot7": {
+    "id": "q_cp_41",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_camdeo_c4": {
+    "id": "q_cp_42",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_camdeo_m1": {
+    "id": "q_cp_42",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_spot4_outofline": {
+    "id": "q_cp_46",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_aedias_spot4": {
+    "id": "q_cp_46",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_camdeo_short_tail": {
+    "id": "q_cp_46",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_epimuta": {
+    "id": "q_cp_47",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_epimuta": {
+    "id": "q_cp_47",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_epimuta_midway": {
+    "id": "q_cp_47",
+    "choices": {
+      "0": "1",
+      "1": "0"
+    }
+  },
+  "q_tailless_hypomuta": {
+    "id": "q_cp_48",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_epimuta_s1": {
+    "id": "q_cp_51",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_epimuta_s2": {
+    "id": "q_cp_53",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_agesias": {
+    "id": "q_cp_56",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agesilaus_s1": {
+    "id": "q_cp_57",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_echelon_oenea_check": {
+    "id": "q_cp_61",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_delta_fw_band": {
+    "id": "q_cp_61",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_s3": {
+    "id": "q_cp_64",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_cilia_spot1a": {
+    "id": "q_cp_64",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_s6": {
+    "id": "q_cp_65",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_s5": {
+    "id": "q_cp_66",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_norda_border": {
+    "id": "q_cp_66",
+    "choices": {
+      "0": "1",
+      "1": "0"
+    }
+  },
+  "q_amph_bor3": {
+    "id": "q_cp_73",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_bor2": {
+    "id": "q_cp_75",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_hw_band_partial_vein2": {
+    "id": "q_cp_78",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_s7": {
+    "id": "q_cp_79",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_s4": {
+    "id": "q_cp_81",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_broad": {
+    "id": "q_cp_81",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_colour": {
+    "id": "q_cp_81",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amph_s2": {
+    "id": "q_cp_83",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_fully_sep_echelon": {
+    "id": "q_cp_83",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_amphimuta_fw_spaces": {
+    "id": "q_cp_87",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_muta_s1": {
+    "id": "q_cp_88",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_muta_size": {
+    "id": "q_cp_90",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_muta_s2": {
+    "id": "q_cp_90",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_perimuta": {
+    "id": "q_cp_93",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_perimuta_s1": {
+    "id": "q_cp_93",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_perimuta_s2": {
+    "id": "q_cp_93",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_epimuta_vein2": {
+    "id": "q_cp_96",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_not_slightly_check": {
+    "id": "q_cp_96",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_inornata": {
+    "id": "q_cp_98",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_epimuta_tornal": {
+    "id": "q_cp_98",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_epimuta_alitaeus_split": {
+    "id": "q_cp_101",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_alitaeus": {
+    "id": "q_cp_101",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_spot_arrangement": {
+    "id": "q_cp_102",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_democritus_s1": {
+    "id": "q_cp_102",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alitaeus_s1": {
+    "id": "q_cp_104",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alitaeus_s2_color": {
+    "id": "q_cp_106",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_elopura_arianaga_size": {
+    "id": "q_cp_107",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alitaeus_s2_sp6": {
+    "id": "q_cp_107",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alitaeus_s2_term": {
+    "id": "q_cp_111",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alitaeus_s1_color": {
+    "id": "q_cp_115",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alitaeus_s1_tail": {
+    "id": "q_cp_118",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_agrata": {
+    "id": "q_cp_121",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agrata_ace_s1": {
+    "id": "q_cp_122",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agelastus_s1": {
+    "id": "q_cp_125",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_cleander_syndrome": {
+    "id": "q_cp_125",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_cleander": {
+    "id": "q_cp_127",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_s1": {
+    "id": "q_cp_128",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_s6": {
+    "id": "q_cp_130",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_s5": {
+    "id": "q_cp_131",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_glist": {
+    "id": "q_cp_134",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_s7": {
+    "id": "q_cp_135",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_s2": {
+    "id": "q_cp_138",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_phanda_check": {
+    "id": "q_cp_140",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_fw_space10": {
+    "id": "q_cp_140",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_s4": {
+    "id": "q_cp_141",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alea_s3": {
+    "id": "q_cp_144",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_cleander_sub": {
+    "id": "q_cp_147",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_cleander_s1": {
+    "id": "q_cp_147",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_cleander_s2": {
+    "id": "q_cp_149",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_cleander_s3": {
+    "id": "q_cp_151",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_aurea_check": {
+    "id": "q_cp_155",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_corinda_hw_cell_length": {
+    "id": "q_cp_155",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_corinda_cell_gate_apex": {
+    "id": "q_cp_155",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_rama_eumolphus_gate": {
+    "id": "q_cp_156",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agaba_subapical": {
+    "id": "q_cp_157",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agaba_eumolphus_exit": {
+    "id": "q_cp_157",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_rama_s1": {
+    "id": "q_cp_163",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_rama_s2": {
+    "id": "q_cp_163",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_vein2_rama_check": {
+    "id": "q_cp_162",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailless_agelastus_check": {
+    "id": "q_cp_162",
+    "choices": {
+      "0": "1",
+      "1": "0"
+    }
+  },
+  "q_tailless_rama": {
+    "id": "q_cp_162",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_agelastus_check": {
+    "id": "q_cp_168",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_alaconia_wedge_tailless": {
+    "id": "q_cp_168",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agelastus_s4": {
+    "id": "q_cp_168",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_tailed_barami_alesia": {
+    "id": "q_cp_170",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agelastus_s3": {
+    "id": "q_cp_172",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agelastus_s6": {
+    "id": "q_cp_173",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agelastus_spot3_align": {
+    "id": "q_cp_173",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_agelastus_s5": {
+    "id": "q_cp_175",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_eumolphus_blue": {
+    "id": "q_cp_180",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_long_tail_length": {
+    "id": "q_cp_183",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_eumolphus_s1": {
+    "id": "q_cp_183",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_eumolphus_spot6_shape": {
+    "id": "q_cp_185",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_eumolphus_green": {
+    "id": "q_cp_185",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_eumolphus_rounded": {
+    "id": "q_cp_185",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_acta_vs_tameanga": {
+    "id": "q_cp_185",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_eumolphus_spot6_group": {
+    "id": "q_cp_182",
+    "choices": {
+      "0": "1",
+      "1": "0"
+    }
+  },
+  "q_tailed_corinda_apex": {
+    "id": "q_cp_192",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_corinda_tail_check": {
+    "id": "q_cp_192",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_aurea_brown": {
+    "id": "q_cp_194",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_aurea_s1": {
+    "id": "q_cp_195",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_aurea_purple": {
+    "id": "q_cp_199",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_ganesa_s7_gap": {
+    "id": "q_cp_205",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_ganesa_no_green": {
+    "id": "q_cp_209",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_ganesa_s1": {
+    "id": "q_cp_205",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_ganesa_with_green": {
+    "id": "q_cp_207",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  },
+  "q_abseus_species": {
+    "id": "q_cp_213",
+    "choices": {
+      "0": "0",
+      "1": "1"
+    }
+  }
+}

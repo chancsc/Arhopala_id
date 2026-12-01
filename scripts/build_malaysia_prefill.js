@@ -24,7 +24,8 @@ const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8')
 const tree = read('tree.json');
 const idKey = read('id_key.json');
 const questions = read('edit_questions.json');
-const { choiceSides, cpAnswersFrom, walkKey, sidesAlongPath } = require('./lib/cp_map')(idKey, questions);
+const legacy = read('edit_question_legacy.json');
+const { choiceSides, migrate, cpAnswersFrom, walkKey, sidesAlongPath } = require('./lib/cp_map')(idKey, questions, legacy);
 
 const bookNames = Object.keys(idKey.species_paths);
 const gate = idKey.couplets.find(c => c.cpplus_only);
@@ -86,7 +87,7 @@ for (const node of Object.values(tree.nodes)) {
 
   if (!bookKey) {
     unkeyed.push(name);
-    out[name] = { ...answers, ...(node.edit_answers || {}) };
+    out[name] = { ...answers, ...migrate(node.edit_answers || {}) };
     continue;
   }
 
@@ -106,12 +107,12 @@ for (const node of Object.values(tree.nodes)) {
   picked.sort((a, b) => a.pos - b.pos);
   for (const p of picked) answers[p.id] = String(p.idx);
 
-  const walked = walkKey(cpAnswersFrom(answers, name, () => {})).path;
+  const walked = walkKey(cpAnswersFrom(answers)).path;
   if (JSON.stringify(walked) === JSON.stringify(idKey.species_paths[bookKey])) roundTripOk++;
   else failures.push(`${name} [${bookKey}]: book ${JSON.stringify(idKey.species_paths[bookKey])} vs prefill walk ${JSON.stringify(walked)}`);
 
   // Answers uploaded through edit.html (compiled onto the node) take precedence.
-  out[name] = { ...answers, ...(node.edit_answers || {}) };
+  out[name] = { ...answers, ...migrate(node.edit_answers || {}) };
 }
 
 fs.writeFileSync(path.join(ROOT, 'data', 'malaysia_prefill.json'), JSON.stringify(out, null, 2) + '\n');

@@ -552,6 +552,7 @@
             <option value="FW space 1b">FW space 1b</option>
             <option value="Forewing">Forewing</option>
             <option value="Hindwing">Hindwing</option>
+            <option value="Underside">Underside</option>
             <option value="Spot shape">Spot shape</option>
             <option value="Colour &amp; upperside">Colour &amp; upperside</option>
             <option value="Wing shape">Wing shape</option>
@@ -609,6 +610,7 @@
   let edInatTimer = null;
   let edInatChoice = null; // { id, name, url }
   let edMalaysiaPrefill = {}; // { "Arhopala cleander aphadantas": { q_tail: "0", ... } }
+  let edLegacy = {}; // old question id → { id, choices: { oldIdx: newIdx } }
 
   function edLoad() {
     try { edState = JSON.parse(localStorage.getItem(LS_KEY)) || { region: '', species: {} }; }
@@ -631,6 +633,47 @@
       const baseIds = new Set(edQuestions.map(q => q.id));
       edState.customQuestions.forEach(q => { if (!baseIds.has(q.id)) edQuestions.push(q); });
     }
+  }
+
+  async function edLoadLegacy() {
+    try {
+      const r = await fetch('data/edit_question_legacy.json');
+      edLegacy = await r.json();
+    } catch(e) { edLegacy = {}; }
+  }
+
+  // Answers saved before the strict C&P question set use older question ids;
+  // rename them to their couplet's question and remap the choice index.
+  function edMigrateAnswers(answers) {
+    const out = {};
+    let changed = false;
+    for (const [qid, a] of Object.entries(answers || {})) {
+      const m = edLegacy[qid];
+      if (!m) { if (!(qid in out)) out[qid] = a; continue; }
+      changed = true;
+      if (m.id in answers) continue;
+      if (a === 'skip') { if (!(m.id in out)) out[m.id] = 'skip'; continue; }
+      if (m.choices[a] != null) out[m.id] = m.choices[a];
+    }
+    return { answers: out, changed };
+  }
+  function edMigrateState() {
+    let changed = false;
+    for (const sp of Object.values(edState.species || {})) {
+      const r = edMigrateAnswers(sp.answers);
+      if (r.changed) { sp.answers = r.answers; changed = true; }
+    }
+    if (changed) localStorage.setItem(LS_KEY, JSON.stringify(edState));
+  }
+
+  // Tail status: an answered C&P couplet that splits tailed from tailless, else
+  // q_tail. Returns 'tailed' | 'tailless' | null.
+  function edTailStatus(answers) {
+    for (const q of edQuestions) {
+      const a = answers[q.id];
+      if (q.tailed_choice != null && (a === '0' || a === '1')) return a === q.tailed_choice ? 'tailed' : 'tailless';
+    }
+    return answers.q_tail === '0' ? 'tailed' : answers.q_tail === '1' ? 'tailless' : null;
   }
 
   async function edLoadMalaysiaPrefill() {
@@ -979,7 +1022,7 @@
     `;
 
     // Group questions by section
-    const SECTION_ORDER = ['Structure','HW spot series','FW space 1b','Forewing','Hindwing',
+    const SECTION_ORDER = ['Structure','HW spot series','FW space 1b','Forewing','Hindwing','Underside',
       'Spot shape','Colour & upperside','Wing shape','Size & location','Group characters'];
     const sections = {};
     edQuestions.forEach((q, idx) => {
@@ -991,8 +1034,7 @@
     const spGroups = [sp.group, sp.subgroup].filter(Boolean).map(g => g.toLowerCase());
 
     // Tail status: 0=tailed, 1=tailless, undefined=unknown
-    const tailAns = sp.answers['q_tail'];
-    const tailStatus = tailAns === '0' ? 'tailed' : tailAns === '1' ? 'tailless' : null;
+    const tailStatus = edTailStatus(sp.answers);
 
     // Malaysia path question IDs in canonical order
     const mlKey = sp._malaysia_prefill;
@@ -1125,8 +1167,8 @@
       });
     }
     edSave();
-    // Re-render fully when q_tail changes (tail filter changes which cards are visible)
-    if (qid === 'q_tail') { edRenderQuestionnaire(); return; }
+    // Re-render fully when tail status changes (tail filter changes which cards are visible)
+    if (qid === 'q_tail' || (qDef && qDef.tailed_choice != null)) { edRenderQuestionnaire(); return; }
     // Update just the card(s) — primary qid plus any concept peers
     const idsToUpdate = [qid, ...(qDef && qDef.conceptPeers ? qDef.conceptPeers : [])];
     idsToUpdate.forEach(id => {
@@ -1266,7 +1308,7 @@
               inat_id: sp.inat_id || null,
               inat_name: sp.inat_name || null,
               inat_url: sp.inat_url || null,
-              answers: sp.answers || {}
+              answers: edMigrateAnswers(sp.answers || {}).answers
             };
           }
         }
@@ -1274,7 +1316,7 @@
         edRenderRegion();
         edRenderSpeciesList();
         edSelectFirstVisible();
-        alert(`Imported ${names.length} species for ${data.region || 'unknown region'}.`);
+        alert(`Imported ${Object.keys(data.species || {}).length} species for ${data.region || 'unknown region'}.`);
       } catch(err) {
         alert('Import failed: invalid JSON file.');
       }
@@ -1536,7 +1578,8 @@
   // ── Init ───────────────────────────────────────────────────────────────
   async function edInit() {
     edLoad();
-    await Promise.all([edLoadQuestions(), edLoadMalaysiaPrefill()]);
+    await Promise.all([edLoadQuestions(), edLoadMalaysiaPrefill(), edLoadLegacy()]);
+    edMigrateState();
     edRenderRegion();
     // Auto-fetch iNat place if region is set but place not yet looked up
     if (edState.region && !edState.inat_place_id) edFetchInatPlace(edState.region);
