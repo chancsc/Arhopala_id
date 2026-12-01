@@ -16,6 +16,7 @@ Live: [taxonomic-tools.github.io/Arhopala_id](https://taxonomic-tools.github.io/
 | **C&P+** (`cpplus.html`) | Enhanced walk through the C&P key. Couplets requiring the upperside, forewing spaces 2–3, or genital characters offer a *Cannot determine* option so the key can still progress from an underside-only photograph. At branching points where a skip would conceal one group entirely, *Cannot determine* opens into two labelled paths. Candidates are ranked in real time. |
 | **Species Search** (`species.html`) | Browse all covered taxa with iNaturalist links and identification notes. |
 | **Visual Guide** (`guide.html`) | Wing diagrams and terminology reference. |
+| **Edit mode** (`edit.html`) | Profile species for another country against the C&P key, add that country's own questions, and export them for upload. A GitHub Action compiles uploads and builds each country's key for C&P+. How to: [Edit mode workflow](docs/edit-mode-workflow.md). |
 
 ---
 
