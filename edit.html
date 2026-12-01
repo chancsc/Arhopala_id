@@ -1077,11 +1077,13 @@
     // Tail status: 0=tailed, 1=tailless, undefined=unknown
     const tailStatus = edTailStatus(sp.answers);
 
-    // Malaysia path question IDs in canonical order
+    // Pre-filled questions (Malaysia data and/or the C&P route into the chosen
+    // group) are listed first, in key order, so they can be reviewed at once.
     const mlKey = sp._malaysia_prefill;
     const mlAnswers = mlKey ? (edMalaysiaPrefill[mlKey] || {}) : {};
-    const mlIds = mlKey ? Object.keys(mlAnswers) : [];
-    const mlIdSet = new Set(mlIds);
+    const gpAnswers = (sp._group_prefill || {}).answers || {};
+    const mlIdSet = new Set([...Object.keys(mlAnswers), ...Object.keys(gpAnswers)]
+      .filter(id => edQuestions.some(q => q.id === id)));
 
     // Helper: build a question card HTML
     function buildCard(q, idx, inMalaysiaSection) {
@@ -1095,8 +1097,7 @@
       if (isGroupRestricted) cardCls += ' restricted';
       if (isTailHidden) cardCls += ' tail-hidden';
       if (inMalaysiaSection) cardCls += ' ml-path';
-      const mlBadge = inMalaysiaSection ? '' : (mlIdSet.has(q.id) ? '' : '');
-      const cpLabel = q.cp_ref && q.cp_ref.length ? 'C&amp;P ' + q.cp_ref.join('/') : '';
+        const cpLabel = q.cp_ref && q.cp_ref.length ? 'C&amp;P ' + q.cp_ref.join('/') : '';
       let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr('cp' + (q.cp_ref ? q.cp_ref.join(' cp') : '') + ' ' + q.question.toLowerCase())}">
         <div class="ed-q-text">${cpLabel ? `<span class="ed-q-cp" style="margin-right:0.35rem">${cpLabel}</span>` : ''}${renderMarkdown(q.question)}</div>
         ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
@@ -1114,30 +1115,28 @@
       return h;
     }
 
-    // ── Malaysia path section (shown before anatomical sections) ──
-    if (mlIds.some(id => edQuestions.some(q => q.id === id))) {
-      const mlQuestions = mlIds.map(id => {
-        const idx = edQuestions.findIndex(x => x.id === id);
-        return idx >= 0 ? { q: edQuestions[idx], idx } : null;
-      }).filter(Boolean).sort((a, b) => Math.min(...(a.q.cp_ref || [9999])) - Math.min(...(b.q.cp_ref || [9999])));
-      const mlAns = mlQuestions.filter(({ q }) => sp.answers[q.id] !== undefined).length;
-      const mlTotal = mlQuestions.length;
-      html += `<details class="ed-malaysia-section" id="sec-malaysia" open>
+    // ── Pre-filled section (shown first) ──
+    if (mlIdSet.size) {
+      const preQuestions = edQuestions.map((q, idx) => ({ q, idx })).filter(({ q }) => mlIdSet.has(q.id));
+      const preAns = preQuestions.filter(({ q }) => sp.answers[q.id] !== undefined).length;
+      const sources = [
+        mlKey && Object.keys(mlAnswers).some(id => mlIdSet.has(id)) ? `Malaysia data for ${escHtml(mlKey)}` : '',
+        sp._group_prefill ? `C&amp;P route into the ${escHtml(sp._group_prefill.label)}` : '',
+      ].filter(Boolean).join(' · ');
+      html += `<details class="ed-malaysia-section" id="sec-prefilled" open>
         <summary class="ed-malaysia-header">
-          <span class="ed-malaysia-title">🇲🇾 Malaysia match path <span style="font-weight:400;font-size:0.72rem;opacity:0.75">(${escHtml(mlKey)})</span></span>
+          <span class="ed-malaysia-title">Pre-filled — review these first <span style="font-weight:400;font-size:0.72rem;opacity:0.75">(${sources})</span></span>
           <span class="ed-malaysia-meta">
-            ${mlAns > 0 ? `<span class="ed-malaysia-answered">${mlAns}/${mlTotal}</span>` : `<span>${mlTotal}</span>`}
+            <span class="ed-malaysia-answered">${preAns}/${preQuestions.length}</span>
             <span class="ed-malaysia-arrow">▶</span>
           </span>
         </summary>
         <div class="ed-malaysia-body">`;
-      mlQuestions.forEach(({ q, idx }) => {
-        html += buildCard(q, idx, true);
-      });
+      preQuestions.forEach(({ q, idx }) => { html += buildCard(q, idx, true); });
       html += `</div></details>`;
     }
 
-    // ── Anatomical sections (skip questions already in Malaysia path section) ──
+    // ── Remaining questions (skip those in the pre-filled section) ──
     let restrictedCount = 0;
     SECTION_ORDER.forEach(sec => {
       if (!sections[sec]) return;
