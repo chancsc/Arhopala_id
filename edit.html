@@ -1015,7 +1015,7 @@
       const mlBadge = inMalaysiaSection ? '' : (mlIdSet.has(q.id) ? '' : '');
       const cpLabel = q.cp_ref && q.cp_ref.length ? 'C&amp;P ' + q.cp_ref.join('/') : '';
       let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr('cp' + (q.cp_ref ? q.cp_ref.join(' cp') : '') + ' ' + q.question.toLowerCase())}">
-        <div class="ed-q-text"><span class="ed-q-num">${idx + 1}.</span>${cpLabel ? `<span class="ed-q-cp" style="margin-right:0.35rem">${cpLabel}</span>` : ''}${renderMarkdown(q.question)}</div>
+        <div class="ed-q-text">${cpLabel ? `<span class="ed-q-cp" style="margin-right:0.35rem">${cpLabel}</span>` : ''}${renderMarkdown(q.question)}</div>
         ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
         <div class="ed-q-choices">`;
       const MULTI_LABELS = ['A','B','C','D','E','F','G'];
