@@ -70,6 +70,12 @@ jobs:
         if: env.SKIP != 'true'
         run: node scripts/compile_region_profiles.js "$PROFILES_FILE"
 
+      # Edit mode pre-fills Malaysian species from this file; rebuild it so
+      # re-editing a species shows the answers just uploaded.
+      - name: Rebuild Malaysia prefill
+        if: env.SKIP != 'true'
+        run: node scripts/build_malaysia_prefill.js
+
       # ── Commit results ────────────────────────────────────────────────────
 
       - name: Commit updated data files
@@ -77,9 +83,9 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/tree.json
+          git add data/tree.json data/malaysia_prefill.json
           if git diff --staged --quiet; then
-            echo "Nothing changed — tree.json already up to date."
+            echo "Nothing changed — tree.json and malaysia_prefill.json already up to date."
           else
             git commit -m "feat: compile region profiles from $PROFILES_FILE [skip ci]"
             git push

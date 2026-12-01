@@ -23,8 +23,9 @@ function sciDisplay(name) {
 const state = {
   tree: null,
   species: null,       // Map<taxon_id (number), species object>
-  speciesIndex: [],    // [{name, common_name, note, taxon_photos, inat_url}] sorted A-Z
+  speciesIndex: [],    // [{name, region, common_name, note, taxon_photos, inat_url, cp, tailed}] sorted A-Z
   idKeyData: null,     // { couplets, leads, species_paths } from id_key.json (C&P key)
+  region: 'Malaysia',  // country selected on the species page
   currentNodeId: null,
   history: []          // [{ nodeId, choiceLabel }, ...]
 };
@@ -77,25 +78,34 @@ function buildSpeciesIndex(treeData, speciesData) {
   for (const node of Object.values(treeData.nodes)) {
     if (node.type !== 'result') continue;
     const name = node.name || '';
-    if (!name || seen.has(name)) continue;
-    seen.add(name);
+    const region = (typeof ArRegion !== 'undefined') ? ArRegion.of(node) : (node.region || 'Malaysia');
+    const key = region + '|' + name;
+    if (!name || seen.has(key)) continue;
+    seen.add(key);
 
-    // Match species entry by first two words (genus + species)
+    // Match species entry by first two words (genus + species). species.json
+    // describes the Malaysian taxa, so other regions only borrow its iNat link
+    // when the node has none of its own.
     const sp2 = name.split(' ').slice(0, 2).join(' ');
     let spData = null;
     for (const s of speciesData.species) {
       if (s.name.split(' ').slice(0, 2).join(' ') === sp2) { spData = s; break; }
     }
+    const local = region === 'Malaysia';
 
     index.push({
+      key,
       name,
-      common_name: node.common_name || (spData && spData.common_name) || '',
+      region,
+      common_name: node.common_name || (local && spData && spData.common_name) || '',
       group: node.group || '',
       note: node.note || '',
-      taxon_photos: (spData && spData.taxon_photos) || [],
-      inat_url: (spData && spData.inat_url)
+      taxon_photos: (local && spData && spData.taxon_photos) || [],
+      inat_url: node.inat_url || (spData && spData.inat_url)
         || `https://www.inaturalist.org/search?q=${encodeURIComponent(sp2)}`,
-      resultFeatures: node.features || {}
+      resultFeatures: node.features || {},
+      cp: Array.isArray(node.cp_path) ? { path: node.cp_path, end: node.cp_path_end || null } : null,
+      tailed: typeof node.tailed === 'boolean' ? node.tailed : null
     });
   }
 
@@ -316,25 +326,28 @@ function renderSearchList(query) {
   const countEl  = document.getElementById('search-count');
   const resultsEl = document.getElementById('search-results');
 
+  const pool = state.speciesIndex.filter(s => s.region === state.region);
   const matches = q
-    ? state.speciesIndex.filter(s =>
+    ? pool.filter(s =>
         s.name.toLowerCase().includes(q) ||
         (s.common_name && s.common_name.toLowerCase().includes(q)) ||
         (s.group && s.group.toLowerCase().includes(q)) ||
         (s.note && s.note.toLowerCase().includes(q)))
-    : state.speciesIndex;
+    : pool;
 
   countEl.textContent = q
-    ? `${matches.length} match${matches.length !== 1 ? 'es' : ''}`
-    : `${state.speciesIndex.length} species`;
+    ? `${matches.length} match${matches.length !== 1 ? 'es' : ''} in ${state.region}`
+    : `${pool.length} species in ${state.region}`;
 
   if (matches.length === 0) {
-    resultsEl.innerHTML = `<p class="search-empty">No species found for "${escapeHtml(query)}"</p>`;
+    resultsEl.innerHTML = q
+      ? `<p class="search-empty">No species found for "${escapeHtml(query)}" in ${escapeHtml(state.region)}</p>`
+      : `<p class="search-empty">No species profiled for ${escapeHtml(state.region)} yet</p>`;
     return;
   }
 
   resultsEl.innerHTML = matches.map(s => `
-    <button class="search-item" role="listitem" data-name="${escapeAttr(s.name)}">
+    <button class="search-item" role="listitem" data-key="${escapeAttr(s.key)}">
       <span class="search-item-sci">${escapeHtml(sciDisplay(s.name))}</span>
       ${s.common_name ? `<span class="search-item-common">${escapeHtml(s.common_name)}</span>` : ''}
       ${s.group ? `<span class="search-item-group">${escapeHtml(s.group)}</span>` : ''}
@@ -617,7 +630,6 @@ async function initSpeciesPage() {
     if (!treeRes.ok || !speciesRes.ok) throw new Error('Failed to load data');
     const [treeData, speciesData] = await Promise.all([treeRes.json(), speciesRes.json()]);
     state.tree = treeData;
-    multiSp2 = buildMultiSp2(treeData.nodes);
     state.speciesIndex = buildSpeciesIndex(treeData, speciesData);
     state.idKeyData = (idKeyRes && idKeyRes.ok) ? await idKeyRes.json() : null;
     loadingEl.style.display = 'none';
@@ -627,6 +639,20 @@ async function initSpeciesPage() {
     const input = document.getElementById('search-input');
     const results = document.getElementById('search-results');
     const backBtn = document.getElementById('back-to-results');
+
+    // Country picker: the list, counts and trinomial display follow the region.
+    const regions = ArRegion.list(treeData);
+    const applyRegion = region => {
+      state.region = region;
+      multiSp2 = buildMultiSp2(Object.fromEntries(Object.entries(treeData.nodes)
+        .filter(([, n]) => n && n.type === 'result' && ArRegion.of(n) === region)));
+    };
+    applyRegion(ArRegion.load(regions));
+    ArRegion.mount(document.getElementById('search-region'), regions, state.region, region => {
+      applyRegion(region);
+      if (backBtn && backBtn.style.display !== 'none') backBtn.click();
+      renderSearchList(input.value);
+    });
     let dt;
     input.addEventListener('input', e => {
       clearTimeout(dt);
@@ -644,10 +670,11 @@ async function initSpeciesPage() {
     results.addEventListener('click', e => {
       const btn = e.target.closest('.search-item');
       if (!btn) return;
-      const sp = state.speciesIndex.find(s => s.name === btn.dataset.name);
+      const sp = state.speciesIndex.find(s => s.key === btn.dataset.key);
       if (sp) {
         results.style.display = 'none';
         document.getElementById('search-count').style.display = 'none';
+        document.getElementById('search-region').style.display = 'none';
         input.style.display = 'none';
         if (backBtn) backBtn.style.display = '';
         showSpeciesDetailInline(sp);
@@ -660,6 +687,7 @@ async function initSpeciesPage() {
       if (spPage) spPage.style.maxWidth = '';
       results.style.display = '';
       document.getElementById('search-count').style.display = '';
+      document.getElementById('search-region').style.display = '';
       input.style.display = '';
       backBtn.style.display = 'none';
     });
@@ -703,19 +731,52 @@ async function initSpeciesPage() {
 // "→ M" suppressed when M is itself the next couplet's entry (the arrow would
 // just repeat the following step's number). This navigation mirrors ksChoose in
 // js/id_keys.js — keep the two in sync.
-function buildCPKeyPath(speciesName) {
+// Where a species' C&P path comes from: the book's species_paths for Malaysian
+// taxa keyed in Corbet & Pendlebury; otherwise the path the compile step derived
+// from the species' uploaded edit-mode answers (cp_path); otherwise none.
+function cpPathSource(sp) {
+  const data = state.idKeyData;
+  if (!data || !data.species_paths) return null;
+  if (sp.region === 'Malaysia') {
+    const sp2 = sp.name.split(' ').slice(0, 2).join(' ');
+    for (const [key, val] of Object.entries(data.species_paths)) {
+      if (key.split(' ').slice(0, 2).join(' ') === sp2 && val.length) return { leadNums: val, derived: false };
+    }
+  }
+  if (sp.cp && sp.cp.path.length) return { leadNums: sp.cp.path, derived: true, end: sp.cp.end };
+  return null;
+}
+
+// Explains a profile-derived path, or why a species has no C&P path at all.
+function buildCPPathNote(sp) {
+  const src = cpPathSource(sp);
+  const short = sciDisplay(sp.name);
+  if (!src) {
+    return sp.region === 'Malaysia'
+      ? `<p class="cp-path-note">Not keyed in Corbet &amp; Pendlebury — no C&amp;P path. Profile <em>${escapeHtml(short)}</em> in edit mode to derive one.</p>`
+      : `<p class="cp-path-note">No C&amp;P path yet — profile <em>${escapeHtml(short)}</em> for ${escapeHtml(sp.region)} in edit mode and upload it to derive one.</p>`;
+  }
+  if (!src.derived) return '';
+  const end = src.end || {};
+  const sp2 = sp.name.split(' ').slice(0, 2).join(' ');
+  if (end.type === 'terminal' && end.species && end.species !== sp2) {
+    return `<p class="cp-path-note">Path derived from this species' profile answers. Corbet &amp; Pendlebury key this route out to <em>${escapeHtml(end.species)}</em>; <em>${escapeHtml(short)}</em> is not in their key.</p>`;
+  }
+  if (end.type === 'unanswered') {
+    return `<p class="cp-path-note">Path derived from this species' profile answers. It stops at Key ${escapeHtml(String(end.couplet))}, which the profile has not answered yet.</p>`;
+  }
+  return `<p class="cp-path-note">Path derived from this species' profile answers.</p>`;
+}
+
+function buildCPKeyPath(sp) {
   if (!state.idKeyData) return '';
-  const paths = state.idKeyData.species_paths;
   const leads = state.idKeyData.leads;
   const couplets = state.idKeyData.couplets;
-  if (!paths || !leads || !couplets) return '';
-
-  const sp2 = speciesName.split(' ').slice(0, 2).join(' ');
-  let leadNums = null;
-  for (const [key, val] of Object.entries(paths)) {
-    if (key.split(' ').slice(0, 2).join(' ') === sp2) { leadNums = val; break; }
-  }
-  if (!leadNums || leadNums.length === 0) return '';
+  if (!leads || !couplets) return '';
+  const src = cpPathSource(sp);
+  if (!src) return '';
+  const speciesName = sp.name;
+  const leadNums = src.leadNums;
 
   // Navigation (mirrors js/id_keys.js resolve model).
   const present = t => leads[String(t)] !== undefined;
@@ -825,7 +886,7 @@ function buildCPKeyPath(speciesName) {
   return `
     <details class="path-details path-details--cpkey" data-species="${escapeAttr(speciesName)}">
       <summary class="path-summary">
-        <span class="path-summary-label">C&amp;P key path — ${totalSteps} step${totalSteps !== 1 ? 's' : ''}</span>
+        <span class="path-summary-label">C&amp;P key path${src.derived ? ' (from profile)' : ''} — ${totalSteps} step${totalSteps !== 1 ? 's' : ''}</span>
         <button type="button" class="cpkey-copy" aria-label="Copy key path">${iconCopy()}<span class="cpkey-copy-label">Copy</span></button>
       </summary>
       <div class="path-content">
@@ -839,19 +900,16 @@ function buildCPKeyPath(speciesName) {
 // flagged with cd_type (upperside / fw_spaces / genital) are shown as "Cannot
 // determine" skips rather than Yes/No answers. Returns '' when the species has
 // no cd_type couplets on its path (path would be identical to the full C&P path).
-function buildCPPlusUndersidePath(speciesName) {
+function buildCPPlusUndersidePath(sp) {
   if (!state.idKeyData) return '';
-  const paths = state.idKeyData.species_paths;
   const leads = state.idKeyData.leads;
   const couplets = state.idKeyData.couplets;
-  if (!paths || !leads || !couplets) return '';
-
+  if (!leads || !couplets) return '';
+  const src = cpPathSource(sp);
+  if (!src) return '';
+  const speciesName = sp.name;
   const sp2 = speciesName.split(' ').slice(0, 2).join(' ');
-  let leadNums = null;
-  for (const [key, val] of Object.entries(paths)) {
-    if (key.split(' ').slice(0, 2).join(' ') === sp2) { leadNums = val; break; }
-  }
-  if (!leadNums || leadNums.length === 0) return '';
+  const leadNums = src.leadNums;
 
   const present = t => leads[String(t)] !== undefined;
   const isTerminal = t => (leads[String(t)] || '').includes('Arhopala');
@@ -893,7 +951,9 @@ function buildCPPlusUndersidePath(speciesName) {
       return true;
     };
     const isTailed = (gateCp.species_a || []).some(s => subseqMatch(s, speciesName));
-    const tailless = !isTailed && (gateCp.species_b || []).some(s => s.split(' ').slice(0, 2).join(' ') === sp2);
+    const tailless = (src.derived && typeof sp.tailed === 'boolean')
+      ? !sp.tailed
+      : !isTailed && (gateCp.species_b || []).some(s => s.split(' ').slice(0, 2).join(' ') === sp2);
     const gateStatement = gateCp.a_text;
     steps.push({ num_a: gateCp.num_a, statement: gateStatement, yes: !tailless });
   }
@@ -967,7 +1027,7 @@ function buildCPPlusUndersidePath(speciesName) {
   return `
     <details class="path-details path-details--cpkey path-details--cpkey-cd" data-species="${escapeAttr(speciesName)}">
       <summary class="path-summary">
-        <span class="path-summary-label">C&amp;P+ underside-only path — ${totalSteps} step${totalSteps !== 1 ? 's' : ''}, ${skippedCount} skipped</span>
+        <span class="path-summary-label">C&amp;P+ underside-only path${src.derived ? ' (from profile)' : ''} — ${totalSteps} step${totalSteps !== 1 ? 's' : ''}, ${skippedCount} skipped</span>
       </summary>
       <div class="path-content">
         <ol class="path-steps">${stepsHTML}</ol>
@@ -1024,8 +1084,9 @@ function showSpeciesDetailInline(sp) {
     ${sp.common_name ? `<p class="species-name">${escapeHtml(sciDisplay(sp.name))}</p>` : ''}
     ${sp.group ? `<p class="species-group">${escapeHtml(sp.group)}</p>` : ''}
     ${noteHTML}
-    ${buildCPKeyPath(sp.name)}
-    ${buildCPPlusUndersidePath(sp.name)}
+    ${buildCPPathNote(sp)}
+    ${buildCPKeyPath(sp)}
+    ${buildCPPlusUndersidePath(sp)}
     <a class="btn-inat" href="${escapeAttr(sp.inat_url)}" target="_blank" rel="noopener noreferrer">
       ${iconExternal()} View on iNaturalist
     </a>

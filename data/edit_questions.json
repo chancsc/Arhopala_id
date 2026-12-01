@@ -310,6 +310,74 @@
     "cp_confidence": "high"
   },
   {
+    "id": "q_cp_25",
+    "question": "C&P Key 25 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside hindwing without spot mid-space 8 nor at extreme base of space 6.",
+      "Underside hindwing either with a spot mid-space 8 or at extreme base of space 6."
+    ],
+    "section": "Hindwing",
+    "applicable_groups": [],
+    "applicable_tails": [],
+    "cp_ref": [
+      25
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_26",
+    "question": "C&P Key 26 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside forewing postdiscal band continued into space 9. Sexual dimorphism marked.",
+      "Underside forewing postdiscal band ends at vein 7. ♂ ♀ upperside alike, with broad borders expanding on forewing to about 5.0 mm at costa. Fwl 18.0-20.0 mm."
+    ],
+    "section": "Forewing",
+    "applicable_groups": [],
+    "applicable_tails": [],
+    "cp_ref": [
+      26
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_27",
+    "question": "C&P Key 27 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside forewing postdiscal spot in space 4 in line, or on an even curve, with the spots in spaces 5 and 6.",
+      "Underside forewing with postdiscal spot in space 4 shifted distad out of line with spots in spaces 5 and 6. Hindwing tail short, about 2.5 mm. ♂ upperside shining violet blue, border a thread. ♀ purplish blue. Fwl 28.0 mm. ...Arhopala hellada"
+    ],
+    "section": "Forewing",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      27
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_28",
+    "question": "C&P Key 28 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside forewing postdiscal spot in space 9 in continuation of those in spaces 4, 5 and 6. Hindwing tail short, about 1.5 mm long. ♂ upperside pale, metallic, silvery blue, with forewing border a thread at tornus increasing to 1.0 mm at apex. ♀ pale sky blue. Fwl 20.0 mm. ...Arhopala varro",
+      "Underside forewing postdiscal spot in space 9 shifted basad out of line with those in spaces 4, 5 and 6. Tail long, about 4-6 mm."
+    ],
+    "section": "Forewing",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      28
+    ],
+    "cp_confidence": "high"
+  },
+  {
     "id": "q_camdeo_c2",
     "question": "Underside ground colour — which applies?",
     "hint": "[A. dispar pendleburyi](https://www.inaturalist.org/search?q=Arhopala+dispar) is immediately distinctive for its extensively whitened underside ground colour. Male: pale blue with a thread-like border; FW cell-end also whitened. All other camdeo subgroup members have a normal brown/dark underside.",
@@ -822,6 +890,24 @@
     "cp_confidence": "high"
   },
   {
+    "id": "q_cp_67",
+    "question": "C&P Key 67 — which applies?",
+    "hint": "",
+    "choices": [
+      "♂ upperside shining blue to violet blue, border a thread. ♀ hindwing border narrow, usually only about 1.0 mm between veins 2 and 6. Wings quadrate. Fwl 18.0-22.0 mm. ... Arhopala moolaiana",
+      "♂ upperside dark bluish purple, border 0.5 mm. ♀ purple, hindwing border at least 2.0 mm wide. Fwl 21.0-25.0 mm. Very difficult to separate from A. amphimuta without dissection of male genitalia. Borneo. ... Arhopala dajagaka"
+    ],
+    "section": "Colour & upperside",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ],
+    "cp_ref": [
+      67
+    ],
+    "cp_confidence": "high"
+  },
+  {
     "id": "q_norda_border",
     "question": "Male upperside forewing border — which applies?",
     "hint": "Reached when a white patch on HW cilia (space 1a) is present. A. norda has a distinctly broad, expanding border (~2–3 mm). A. moolaiana has a thread-like border; A. dajagaka (Borneo) has a regular ~0.5 mm border.",
@@ -834,6 +920,24 @@
     "applicable_tails": [],
     "cp_ref": [
       69
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_72",
+    "question": "C&P Key 72 — which applies?",
+    "hint": "",
+    "choices": [
+      "Hindwing cilia very weakly toothed at vein 2; postdiscal band partially dislocated at vein 2.",
+      "Hindwing cilia without a trace of a tooth at vein 2."
+    ],
+    "section": "Hindwing",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ],
+    "cp_ref": [
+      72
     ],
     "cp_confidence": "high"
   },
@@ -874,6 +978,24 @@
     "cp_confidence": "high"
   },
   {
+    "id": "q_cp_76",
+    "question": "C&P Key 76 — which applies?",
+    "hint": "",
+    "choices": [
+      "♂ upperside violet blue, forewing border 2.0 mm at tornus expanding to 3.0 mm at apex. ♀ bluer than amphimuta. Fwl 20.0-21.0 mm. ... Arhopala major",
+      "Hindwing cilia without a trace of a tooth at vein 2."
+    ],
+    "section": "Colour & upperside",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ],
+    "cp_ref": [
+      76
+    ],
+    "cp_confidence": "high"
+  },
+  {
     "id": "q_tailed_hw_band_partial_vein2",
     "question": "Hindwing postdiscal band at vein 2 — which applies?",
     "hint": "In the **alitaeus group** (ariana, arianaga, aida, havilandi, sintanga, alitaeus, denta, elopura, kurzi, avathina, pseudomuta, cleander, zambra, evansi, milleri, normani, sublustris, athada, silhetensis, aurelia, aroa, phanda, selta, phaenops, democritus, muta group, etc.) the band is **completely dislocated** — two entirely separate portions with a visible gap (C&P couplet 96). In the **ganesa, eumolphus, corinda, aurea, and related groups** the band is **only partially dislocated** — it shifts inward but the two portions remain connected (C&P couplet 153).",
@@ -906,6 +1028,24 @@
     "applicable_tails": [],
     "cp_ref": [
       79
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_80",
+    "question": "C&P Key 80 — which applies?",
+    "hint": "",
+    "choices": [
+      "♂ upperside dark, dull purple, border a thread. ♀ purple. Fwl 17.0 mm. Borneo. ... Arhopala alica",
+      "♂ upperside rather dull bluish purple, border 2.0 mm. ♀ bluer. Fwl 16.5 mm. ... Arhopala stubbsi"
+    ],
+    "section": "Colour & upperside",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ],
+    "cp_ref": [
+      80
     ],
     "cp_confidence": "high"
   },
@@ -994,6 +1134,24 @@
     "applicable_tails": [],
     "cp_ref": [
       83
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_85",
+    "question": "C&P Key 85 — which applies?",
+    "hint": "",
+    "choices": [
+      "Hindwing tornus rounded. Underside forewing variable, and postdiscal spots may be missing below vein 3; spot in space 3, when fully developed, elongated towards base; spot in space 1b, when present, placed midway between the end-cell bar and the postdiscal spot in space 2. Underside hindwing postdiscal band widely dislocated at vein 2. ♂ upperside purple blue, border a thread. ♀ purple with the hindwing borders variable, the purple colour sometimes reaching the termen between veins 2 and 5 and sometimes being almost confined to the cell. Fwl 18.0-22.0 mm. (amphimuta group, kurzi subgroup). ... Arhopala kurzi",
+      "Hindwing tornus more angled. Underside forewing postdiscal spot in space 3 not elongated and spot in space 1b, when present, close to the spot in space 2, as usual. Underside hindwing postdiscal band dislocated so that the inner edge of the spot in space 2 is in line with, or only a little outside, the outer edge of the spot in space 1b."
+    ],
+    "section": "Hindwing",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailless"
+    ],
+    "cp_ref": [
+      85
     ],
     "cp_confidence": "high"
   },
@@ -1284,6 +1442,24 @@
     "cp_confidence": "high"
   },
   {
+    "id": "q_cp_105",
+    "question": "C&P Key 105 — which applies?",
+    "hint": "",
+    "choices": [
+      "Male upperside forewing border less than 0.5 mm.",
+      "Male upperside forewing border at least 1.0 mm and expanding slightly towards costa."
+    ],
+    "section": "Colour & upperside",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      105
+    ],
+    "cp_confidence": "high"
+  },
+  {
     "id": "q_alitaeus_s2_color",
     "question": "Which best describes the underside ground colour?",
     "hint": "[A. havilandi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1168050&preferred_place_id=6734): pale slatey-purple with strongly contrasting reddish-brown markings; male upperside has a thread-like black border. [A. ariana](https://www.inaturalist.org/observations?verifiable=true&taxon_id=816304&preferred_place_id=6734): dark brown with a faint purplish wash. [A. aida](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880740&preferred_place_id=6734): brown with a slatey to purplish glaze and a slightly produced FW apex. [A. elopura](https://www.inaturalist.org/observations?verifiable=true&taxon_id=880746&preferred_place_id=6734) and [A. arianaga](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1556287&preferred_place_id=6734): hair-brown with markings barely darker than the ground colour.",
@@ -1350,6 +1526,24 @@
     "applicable_tails": [],
     "cp_ref": [
       111
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_114",
+    "question": "C&P Key 114 — which applies?",
+    "hint": "Width of the dark marginal border on the male upperside forewing.",
+    "choices": [
+      "♂ border at least 1.0 mm.",
+      "♂ border a thread."
+    ],
+    "section": "Colour & upperside",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      114
     ],
     "cp_confidence": "high"
   },
@@ -1743,6 +1937,22 @@
     "cp_confidence": "high"
   },
   {
+    "id": "q_cp_154",
+    "question": "C&P Key 154 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside forewing without spot in space 11 between the basal and central cell spots.",
+      "Underside forewing with a spot at base of space 11 between the basal and central cell spots. Hindwing with a short tail. (ganesa group)."
+    ],
+    "section": "Forewing",
+    "applicable_groups": [],
+    "applicable_tails": [],
+    "cp_ref": [
+      154
+    ],
+    "cp_confidence": "high"
+  },
+  {
     "id": "q_tailed_aurea_check",
     "question": "Hindwing cell length and forewing apex — which applies?",
     "hint": "The aurea group ([A. aurea](https://www.inaturalist.org/observations?verifiable=true&taxon_id=429759&preferred_place_id=6734), [A. horsfieldi](https://www.inaturalist.org/observations?verifiable=true&taxon_id=888216&preferred_place_id=6734)) has an exceptionally long hindwing cell — considerably more than half the wing length. The FW apex character is sex-dependent: males have a rather acute apex with a termen that is straight or slightly concave (particularly below vein 5); females have rounded forewings. For female specimens, rely on HW cell length alone. Males of the aurea group are also shining green, whereas eumolphus males are blue or purple — but use the cell length as the primary character.",
@@ -1844,6 +2054,54 @@
     "applicable_tails": [],
     "cp_ref": [
       157
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_159",
+    "question": "C&P Key 159 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside forewing postdiscal band strongly dislocated at vein 4; no costal spot in space 10; hindwing postdiscal spot in space 6 more or less rounded. Tailed. ♂ upperside dark violet blue, border a little under 1.0 mm. ♀ bluer. Fwl 20.0–22.0 mm. (vihara group). ... Arhopala vihara",
+      "Underside forewing postdiscal band not strongly dislocated at vein 4, but may be weakly dislocated, or sinuous, there."
+    ],
+    "section": "Forewing",
+    "applicable_groups": [],
+    "applicable_tails": [],
+    "cp_ref": [
+      159
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_161",
+    "question": "C&P Key 161 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside forewing postdiscal band not wider in spaces 2 and 3 than in spaces 4–6.",
+      "Underside forewing lower part of postdiscal band much wider than the upper part; costal spot in space 10 present. Hindwing tailless. ♂ upperside bright blue, forewing border 2.0 mm at tornus increasing to 6.0 mm at costa; hindwing blue confined to cell. Underside brown with a purple wash; no tornal green scales (agelastus group, epimete subgroup). ... Arhopala epimete"
+    ],
+    "section": "Forewing",
+    "applicable_groups": [],
+    "applicable_tails": [],
+    "cp_ref": [
+      161
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_162",
+    "question": "C&P Key 162 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside forewing postdiscal band weakly dislocated at vein 4; without spot at base of space 3; normally with a costal spot in space 10; hindwing postdiscal spot in space 6 outwardly sinuous or concave. (rama group).",
+      "Underside forewing postdiscal band continuous; often with a spot at base of space 3; no costal spot in space 10; hindwing postdiscal spot in space 6 outwardly convex, except in A. alaconia. (agelastus group)."
+    ],
+    "section": "Forewing",
+    "applicable_groups": [],
+    "applicable_tails": [],
+    "cp_ref": [
+      162
     ],
     "cp_confidence": "high"
   },
@@ -2110,6 +2368,24 @@
     "cp_confidence": "high"
   },
   {
+    "id": "q_cp_182",
+    "question": "C&P Key 182 — which applies?",
+    "hint": "",
+    "choices": [
+      "♂ upperside not green. Underside hindwing postdiscal spot in space 6 usually outwardly straight.",
+      "♂ upperside green. Underside hindwing postdiscal spot in space 6 usually outwardly concave."
+    ],
+    "section": "Colour & upperside",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      182
+    ],
+    "cp_confidence": "high"
+  },
+  {
     "id": "q_long_tail_length",
     "question": "What is the underside ground colour and overall appearance?",
     "hint": "When FW space 1b and the HW spot arrangement are both unclear, use these field characters to separate the long-tailed species. [A. aedias](https://www.inaturalist.org/observations?verifiable=true&taxon_id=498179&preferred_place_id=6734) (Large Metallic Oakblue): ground colour hair brown; spots narrowly outlined in pale buff lines; HW spots 5–6–7 in echelon (spot 6 nearer to spot 5); large species (FW 20–29 mm); rounded FW apex; tail ~6 mm. [A. corinda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=793494&preferred_place_id=6734): ground colour sometimes glazed with purple wash; large dark patch visible under FW cell when not obscured; FW apex distinctly pointed with straight termen; tail ~3.5 mm. [A. overdijkinki](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1390509&preferred_place_id=6734) (eumolphus group): hair brown underside; HW spot 6 directly below spot 7 (not in echelon); tail ~5 mm. Corinda subspecies: acestes (Malay Peninsula and Singapore), corestes (Langkawi). Aedias subspecies: agnis (standard); meritatas (Langkawi).",
@@ -2234,6 +2510,42 @@
     "cp_confidence": "high"
   },
   {
+    "id": "q_cp_188",
+    "question": "C&P Key 188 — which applies?",
+    "hint": "",
+    "choices": [
+      "♂ upperside with very broad black borders, reaching the cell on both wings. Underside markings broad. Fwl 21.0–23.0 mm. ... Arhopala horsfieldi",
+      "♂ forewing rounded. ♂ upperside forewing border 2.0 mm at tornus decreasing to 1.0 mm at apex. ♀ purple blue, borders slightly narrower than in A. horsfieldi, reaching the forewing cell apex or very nearly so. Fwl 21.0–23.0 mm. ... Arhopala eumolphus"
+    ],
+    "section": "Colour & upperside",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      188
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_189",
+    "question": "C&P Key 189 — which applies?",
+    "hint": "",
+    "choices": [
+      "♂ forewing rounded. ♂ upperside forewing border 2.0 mm at tornus decreasing to 1.0 mm at apex. ♀ purple blue, borders slightly narrower than in A. horsfieldi, reaching the forewing cell apex or very nearly so. Fwl 21.0–23.0 mm. ... Arhopala eumolphus",
+      "♂ forewing with apex acute and termen straight or slightly concave. ♂ upperside forewing border a thread above vein 4. ♀ forewing border narrower, usually about 3.0 mm beyond the cell apex. Fwl 23.0–24.0 mm. ... Arhopala hellenore"
+    ],
+    "section": "Colour & upperside",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      189
+    ],
+    "cp_confidence": "high"
+  },
+  {
     "id": "q_tailed_corinda_apex",
     "question": "Hindwing postdiscal spot 6, end-cell bar, and forewing space 10 — which applies?",
     "hint": "[A. corinda](https://www.inaturalist.org/observations?verifiable=true&taxon_id=793494&preferred_place_id=6734) has HW spot 6 outwardly convex or almost straight (not concave) and touching/overlapping the end-cell bar (its centre in line with, or even more basad than, spot 7's centre), combined with no costal spot in FW space 10. This alternative character can help confirm corinda when FW space 1b is hidden, since the apex shape alone is not a reliable separator from other acute-apexed groups. If the hindwing underside is not clear, choose Cannot determine and continue.",
@@ -2306,6 +2618,24 @@
     "cp_confidence": "high"
   },
   {
+    "id": "q_cp_196",
+    "question": "C&P Key 196 — which applies?",
+    "hint": "",
+    "choices": [
+      "♂ upperside forewing border 0.75–1.5 mm at tornus decreasing to a thread above vein 3 or 4; blue flush at wing bases weak. ♀ upperside hindwing border comparatively narrow, reaching less than halfway to end-cell. Fwl 18.0–21.0 mm. ... Arhopala aurea",
+      "♂ upperside forewing border a thread throughout, brassier green with stronger basal blue suffusion; hindwing with green usually reaching the termen in spaces 5 and/or 6. ♀ upperside hindwing border reaching at least halfway to end-cell. Fwl 16.0–19.0 mm. Borneo. ... Arhopala borneensis"
+    ],
+    "section": "Colour & upperside",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      196
+    ],
+    "cp_confidence": "high"
+  },
+  {
     "id": "q_aurea_purple",
     "question": "Male upperside forewing border at tornus — which applies?",
     "hint": "[A. stinga](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1394352&preferred_place_id=6734) has an unusually wide FW border of 2.5–3.0 mm at the tornus (the widest in the group), decreasing to a thread near the apex; the male has no basal blue suffusion. [A. trogon](https://www.inaturalist.org/observations?verifiable=true&taxon_id=447353&preferred_place_id=6734) has a thread-like border throughout; male is brilliant brassy green with a strong blue suffusion at the wing bases; HW green usually reaches the termen in spaces 3, 4, or 5.\n\nIf the upperside is not visible, select Cannot determine — both species share identical underside characters. Distribution can then help: [A. stinga](https://www.inaturalist.org/observations?verifiable=true&taxon_id=1394352&preferred_place_id=6734) is restricted to Johor; [A. trogon](https://www.inaturalist.org/observations?verifiable=true&taxon_id=447353&preferred_place_id=6734) occurs throughout Peninsular Malaysia.",
@@ -2343,6 +2673,24 @@
     "cp_confidence": "high"
   },
   {
+    "id": "q_cp_203",
+    "question": "C&P Key 203 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside hindwing with a whitish area from costa to mid-cell; no tornal green scales. ♂ upperside bright, pale blue, forewing border 2.0 mm at tornus increasing to 4.0 mm at apex; hindwing mostly fuscous. ♀ similar, but with whitish patch about end-cell on forewing. Fwl 15.0 mm. ... Arhopala paraganesa",
+      "Underside hindwing white area, if present, confined to the gap between the central and outer spots in space 7."
+    ],
+    "section": "Hindwing",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      203
+    ],
+    "cp_confidence": "high"
+  },
+  {
     "id": "q_ganesa_s7_gap",
     "question": "Hindwing space 7 spot gap whitening — which applies?",
     "hint": "Three of the five Peninsular ganesa species ([A. ammon](https://www.inaturalist.org/observations?verifiable=true&taxon_id=506221&preferred_place_id=6734), [A. ammonides](https://www.inaturalist.org/observations?verifiable=true&taxon_id=470744&preferred_place_id=6734), [A. elizabethae](https://www.inaturalist.org/search?q=Arhopala+elizabethae)) have a conspicuously whitened gap between the outer and central spots in HW space 7. [A. ariel](https://www.inaturalist.org/observations?verifiable=true&taxon_id=885911&preferred_place_id=6734) and [A. paraganesa](https://www.inaturalist.org/observations?verifiable=true&taxon_id=333568&preferred_place_id=6734) lack this whitening.",
@@ -2358,6 +2706,24 @@
     "applicable_tails": [],
     "cp_ref": [
       205
+    ],
+    "cp_confidence": "high"
+  },
+  {
+    "id": "q_cp_207",
+    "question": "C&P Key 207 — which applies?",
+    "hint": "",
+    "choices": [
+      "Underside hindwing postdiscal spot in space 6 continued to the base of the space; outer and central spots in space 7 separate, and the gap between them filled with white. ♂ upperside dark blue, forewing border 0.5 mm at tornus increasing to 1.5 mm at apex. ♀ border narrow, 2.0 mm wide at forewing tornus and on hindwing. Fwl 16.0 mm. ... Arhopala ammon",
+      "Underside hindwing postdiscal spot in space 6 normal, not reaching to the base of the space; outer and central spots in space 7 joined at their upper ends, the gap between them seldom completely whitened. Smaller."
+    ],
+    "section": "Hindwing",
+    "applicable_groups": [],
+    "applicable_tails": [
+      "tailed"
+    ],
+    "cp_ref": [
+      207
     ],
     "cp_confidence": "high"
   },

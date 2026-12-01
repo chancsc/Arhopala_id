@@ -2,7 +2,7 @@
 'use strict';
 /**
  * compile_region_profiles.js — convert an exported edit.html profiles JSON into
- * Feature Scoring result nodes and merge them into data/tree.json.
+ * region-scoped result nodes and merge them into data/tree.json.
  *
  * Usage:
  *   node scripts/compile_region_profiles.js <profiles.json>
@@ -15,9 +15,11 @@
  *   3. For species already in tree.json: merges new features into the existing
  *      result node (uploaded answers overwrite existing ones).
  *   4. For species not yet in tree.json: creates a new result node and appends
- *      it to tree.nodes. Does NOT wire it into the decision-tree walk (that is a
- *      separate authoring step); Feature Scoring reads all result nodes directly.
- *   5. Writes the updated tree.json.
+ *      it to tree.nodes. Does NOT wire it into the decision-tree walk.
+ *   5. Stores the raw answers (edit_answers), tail status (tailed), the C&P
+ *      couplet sides they imply (cp_answers) and the resulting C&P key walk
+ *      (cp_path, cp_path_end). The species page and C&P+ page read these.
+ *   6. Writes the updated tree.json.
  *
  */
 
@@ -27,6 +29,7 @@ const path = require('path');
 const ROOT         = path.resolve(__dirname, '..');
 const TREE_PATH    = path.join(ROOT, 'data', 'tree.json');
 const QUESTIONS_PATH = path.join(ROOT, 'data', 'edit_questions.json');
+const ID_KEY_PATH  = path.join(ROOT, 'data', 'id_key.json');
 
 // ── Args ───────────────────────────────────────────────────────────────────
 const profilesPath = process.argv[2];
@@ -63,6 +66,10 @@ function makeNodeId(speciesName, region) {
   return base + '_' + n;
 }
 
+// ── C&P key mapping ────────────────────────────────────────────────────────
+const idKey = JSON.parse(fs.readFileSync(ID_KEY_PATH, 'utf8'));
+const { cpAnswersFrom, walkKey } = require('./lib/cp_map')(idKey, questions);
+
 // ── Process each species ───────────────────────────────────────────────────
 let created = 0, updated = 0, skipped = 0;
 
@@ -72,7 +79,7 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
   // Build features from answered questions
   const newFeatures = {};
   for (const [qid, answerIdx] of Object.entries(answers)) {
-    if (answerIdx === 'skip') continue;
+    if (answerIdx === 'skip' || qid === 'q_tail') continue;
     const q = qMap.get(qid);
     if (!q) { console.warn(`  WARN: question ${qid} not found in edit_questions.json`); continue; }
     const idx = parseInt(answerIdx, 10);
@@ -83,7 +90,7 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
     newFeatures[q.question] = q.choices[idx];
   }
 
-  if (Object.keys(newFeatures).length === 0) {
+  if (Object.keys(newFeatures).length === 0 && !('q_tail' in answers)) {
     console.log(`  SKIP ${speciesName} — no answered questions`);
     skipped++;
     continue;
@@ -97,18 +104,18 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
     ([, n]) => n.type === 'result' && n.name === speciesName && (n.region || null) === region
   );
 
+  let nodeId, node;
   if (existing) {
     // Merge: new answers overwrite existing ones (uploaded data wins)
-    const [nodeId, node] = existing;
+    [nodeId, node] = existing;
     const before = Object.keys(node.features || {}).length;
     node.features = { ...(node.features || {}), ...newFeatures };
     const after = Object.keys(node.features).length;
     console.log(`  UPDATE ${nodeId} (${speciesName}): +${after - before} features (${after} total)`);
     updated++;
   } else {
-    // Create new result node
-    const nodeId = makeNodeId(speciesName, region);
-    nodes[nodeId] = {
+    nodeId = makeNodeId(speciesName, region);
+    node = nodes[nodeId] = {
       type:    'result',
       id:      nodeId,
       name:    speciesName,
@@ -120,6 +127,24 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
     console.log(`  CREATE ${nodeId} (${speciesName}): ${Object.keys(newFeatures).length} features`);
     created++;
   }
+  if (!node.taxon_id && sp.inat_id) node.taxon_id = sp.inat_id;
+  if (!node.inat_url && sp.inat_url) node.inat_url = sp.inat_url;
+
+  // Raw answers (uploaded wins; 'skip' clears a previous answer) drive the C&P data.
+  const editAnswers = { ...(node.edit_answers || {}) };
+  for (const [qid, a] of Object.entries(answers)) {
+    if (a === 'skip') delete editAnswers[qid]; else editAnswers[qid] = String(a);
+  }
+  node.edit_answers = editAnswers;
+  node.tailed = editAnswers.q_tail === '0' ? true : editAnswers.q_tail === '1' ? false : null;
+  node.cp_answers = cpAnswersFrom(editAnswers, speciesName);
+  const walk = walkKey(node.cp_answers);
+  node.cp_path = walk.path;
+  node.cp_path_end = walk.end;
+  const endDesc = walk.end.type === 'terminal'
+    ? `ends at lead ${walk.end.lead} (${walk.end.species})`
+    : walk.end.type === 'unanswered' ? `stops at unanswered Key ${walk.end.couplet}` : 'dead end';
+  console.log(`         C&P: ${Object.keys(node.cp_answers).length} couplets answered; path ${walk.path.length} steps, ${endDesc}`);
 }
 
 // ── Write output ───────────────────────────────────────────────────────────

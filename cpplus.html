@@ -218,6 +218,14 @@
     .ks-result-pair-item { padding-top: 0.55rem; border-top: 1px solid var(--cand-sep); margin-top: 0.25rem; }
     .ks-result-pair-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
 
+    /* Country picker + region matches on the result card */
+    .ks-region-bar { display: flex; justify-content: flex-end; margin-top: 0.75rem; }
+    .ks-region-matches { margin: 0 0 0.7rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--cand-sep); }
+    .ks-region-note { font-size: 0.82rem; color: var(--text); margin: 0 0 0.35rem; line-height: 1.45; }
+    .ks-region-list { margin: 0 0 0 1.1rem; font-size: 0.95rem; font-weight: 600; }
+    .ks-region-list li { margin: 0.15rem 0; }
+    .ks-region-list a { color: var(--primary); }
+
     @media (min-width: 640px) {
       .ks-cp-label { font-size: 0.9rem; }
       .ks-btn { font-size: 0.8rem; }
@@ -241,6 +249,7 @@
     </div>
 
     <div class="ks-page">
+      <div id="ks-region" class="ks-region-bar"></div>
       <p class="ks-intro">
         Work through the Corbet &amp; Pendlebury dichotomous key one couplet at a time.
         Where a character requires the upperside, forewing spaces 2–3, or genital examination, a <em>Cannot determine</em> option lets you skip it without penalising any candidate.
@@ -307,7 +316,8 @@
   </div>
 
   <script>window.cpPlusMode = true;</script>
-  <script src="js/id_keys.js?v=20260909a"></script>
+  <script src="js/region.js?v=20261201a"></script>
+  <script src="js/id_keys.js?v=20261201a"></script>
   <script>
     (function () {
       const overlay  = document.getElementById('ks-menu-overlay');

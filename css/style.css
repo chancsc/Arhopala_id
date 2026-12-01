@@ -747,6 +747,45 @@ body {
   padding-left: 0.1rem;
 }
 
+/* ===== Country picker (species page, C&P+) ===== */
+.region-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.region-picker-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+.region-picker-select {
+  padding: 0.3rem 0.55rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.region-picker-select:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.search-region { margin-bottom: 0.55rem; }
+
+/* Notice in place of a C&P path, or under a profile-derived one */
+.cp-path-note {
+  margin: 0.6rem 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--amber-border);
+  background: var(--surface-warm);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+.cp-path-note em { font-style: italic; }
+
 /* ===== Search results list ===== */
 .search-results {
   flex: 1;
