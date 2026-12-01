@@ -124,6 +124,7 @@
     .ed-sp-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
     .ed-sp-notes { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.4rem; font-style: italic; line-height: 1.45; max-width: 60ch; }
     .ed-q-num { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-right: 0.3rem; }
+    .ed-q-num { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-right: 0.4rem; flex-shrink: 0; }
     .ed-q-cp { font-size: 0.68rem; font-weight: 500; color: var(--text-muted); opacity: 0.75; margin-left: 0.1rem; }
     .ed-group-badge {
       display: inline-block; font-size: 0.72rem; font-weight: 600;
@@ -1014,7 +1015,7 @@
       const mlBadge = inMalaysiaSection ? '' : (mlIdSet.has(q.id) ? '' : '');
       const cpLabel = q.cp_ref && q.cp_ref.length ? 'C&amp;P ' + q.cp_ref.join('/') : '';
       let h = `<div class="ed-q-card${cardCls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr('cp' + (q.cp_ref ? q.cp_ref.join(' cp') : '') + ' ' + q.question.toLowerCase())}">
-        <div class="ed-q-text">${cpLabel ? `<span class="ed-q-cp" style="margin-right:0.35rem">${cpLabel}</span>` : ''}${renderMarkdown(q.question)}</div>
+        <div class="ed-q-text"><span class="ed-q-num">${idx + 1}.</span>${cpLabel ? `<span class="ed-q-cp" style="margin-right:0.35rem">${cpLabel}</span>` : ''}${renderMarkdown(q.question)}</div>
         ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
         <div class="ed-q-choices">`;
       const MULTI_LABELS = ['A','B','C','D','E','F','G'];
