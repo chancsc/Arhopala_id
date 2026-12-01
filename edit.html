@@ -237,6 +237,8 @@
       color: var(--primary); font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
     .ed-add-q-btn:hover { border-color: var(--primary); background: var(--surface-tint); }
+    .ed-q-alt { font-size: 0.78rem; color: var(--text); line-height: 1.45; margin-top: 0.55rem; padding-top: 0.45rem; border-top: 1px dashed var(--border); }
+    .ed-q-alt-num { font-size: 0.68rem; font-weight: 600; color: var(--text-muted); margin-right: 0.3rem; white-space: nowrap; }
     .ed-search-note { font-size: 0.76rem; color: var(--text-muted); margin: 0.35rem 0 0; }
     .ed-nq-intro { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; margin: -0.3rem 0 0.8rem; }
     .ed-nq-type { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; }
@@ -1146,8 +1148,14 @@
       });
       const skipSel = isSkip ? ' selected' : '';
       h += `<button class="ed-skip-btn${skipSel}" onclick='edAnswer(${JSON.stringify(q.id)}, "skip")'>Skip — not applicable</button>`;
+      const regionLbl = escHtml(edState.region || 'region');
+      // The alternative lead (the book's "(49)") is shown in full: it is what "No" means.
       h += `</div>
-        <div class="ed-q-actions"><button class="ed-q-action" onclick='edCopyQuestion(${JSON.stringify(q.id)})'>Edit as new ${escHtml(edState.region || 'region')} question</button></div>
+        ${numB != null && q.choices[1] ? `<div class="ed-q-alt"><span class="ed-q-alt-num">No → C&amp;P ${numB}</span> ${renderMarkdown(q.choices[1])}</div>` : ''}
+        <div class="ed-q-actions">
+          <button class="ed-q-action" onclick='edCopyQuestion(${JSON.stringify(q.id)}, "A")'>Copy C&amp;P ${numA} as new ${regionLbl} question</button>
+          ${numB != null && q.choices[1] ? `<button class="ed-q-action" onclick='edCopyQuestion(${JSON.stringify(q.id)}, "B")'>Copy C&amp;P ${numB} as new ${regionLbl} question</button>` : ''}
+        </div>
       </div>`;
       return h;
     }
@@ -1184,7 +1192,7 @@
       const isSkip = ans === 'skip';
       const cls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
       const basis = q.based_on ? edQuestions.find(x => x.id === q.based_on) : null;
-      const tag = basis ? `Edited from C&amp;P ${edCoupletNums(basis)[0]}` : escHtml(edState.region || 'Region');
+      const tag = basis ? `Edited from C&amp;P ${q.based_on_lead ?? edCoupletNums(basis)[0]}` : escHtml(edState.region || 'Region');
       const basisNums = basis ? edCoupletNums(basis).filter(n => n != null).join(' ') : '';
       let h = `<div class="ed-q-card ed-q-card--region${cls}" id="card-${escAttr(q.id)}" data-keys="${escAttr(basisNums)}" data-q-text="${escAttr([q.question, ...q.choices].join(' ').toLowerCase())}">
         <div class="ed-q-text"><span class="ed-q-cp" style="margin-right:0.35rem">${tag}</span>${renderMarkdown(q.question)}</div>
@@ -1391,7 +1399,7 @@
     const note = document.getElementById('ed-search-note');
     if (note) {
       let msg = '';
-      if (num && found && found.side === 1) msg = `Lead ${num} is the alternative (No) of C&P ${found.card.dataset.keys.split(' ')[0]}.`;
+      if (num && found && found.side === 1) msg = `Lead ${num} is the alternative (No) of C&P ${found.card.dataset.keys.split(' ')[0]}: its text is on that card, with a button to copy it.`;
       else if (num && !found) msg = `No question holds lead ${num}: in the C&P key it names a species or heads a group, so there is nothing to answer.`;
       if (num && found && found.card.classList.contains('tail-hidden')) msg += (msg ? ' ' : '') + 'It is normally hidden for this species by the tailed/tailless filter.';
       note.textContent = msg;
@@ -1447,7 +1455,8 @@
       // The country's own questions (not C&P), shared by its species.
       questions: edRegionQs().map(q => ({ id: q.id, question: q.question, hint: q.hint || '', choices: q.choices,
         ...(q.type === 'identify' ? { type: 'identify', identifies: q.identifies } : {}),
-        ...(q.based_on ? { based_on: q.based_on } : {}) })),
+        ...(q.based_on ? { based_on: q.based_on } : {}),
+        ...(q.based_on_lead != null ? { based_on_lead: q.based_on_lead } : {}) })),
       deleted_questions: (edState.regionQsDeleted || {})[edState.region || ''] || [],
       species: {}
     };
@@ -1729,15 +1738,18 @@
     });
   }
 
-  function edCopyQuestion(qid) {
+  // side 'A' copies the statement (lead 48 of "48 (49)"), 'B' its alternative (lead 49).
+  function edCopyQuestion(qid, side = 'A') {
     const q = edQuestions.find(x => x.id === qid);
     if (!q) return;
     const region = edState.region || 'this country';
-    edQModal = { mode: 'copy', id: null, basedOn: qid, type: 'character' };
+    const [numA, numB] = edCoupletNums(q);
+    const lead = side === 'B' ? numB : numA;
+    edQModal = { mode: 'copy', id: null, basedOn: qid, basedOnLead: lead, type: 'character' };
     edFillQModal({
-      title: `Edit as a new ${region} question`,
-      intro: `Starts from C&P Key ${(q.cp_ref || []).join('/')}. Your version is added to ${region}'s own questions; the C&P question stays as it is.`,
-      text: q.question,
+      title: `Copy C&P ${lead} as a new ${region} question`,
+      intro: `Starts from C&P Key ${lead}. Your version is added to ${region}'s own questions; the C&P key stays as it is.`,
+      text: side === 'B' ? q.choices[1] : q.question,
       hint: q.hint,
       choices: ['Yes', 'No'],
     });
@@ -1821,6 +1833,7 @@
       const q = { id, question: text, hint, choices, type: edQModal.type };
       if (identifies) q.identifies = identifies;
       if (edQModal.basedOn) q.based_on = edQModal.basedOn;
+      if (edQModal.basedOnLead != null) q.based_on_lead = edQModal.basedOnLead;
       list.push(q);
       edQModal.id = id;
     }
