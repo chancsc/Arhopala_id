@@ -19,8 +19,6 @@
  *      separate authoring step); Feature Scoring reads all result nodes directly.
  *   5. Writes the updated tree.json.
  *
- * After running, always validate:
- *   npm run regen-validate
  */
 
 const fs   = require('fs');
@@ -125,7 +123,4 @@ for (const [speciesName, sp] of Object.entries(profiles.species)) {
 // ── Write output ───────────────────────────────────────────────────────────
 fs.writeFileSync(TREE_PATH, JSON.stringify(tree, null, 2) + '\n');
 
-console.log(`
-Done: ${created} created, ${updated} updated, ${skipped} skipped.
-Next: npm run regen-validate
-`);
+console.log(`\nDone: ${created} created, ${updated} updated, ${skipped} skipped.`);

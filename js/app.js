@@ -24,9 +24,6 @@ const state = {
   tree: null,
   species: null,       // Map<taxon_id (number), species object>
   speciesIndex: [],    // [{name, common_name, note, taxon_photos, inat_url}] sorted A-Z
-  questionNumbers: null, // Map<questionText, number> — stable Q-numbers by DFS order
-  simCdPaths: null,    // Map<resultName, [{question, choice}]> — Underside-only paths, pre-computed
-  fsPaths: null,       // Map<resultName, [{question, choice}]> — faithful live Feature Scoring paths, pre-computed
   idKeyData: null,     // { couplets, leads, species_paths } from id_key.json (C&P key)
   currentNodeId: null,
   history: []          // [{ nodeId, choiceLabel }, ...]
@@ -41,11 +38,9 @@ async function init() {
   const appEl = document.getElementById('app');
 
   try {
-    const [treeRes, speciesRes, simCdRes, fsRes] = await Promise.all([
+    const [treeRes, speciesRes] = await Promise.all([
       fetch('data/tree.json', { cache: 'no-cache' }),
-      fetch('data/species.json', { cache: 'no-cache' }),
-      fetch('data/sim_cd_paths.json', { cache: 'no-cache' }),
-      fetch('data/feature_scoring_paths.json', { cache: 'no-cache' }).catch(() => null)
+      fetch('data/species.json', { cache: 'no-cache' })
     ]);
 
     if (!treeRes.ok || !speciesRes.ok) throw new Error('Failed to load data files');
@@ -59,9 +54,6 @@ async function init() {
     multiSp2 = buildMultiSp2(treeData.nodes);
     state.species = new Map(speciesData.species.map(s => [s.id, s]));
     state.speciesIndex = buildSpeciesIndex(treeData, speciesData);
-    state.questionNumbers = buildQuestionNumbers(treeData);
-    state.simCdPaths = simCdRes.ok ? new Map(Object.entries(await simCdRes.json())) : null;
-    state.fsPaths = (fsRes && fsRes.ok) ? new Map(Object.entries(await fsRes.json())) : null;
     state.currentNodeId = treeData.start;
     state.history = [];
 
@@ -77,13 +69,10 @@ async function init() {
   }
 }
 
-// buildTreePaths and buildQuestionNumbers live in path-utils.js
-
 // Build a flat sorted array of all result nodes enriched with species photo/url data
 function buildSpeciesIndex(treeData, speciesData) {
   const seen = new Set();
   const index = [];
-  const pathsMap = buildTreePaths(treeData);
 
   for (const node of Object.values(treeData.nodes)) {
     if (node.type !== 'result') continue;
@@ -98,17 +87,6 @@ function buildSpeciesIndex(treeData, speciesData) {
       if (s.name.split(' ').slice(0, 2).join(' ') === sp2) { spData = s; break; }
     }
 
-    // For tailless species, sort so tailless-branch paths come first.
-    // buildPathDisplay then picks the lowest-score path, which will be the tailless one.
-    let paths = pathsMap.get(name) || [];
-    if ((node.note || '').includes('Tailless')) {
-      paths = [...paths].sort((a, b) => {
-        const aOk = a.length > 0 && (a[0].choice || '').toLowerCase().includes('tailless');
-        const bOk = b.length > 0 && (b[0].choice || '').toLowerCase().includes('tailless');
-        return (bOk ? 1 : 0) - (aOk ? 1 : 0);
-      });
-    }
-
     index.push({
       name,
       common_name: node.common_name || (spData && spData.common_name) || '',
@@ -117,7 +95,6 @@ function buildSpeciesIndex(treeData, speciesData) {
       taxon_photos: (spData && spData.taxon_photos) || [],
       inat_url: (spData && spData.inat_url)
         || `https://www.inaturalist.org/search?q=${encodeURIComponent(sp2)}`,
-      paths,
       resultFeatures: node.features || {}
     });
   }
@@ -203,10 +180,6 @@ function renderQuestion(node) {
     .map(c => `<button class="choice-btn" data-label="${escapeAttr(c.label)}" data-next="${escapeAttr(c.next)}">${escapeHtml(c.label)}</button>`)
     .join('');
 
-  const qNum = state.questionNumbers && state.questionNumbers.has(node.question)
-    ? `<span class="path-qnum">Q${state.questionNumbers.get(node.question)}</span> `
-    : '';
-
   const termsBtn = node.terms
     ? `<button class="question-terms-btn" data-terms="${escapeAttr(node.terms)}" aria-label="Explain terms">ⓘ Explain terms</button>`
     : '';
@@ -214,7 +187,7 @@ function renderQuestion(node) {
   return `
     <div class="card">
       ${buildBackButton()}
-      <h2 class="question-text">${qNum}${renderQuestionText(node.question, node.question_link)}</h2>
+      <h2 class="question-text">${renderQuestionText(node.question, node.question_link)}</h2>
       ${termsBtn}
       ${hintHTML}
       ${guideLinkHTML}
@@ -382,7 +355,6 @@ function showSpeciesDetail(sp) {
     : '';
 
   const galleryHTML = buildPhotoGallery(sp);
-  const pathHTML = buildPathDisplay(sp.paths, sp.note, sp.resultFeatures, sp.name);
 
   detailEl.innerHTML = `
     <span class="result-badge">Species Info</span>
@@ -390,109 +362,11 @@ function showSpeciesDetail(sp) {
     ${sp.common_name ? `<p class="species-name">${escapeHtml(sciDisplay(sp.name))}</p>` : ''}
     ${sp.group ? `<p class="species-group">${escapeHtml(sp.group)}</p>` : ''}
     ${noteHTML}
-    ${pathHTML}
     ${galleryHTML}
     <a class="btn-inat" href="${escapeAttr(sp.inat_url)}" target="_blank" rel="noopener noreferrer">
       ${iconExternal()} View on iNaturalist
     </a>
   `;
-}
-
-function buildPathDisplay(paths, note, resultFeatures, resultName) {
-  // Feature Scoring path and Underside-only path removed from display.
-  // Data files (feature_scoring_paths.json, sim_cd_paths.json) are preserved.
-  return '';
-  if (!paths || paths.length === 0) return '';
-
-  const rf = resultFeatures || {};
-  const canonical = pickCanonicalPath(paths, note, rf);
-  if (!canonical) return '';
-  const simCd = (() => {
-    if (!resultName) return null;
-    const treePath = (() => {
-      if (state.simCdPaths && state.simCdPaths.has(resultName)) {
-        return state.simCdPaths.get(resultName);
-      }
-      return state.tree
-        ? buildSimulationCdPath(state.tree, pathApplyFeatures(canonical, rf), resultName)
-        : null;
-    })();
-    // Append result-node features not already in the path (tree walk or canonical).
-    // These are confirmatory questions visible in live FS after score-convergence
-    // but absent from the sim-CD tree walk (e.g. Q46/Q16/Q17 for A. evansi).
-    const basePath = treePath || canonical;
-    if (rf && Object.keys(rf).length > 0) {
-      const coveredQs = new Set(basePath.map(s => s.question).filter(Boolean));
-      const extras = Object.entries(rf)
-        .filter(([q, ans]) => !coveredQs.has(q) && ans && !ans.startsWith('Cannot determine'))
-        .map(([q, ans]) => ({ question: q, choice: ans }));
-      if (extras.length > 0) return [...basePath, ...extras];
-    }
-    return treePath;
-  })();
-
-  // Two distinct tree nodes can deliberately share question text (so Feature
-  // Scoring treats them as one question) yet both land on the same species'
-  // canonical path — keep only the first occurrence of each question.
-  const dedupeSteps = path => {
-    const seen = new Set();
-    return path.filter(step => {
-      if (step.group) return true;
-      if (seen.has(step.question)) return false;
-      seen.add(step.question);
-      return true;
-    });
-  };
-
-  // Feature Scoring path: prefer the pre-computed faithful live-order path
-  // (coverage-sorted, includes off-tree-route feature overrides, matches what
-  // the user actually answers stepping through checklist.html). Fall back to the
-  // canonical tree walk if the pre-computed file is unavailable.
-  const fsStored = (resultName && state.fsPaths && state.fsPaths.has(resultName))
-    ? state.fsPaths.get(resultName)
-    : null;
-  const canonicalSteps = fsStored
-    ? dedupeSteps(fsStored)
-    : dedupeSteps(pathApplyFeatures(canonical, rf));
-  const simCdSteps = simCd ? dedupeSteps(simCd) : null;
-
-  const renderSteps = steps => steps.map(step => {
-    if (step.group) {
-      return `<li class="path-step path-step--group"><span class="path-group">● ${escapeHtml(step.group)}</span></li>`;
-    }
-    const isCd = step.choice && step.choice.startsWith('Cannot determine');
-    const qn = state.questionNumbers && state.questionNumbers.has(step.question)
-      ? `<span class="path-qnum">Q${state.questionNumbers.get(step.question)}</span> `
-      : '';
-    return `
-      <li class="path-step${isCd ? ' path-step--skip' : ''}">
-        <span class="path-q">${qn}${renderHint(step.question)}</span>
-        <span class="path-a">↳ ${escapeHtml(step.choice)}</span>
-      </li>`;
-  }).join('');
-
-  let html = `
-    <details class="path-details">
-      <summary class="path-summary">Feature Scoring path — ${canonicalSteps.length} step${canonicalSteps.length !== 1 ? 's' : ''}</summary>
-      <div class="path-content">
-        <ol class="path-steps">${renderSteps(canonicalSteps)}</ol>
-      </div>
-    </details>
-  `;
-
-  if (simCdSteps) {
-    html += `
-      <details class="path-details path-details--simcd">
-        <summary class="path-summary">Underside-only path — ${simCdSteps.length} step${simCdSteps.length !== 1 ? 's' : ''}</summary>
-        <div class="path-content">
-          <p class="path-skip-note">Path when upperside and FW underside space 1–3 features are unavailable (all answered "Cannot determine").</p>
-          <ol class="path-steps">${renderSteps(simCdSteps)}</ol>
-        </div>
-      </details>
-    `;
-  }
-
-  return html;
 }
 
 // ===== Photo gallery =====
@@ -735,11 +609,9 @@ async function initSpeciesPage() {
   const loadingEl = document.getElementById('loading');
   const appEl = document.getElementById('species-app');
   try {
-    const [treeRes, speciesRes, simCdRes, fsRes, idKeyRes] = await Promise.all([
+    const [treeRes, speciesRes, idKeyRes] = await Promise.all([
       fetch('data/tree.json', { cache: 'no-cache' }),
       fetch('data/species.json', { cache: 'no-cache' }),
-      fetch('data/sim_cd_paths.json', { cache: 'no-cache' }),
-      fetch('data/feature_scoring_paths.json', { cache: 'no-cache' }).catch(() => null),
       fetch('data/id_key.json', { cache: 'no-cache' }).catch(() => null)
     ]);
     if (!treeRes.ok || !speciesRes.ok) throw new Error('Failed to load data');
@@ -747,9 +619,6 @@ async function initSpeciesPage() {
     state.tree = treeData;
     multiSp2 = buildMultiSp2(treeData.nodes);
     state.speciesIndex = buildSpeciesIndex(treeData, speciesData);
-    state.questionNumbers = buildQuestionNumbers(treeData);
-    state.simCdPaths = simCdRes.ok ? new Map(Object.entries(await simCdRes.json())) : null;
-    state.fsPaths = (fsRes && fsRes.ok) ? new Map(Object.entries(await fsRes.json())) : null;
     state.idKeyData = (idKeyRes && idKeyRes.ok) ? await idKeyRes.json() : null;
     loadingEl.style.display = 'none';
     appEl.style.display = '';
@@ -1155,7 +1024,6 @@ function showSpeciesDetailInline(sp) {
     ${sp.common_name ? `<p class="species-name">${escapeHtml(sciDisplay(sp.name))}</p>` : ''}
     ${sp.group ? `<p class="species-group">${escapeHtml(sp.group)}</p>` : ''}
     ${noteHTML}
-    ${buildPathDisplay(sp.paths, sp.note, sp.resultFeatures, sp.name)}
     ${buildCPKeyPath(sp.name)}
     ${buildCPPlusUndersidePath(sp.name)}
     <a class="btn-inat" href="${escapeAttr(sp.inat_url)}" target="_blank" rel="noopener noreferrer">
