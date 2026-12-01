@@ -17,7 +17,7 @@ Each question is one Corbet & Pendlebury couplet: 110 in total, in key order, wo
 
 ### Each species' own questions (not C&P)
 
-Below the C&P key, each species has its own questions, e.g. **Own questions for A. alesia (not in C&P)**. A new question belongs to the species it was created on: other species do not see it, and the C&P key itself is never changed. Questions made before this change stay shared by every species of the country.
+Below the C&P key, each species has its own questions, e.g. **Own questions for A. alesia (not in C&P)**. In the question form, **Applies to** sets who is asked it: the species you are profiling (the default; other species do not see it) or all species of the country. **Edit question** can change it later; narrowing a shared question to one species removes the other species' answers to it. The C&P key itself is never changed.
 
 1. Click **+ Add a question** (or **+ Add question** in the top bar). Write the question and its answers, then **Save**, or **Save and add another** to go straight on to the next.
 2. To start from the book, use **Copy C&P 48** or **Copy C&P 49 as new question** on any card. The copy is tagged "Edited from C&P 49".

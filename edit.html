@@ -243,6 +243,7 @@
     .ed-nq-intro { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; margin: -0.3rem 0 0.8rem; }
     .ed-nq-type { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; }
     .ed-nq-type label { display: flex; gap: 0.45rem; align-items: baseline; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .ed-nq-scope-name { font-weight: 600; font-size: 0.85rem !important; color: var(--text) !important; }
     .ed-nq-type label span { font-weight: 400; font-size: 0.75rem; color: var(--text-muted); }
     .ed-nq-choice-row--identify { flex-wrap: wrap; }
     .ed-nq-choice-row.ed-nq-choice-row--identify > input.ed-modal-input { flex: 1 1 100%; }
@@ -568,6 +569,12 @@
       <div class="ed-nq-type" role="radiogroup" aria-label="Question type">
         <label><input type="radio" name="ed-nq-type" value="character" checked onchange="edNqSetType(this.value)"> Character <span>answers describe a feature</span></label>
         <label><input type="radio" name="ed-nq-type" value="identify" onchange="edNqSetType(this.value)"> Identifies a species <span>each answer describes and names one species, like a C&amp;P closing couplet</span></label>
+      </div>
+
+      <div class="ed-modal-label">Applies to</div>
+      <div class="ed-nq-type ed-nq-scope" role="radiogroup" aria-label="Who the question applies to">
+        <label><input type="radio" name="ed-nq-scope" value="species" checked> <span class="ed-nq-scope-name" id="ed-nq-scope-species">This species only</span> <span>other species do not see it</span></label>
+        <label><input type="radio" name="ed-nq-scope" value="shared"> <span class="ed-nq-scope-name" id="ed-nq-scope-shared">All species of this country</span> <span>every species is asked it</span></label>
       </div>
 
       <div class="ed-modal-label" id="ed-nq-text-label">Question *</div>
@@ -1297,7 +1304,7 @@
         </span>
       </summary>
       <div class="ed-section-body">
-        ${rqs.length ? '' : `<p class="ed-region-empty">Characters the C&amp;P key does not cover. A question added here belongs to <em>${spShort}</em> only; other species do not see it, and the C&amp;P key is not changed. You can also start from any C&amp;P question with <em>Copy … as new question</em>.</p>`}
+        ${rqs.length ? '' : `<p class="ed-region-empty">Characters the C&amp;P key does not cover. A question added here applies to <em>${spShort}</em> only, or to every ${regionName} species if you choose so; the C&amp;P key is not changed. You can also start from any C&amp;P question with <em>Copy … as new question</em>.</p>`}
         ${rqs.map(buildRegionCard).join('')}
         <button class="ed-add-q-btn" onclick="edOpenNewQModal()">+ Add a question</button>
       </div>
@@ -1726,8 +1733,11 @@
     }
   }
 
-  function edFillQModal({ title, intro, text, hint, choices, type = 'character', identifies = [] }) {
+  function edFillQModal({ title, intro, text, hint, choices, type = 'character', identifies = [], scope = 'species', owner = edCurrentSp }) {
     document.getElementById('ed-nq-title').textContent = title;
+    document.getElementById('ed-nq-scope-species').textContent = `${(owner || 'This species').replace(/^Arhopala /, 'A. ')} only`;
+    document.getElementById('ed-nq-scope-shared').textContent = `All ${edState.region || 'country'} species`;
+    document.querySelectorAll('input[name="ed-nq-scope"]').forEach(r => { r.checked = r.value === scope; });
     document.getElementById('ed-nq-intro').textContent = intro;
     document.getElementById('ed-nq-text').value = text || '';
     document.getElementById('ed-nq-hint').value = hint || '';
@@ -1746,7 +1756,7 @@
     edQModal = { mode: 'new', id: null, basedOn: null, type: 'character' };
     edFillQModal({
       title: `New question for ${edCurrentSp || 'this species'}`,
-      intro: `Belongs to ${edCurrentSp || 'this species'} only (${region}); other species do not see it. The C&P key is not changed.`,
+      intro: `A question the C&P key does not ask, for ${region}. The C&P key is not changed.`,
       choices: ['Yes', 'No'],
     });
   }
@@ -1761,7 +1771,7 @@
     edQModal = { mode: 'copy', id: null, basedOn: qid, basedOnLead: lead, type: 'character' };
     edFillQModal({
       title: `Copy C&P ${lead} as a new question for ${edCurrentSp || 'this species'}`,
-      intro: `Starts from C&P Key ${lead}. Your version belongs to ${edCurrentSp || 'this species'} only; the C&P key stays as it is.`,
+      intro: `Starts from C&P Key ${lead}. Your version is a new question; the C&P key stays as it is.`,
       text: side === 'B' ? q.choices[1] : q.question,
       hint: q.hint,
       choices: ['Yes', 'No'],
@@ -1776,10 +1786,9 @@
       title: 'Edit question',
       intro: q.type === 'identify'
         ? 'Each description names one species; that species is answered automatically.'
-        : q.species
-          ? `This question belongs to ${q.species}. Its answer stays with its position in the list.`
-          : `A shared question: changes apply to every ${edState.region || ''} species. Answers stay with their position in the list.`,
+        : 'Answers stay with their position in the list.',
       text: q.question, hint: q.hint, choices: q.choices, type: q.type || 'character', identifies: q.identifies || [],
+      scope: q.species ? 'species' : 'shared', owner: q.species || edCurrentSp,
     });
   }
 
@@ -1829,9 +1838,20 @@
     edMergeRegionQuestions();
     const list = edState.regionQs[edState.region || ''];
 
+    const scope = (document.querySelector('input[name="ed-nq-scope"]:checked') || {}).value || 'species';
     if (edQModal.mode === 'edit') {
       const q = list.find(x => x.id === edQModal.id);
       if (!q) return;
+      if (scope === 'species') {
+        // Narrowing a shared question to one species drops the others' answers to it.
+        const owner = q.species || edCurrentSp;
+        const others = Object.entries(edState.species).filter(([n, sp]) => n !== owner && sp.answers && sp.answers[q.id] !== undefined);
+        if (!q.species && others.length && !confirm(`Make this question ${owner} only? The answers of ${others.length} other species are removed.`)) return;
+        for (const [, sp] of others) delete sp.answers[q.id];
+        q.species = owner;
+      } else {
+        delete q.species;
+      }
       Object.assign(q, { question: text, hint, choices, type: edQModal.type });
       if (identifies) q.identifies = identifies; else delete q.identifies;
       // An answer pointing past the shortened list no longer exists.
@@ -1845,8 +1865,9 @@
       const ids = new Set(list.map(x => x.id));
       let id = base, n = 2;
       while (ids.has(id)) id = `${base}_${n++}`;
-      // A new question belongs to the species it was created on.
-      const q = { id, question: text, hint, choices, type: edQModal.type, species: edCurrentSp };
+      // "Applies to": the species it was created on (default), or every species of the country.
+      const q = { id, question: text, hint, choices, type: edQModal.type };
+      if (scope === 'species') q.species = edCurrentSp;
       if (identifies) q.identifies = identifies;
       if (edQModal.basedOn) q.based_on = edQModal.basedOn;
       if (edQModal.basedOnLead != null) q.based_on_lead = edQModal.basedOnLead;
