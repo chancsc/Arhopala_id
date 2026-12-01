@@ -48,10 +48,17 @@ let ksTailedSet   = null;      // from gate.species_a
 let ksTaillessSet = null;      // from gate.species_b
 
 function ksAnswersKey() {
-  return (typeof window !== 'undefined' && window.cpPlusMode)
-    ? 'arhopala-ks-answers-cpplus-v1'
-    : 'arhopala-ks-answers-v1';
+  if (typeof window === 'undefined' || !window.cpPlusMode) return 'arhopala-ks-answers-v1';
+  // A country's generated key has its own couplets, so its own answer history.
+  return ks.regionKey
+    ? 'arhopala-ks-answers-cpplus-v1-' + ks.region.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+    : 'arhopala-ks-answers-cpplus-v1';
 }
+
+// Labels shown to the user: a generated country key keeps C&P numbers for the
+// couplets it takes from the book and numbers its own questions S1, S2, …
+function ksKeyNum(cp) { return cp.display != null ? cp.display : cp.num_a; }
+function ksLeadNum(n) { return (ks.leadLabels && ks.leadLabels[n] != null) ? ks.leadLabels[n] : n; }
 
 function ksSaveAnswers() {
   try { localStorage.setItem(ksAnswersKey(), JSON.stringify({ answers: ks.answers })); } catch (e) {}
@@ -84,6 +91,7 @@ function ksInitData(keyData, speciesData, treeData) {
   ks.baseById = new Map(ks.couplets.map(c => [c.id, c]));
   ks.treeData = treeData;
   ks.leads = keyData.leads;
+  ks.book = { couplets: ks.couplets, leads: keyData.leads };
 
   const sp2Map = new Map();
   for (const s of speciesData.species)
@@ -118,14 +126,19 @@ function ksInitData(keyData, speciesData, treeData) {
     });
   }
 
-  // Identify couplets that purely re-ask tailed vs tailless (C&P+ only).
-  // Any such couplet can be auto-answered from Key 0 without user input.
-  const gate = ks.couplets.find(c => c.cpplus_only);
+  ksComputeGate(ks.couplets);
+}
+
+// Identify couplets that purely re-ask tailed vs tailless (C&P+ only).
+// Any such couplet can be auto-answered from Key 0 without user input.
+function ksComputeGate(couplets) {
+  ksTailedSet = ksTaillessSet = ksGateRedundantIds = null;
+  const gate = couplets.find(c => c.cpplus_only);
   if (gate) {
     ksTailedSet   = new Set(gate.species_a);
     ksTaillessSet = new Set(gate.species_b);
     ksGateRedundantIds = new Set();
-    for (const c of ks.couplets) {
+    for (const c of couplets) {
       if (c.cpplus_only || !c.species_a?.length || !c.species_b?.length) continue;
       const aAllTailed   = c.species_a.every(s => ksTailedSet.has(s));
       const aAllTailless = c.species_a.every(s => ksTaillessSet.has(s));
@@ -181,8 +194,35 @@ function ksBuildSpeciesInfo() {
   ksEpithetMap = null;
 }
 
+ks.regionKeys = {};   // country → generated key (data/keys/*.json)
+ks.regionKey = null;  // the generated key in use, when the selected country has one
+
 function ksApplyRegion(region) {
   ks.region = region;
+  const generated = ks.regionKeys[region];
+  if (generated) {
+    // A country with its own generated key: walk that key instead of the book.
+    ks.regionKey = generated;
+    ks.couplets = ks.baseCouplets = generated.couplets;
+    ks.baseById = new Map(generated.couplets.map(c => [c.id, c]));
+    ks.leads = generated.leads;
+    ks.leadLabels = generated.lead_labels || null;
+    const names = new Set();
+    for (const c of generated.couplets) for (const n of [...c.species_a, ...c.species_b]) names.add(n);
+    ks.extras = new Map(Object.values((ks.treeData && ks.treeData.nodes) || {})
+      .filter(n => n && n.type === 'result' && names.has(n.name) && ArRegion.of(n) === region)
+      .map(n => [n.name, n]));
+    multiSp2 = buildMultiSp2FromNames(names);
+    ksBuildSpeciesInfo();
+    ksComputeGate(ks.couplets);
+    return;
+  }
+  ks.regionKey = null;
+  ks.leadLabels = null;
+  ks.baseCouplets = ks.book.couplets;
+  ks.baseById = new Map(ks.book.couplets.map(c => [c.id, c]));
+  ks.leads = ks.book.leads;
+  ksComputeGate(ks.book.couplets);
   const local = region === ArRegion.DEFAULT;
   const extras = ksRegionSpecies(region);
   ks.extras = new Map(extras.map(n => [n.name, n]));
@@ -206,7 +246,7 @@ function ksApplyRegion(region) {
 
 // Region species whose profile-derived C&P path ends at one of these leads.
 function ksRegionEndHTML(leadNums) {
-  if (!ks.region) return '';
+  if (!ks.region || ks.regionKey) return '';
   const local = ks.region === ArRegion.DEFAULT;
   const names = [...ks.extras.values()]
     .filter(n => n.cp_path_end && n.cp_path_end.type === 'terminal' && leadNums.includes(n.cp_path_end.lead))
@@ -226,7 +266,7 @@ function ksRegionEndHTML(leadNums) {
 }
 
 function ksResultLabel() {
-  return ks.region && ks.region !== ArRegion.DEFAULT
+  return ks.region && ks.region !== ArRegion.DEFAULT && !ks.regionKey
     ? '&#9658; C&amp;P key ends here (Malaysian taxon)'
     : '&#9658; Identification';
 }
@@ -536,7 +576,7 @@ function ksRenderHistory() {
     if (!cp) return '';
     let label;
     const cpPlus = typeof window !== 'undefined' && window.cpPlusMode;
-    const dispNum = cp.num_a;
+    const dispNum = ksKeyNum(cp);
     const dispTag = `Key ${dispNum}`;
     let isSkip = false;
     if (a.choice === 'skip') {
@@ -570,7 +610,7 @@ function ksRenderCouplet() {
         const info = ks.speciesInfo.get(it.speciesName) || {};
         const inatHref = info.inat_url ? ksEscAttr(info.inat_url) : '';
         return `<div class="ks-result-pair-item">
-          <p class="ks-result-species">Key ${ksEsc(String(it.leadNum))}: <em>${ksEsc(sciDisplay(it.speciesName))}</em></p>
+          <p class="ks-result-species">Key ${ksEsc(String(ksLeadNum(it.leadNum)))}: <em>${ksEsc(sciDisplay(it.speciesName))}</em></p>
           ${info.common_name ? `<p class="ks-result-common">${ksEsc(info.common_name)}</p>` : ''}
           <p class="ks-result-text">${ksEsc(it.text)}</p>
           ${inatHref ? `<a class="ks-inat-link" href="${inatHref}" target="_blank" rel="noopener">View on iNaturalist &#8594;</a>` : ''}
@@ -585,7 +625,7 @@ function ksRenderCouplet() {
       <div class="ks-result-card">
         ${ksRegionEndHTML([ks.result.leadNum])}
         <p class="ks-result-label">${ksResultLabel()}</p>
-        <p class="ks-result-species">Key ${ksEsc(String(ks.result.leadNum))}: <em>${ksEsc(sciDisplay(ks.result.speciesName))}</em></p>
+        <p class="ks-result-species">Key ${ksEsc(String(ksLeadNum(ks.result.leadNum)))}: <em>${ksEsc(sciDisplay(ks.result.speciesName))}</em></p>
         ${info.common_name ? `<p class="ks-result-common">${ksEsc(info.common_name)}</p>` : ''}
         <p class="ks-result-text">${ksEsc(ks.result.text)}</p>
         ${inatHref ? `<a class="ks-inat-link" href="${inatHref}" target="_blank" rel="noopener">View on iNaturalist &#8594;</a>` : ''}
@@ -600,6 +640,25 @@ function ksRenderCouplet() {
 
   const cp = ks.currentCouplet;
 
+  // A generated country key ends here with species no question separates yet
+  // (or with the only species profiled).
+  if (cp.unresolved) {
+    const items = cp.unresolved.map(name => {
+      const info = ks.speciesInfo.get(name) || {};
+      const inatHref = info.inat_url ? ksEscAttr(info.inat_url) : '';
+      return `<div class="ks-result-pair-item">
+          <p class="ks-result-species"><em>${ksEsc(sciDisplay(name))}</em></p>
+          ${info.common_name ? `<p class="ks-result-common">${ksEsc(info.common_name)}</p>` : ''}
+          ${inatHref ? `<a class="ks-inat-link" href="${inatHref}" target="_blank" rel="noopener">View on iNaturalist &#8594;</a>` : ''}
+        </div>`;
+    }).join('');
+    const label = cp.unresolved.length === 1
+      ? '&#9658; Identification'
+      : `&#9658; Not yet separated in the ${ksEsc(ks.region || '')} key — compare these species`;
+    el.innerHTML = `<div class="ks-result-card"><p class="ks-result-label">${label}</p>${items}</div>`;
+    return;
+  }
+
   // b_dead_end: serial-key artifact — species_a[0] is the definitive result.
   // Render a result card directly; no button interaction needed. Read the
   // book's list: a region's list here holds that region's species instead.
@@ -612,7 +671,7 @@ function ksRenderCouplet() {
       <div class="ks-result-card">
         ${ksRegionEndHTML([cp.num_a])}
         <p class="ks-result-label">${ksResultLabel()}</p>
-        <p class="ks-result-species">Key ${ksEsc(String(cp.num_a))}: <em>${ksEsc(sciDisplay(speciesName))}</em></p>
+        <p class="ks-result-species">Key ${ksEsc(String(ksKeyNum(cp)))}: <em>${ksEsc(sciDisplay(speciesName))}</em></p>
         ${info.common_name ? `<p class="ks-result-common">${ksEsc(info.common_name)}</p>` : ''}
         <p class="ks-result-text">${ksEsc(cp.a_text || '')}</p>
         ${inatHref ? `<a class="ks-inat-link" href="${inatHref}" target="_blank" rel="noopener">View on iNaturalist &#8594;</a>` : ''}
@@ -678,8 +737,8 @@ function ksRenderCouplet() {
     if (skipNext.fork) {
       // Both branches continue → show two "try each group" buttons so the user
       // can follow either path rather than being silently sent down one branch.
-      const destA = skipNext.a.num_a;
-      const destB = skipNext.b.num_a;
+      const destA = ksKeyNum(skipNext.a);
+      const destB = ksKeyNum(skipNext.b);
       const truncA = (cp.a_text || '').replace(/\.\s*$/, '').substring(0, 65);
       const truncB = (cp.b_text || '').replace(/\.\s*$/, '').substring(0, 65);
       skipRow = `<p class="ks-fork-label">${ksEsc(skipBaseLabel)} — try each group:</p>
@@ -703,7 +762,7 @@ function ksRenderCouplet() {
 
   el.innerHTML = `
     <div class="ks-cp" id="ks-cp-current">
-      <p class="ks-cp-label"><span class="ks-label-tag">${ksEsc(`Key ${cp.num_a}`)}</span></p>
+      <p class="ks-cp-label"><span class="ks-label-tag">${ksEsc(`Key ${ksKeyNum(cp)}`)}</span></p>
       ${offBranchBanner}
       ${hintHTML}
       <p class="ks-cp-statement">${stmtHTML}</p>
@@ -856,6 +915,19 @@ function ksOnCandidateClick(e) {
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 
+// Generated country keys (scripts/build_region_keys.js), listed in data/keys/index.json.
+async function ksLoadRegionKeys() {
+  try {
+    const r = await fetch('data/keys/index.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const index = await r.json();
+    await Promise.all(Object.entries(index).map(async ([region, info]) => {
+      const k = await fetch('data/' + info.file, { cache: 'no-cache' });
+      if (k.ok) ks.regionKeys[region] = await k.json();
+    }));
+  } catch (e) { /* no generated keys: every country uses the C&P key */ }
+}
+
 async function ksInit() {
   try {
     const [keyData, speciesData, treeData] = await Promise.all([
@@ -867,14 +939,29 @@ async function ksInit() {
     ksInitData(keyData, speciesData, treeData);
     const regionEl = document.getElementById('ks-region');
     if (window.cpPlusMode && regionEl && typeof ArRegion !== 'undefined') {
+      await ksLoadRegionKeys();
       const regions = ArRegion.list(treeData);
+      const status = document.createElement('p');
+      status.className = 'ks-region-status';
+      const showStatus = () => {
+        const k = ks.regionKey;
+        const r = k && k.report;
+        status.textContent = k
+          ? `${ks.region} key, generated ${k.generated} from ${r.species} profiled species${r.unseparated.length ? `; ${r.unseparated.reduce((a, x) => a + x.length, 0)} not yet separated` : ''}.`
+          : '';
+        status.style.display = k ? '' : 'none';
+      };
       ksApplyRegion(ArRegion.load(regions));
       ArRegion.mount(regionEl, regions, ks.region, region => {
         ksApplyRegion(region);
         ks.expandedName = null;
+        ks.answers = ksLoadAnswers();
         ksReplayHistory();
         ksRender();
+        showStatus();
       });
+      regionEl.appendChild(status);
+      showStatus();
     }
     ks.currentCouplet = ks.couplets[0];
     ks.answers = ksLoadAnswers();

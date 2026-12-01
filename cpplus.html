@@ -219,7 +219,8 @@
     .ks-result-pair-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
 
     /* Country picker + region matches on the result card */
-    .ks-region-bar { display: flex; justify-content: flex-end; margin-top: 0.75rem; }
+    .ks-region-bar { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; margin-top: 0.75rem; }
+    .ks-region-status { font-size: 0.75rem; color: var(--text-muted); margin: 0; text-align: right; }
     .ks-region-matches { margin: 0 0 0.7rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--cand-sep); }
     .ks-region-note { font-size: 0.82rem; color: var(--text); margin: 0 0 0.35rem; line-height: 1.45; }
     .ks-region-list { margin: 0 0 0 1.1rem; font-size: 0.95rem; font-weight: 600; }
@@ -317,7 +318,7 @@
 
   <script>window.cpPlusMode = true;</script>
   <script src="js/region.js?v=20261201a"></script>
-  <script src="js/id_keys.js?v=20261201a"></script>
+  <script src="js/id_keys.js?v=20261201b"></script>
   <script>
     (function () {
       const overlay  = document.getElementById('ks-menu-overlay');

@@ -238,6 +238,20 @@
     }
     .ed-add-q-btn:hover { border-color: var(--primary); background: var(--surface-tint); }
     .ed-nq-intro { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; margin: -0.3rem 0 0.8rem; }
+    .ed-nq-type { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .ed-nq-type label { display: flex; gap: 0.45rem; align-items: baseline; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .ed-nq-type label span { font-weight: 400; font-size: 0.75rem; color: var(--text-muted); }
+    .ed-nq-choice-row--identify { flex-wrap: wrap; }
+    .ed-nq-choice-row.ed-nq-choice-row--identify > input.ed-modal-input { flex: 1 1 100%; }
+    .ed-nq-choice-row--identify .ed-nq-species { flex: 1; margin-bottom: 0; font-size: 0.82rem; }
+    .ed-nq-choice-row--identify { padding-bottom: 0.45rem; border-bottom: 1px dashed var(--border); }
+    .ed-id-list { margin: 0.4rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.84rem; line-height: 1.45; }
+    .ed-id-row { padding-left: 0.2rem; }
+    .ed-id-row.is-current { background: var(--surface-tint); border-radius: 5px; padding: 0.25rem 0.4rem; }
+    .ed-id-desc { display: block; }
+    .ed-id-sp { color: var(--primary); }
+    .ed-id-missing { color: #b3541e; font-size: 0.75rem; }
+    .ed-id-note { font-size: 0.76rem; color: var(--text-muted); margin: 0.4rem 0 0; }
     .ed-choice-btn.selected .ed-choice-desc { color: rgba(255,255,255,0.85); }
     .ed-skip-btn {
       font-size: 0.75rem; color: var(--text-muted);
@@ -548,7 +562,12 @@
       <h2 id="ed-nq-title">New question</h2>
       <p class="ed-nq-intro" id="ed-nq-intro"></p>
 
-      <div class="ed-modal-label">Question *</div>
+      <div class="ed-nq-type" role="radiogroup" aria-label="Question type">
+        <label><input type="radio" name="ed-nq-type" value="character" checked onchange="edNqSetType(this.value)"> Character <span>answers describe a feature</span></label>
+        <label><input type="radio" name="ed-nq-type" value="identify" onchange="edNqSetType(this.value)"> Identifies a species <span>each answer describes and names one species, like a C&amp;P closing couplet</span></label>
+      </div>
+
+      <div class="ed-modal-label" id="ed-nq-text-label">Question *</div>
       <textarea class="ed-modal-input" id="ed-nq-text" rows="3"
         style="resize:vertical;font-size:0.88rem"
         placeholder="e.g. Underside ground colour pale grey-brown, paler than the usual hair brown."></textarea>
@@ -558,9 +577,9 @@
         style="resize:vertical;font-size:0.85rem;margin-bottom:0.8rem"
         placeholder="e.g. Compare with the hindwing end-cell bar, which stays dark."></textarea>
 
-      <div class="ed-modal-label">Answers * (at least 2)</div>
+      <div class="ed-modal-label" id="ed-nq-choices-label">Answers * (at least 2)</div>
       <div class="ed-nq-choices" id="ed-nq-choices"></div>
-      <button type="button" class="ed-nq-add-choice-btn" onclick="edAddQChoice()">+ Add answer</button>
+      <button type="button" class="ed-nq-add-choice-btn" id="ed-nq-add-choice" onclick="edAddQChoice()">+ Add answer</button>
 
       <div class="ed-modal-btns">
         <button class="ed-modal-cancel" onclick="edCloseQModal()">Cancel</button>
@@ -635,6 +654,19 @@
     const deleted = new Set(edState.regionQsDeleted[region] || []);
     for (const q of edPublishedRegionQs[region] || []) {
       if (!have.has(q.id) && !deleted.has(q.id)) list.push({ ...q });
+    }
+  }
+
+  // An identifying question answers itself: each species it names gets that
+  // description as its answer; other species have no answer to it.
+  function edSyncIdentifyAnswers() {
+    for (const q of edRegionQs()) {
+      if (q.type !== 'identify' || !Array.isArray(q.identifies)) continue;
+      for (const [name, sp] of Object.entries(edState.species)) {
+        if (!sp.answers) sp.answers = {};
+        const i = q.identifies.indexOf(name);
+        if (i >= 0) sp.answers[q.id] = String(i); else delete sp.answers[q.id];
+      }
     }
   }
 
@@ -956,6 +988,7 @@
 
   // ── Questionnaire ──────────────────────────────────────────────────────
   function edRenderQuestionnaire() {
+    edSyncIdentifyAnswers();
     const empty = document.getElementById('ed-empty');
     const wrap = document.getElementById('ed-questionnaire');
     const spNames = Object.keys(edState.species);
@@ -1115,8 +1148,34 @@
       return h;
     }
 
+    // A question that identifies species: its descriptions, each naming one
+    // species. Nothing to click — the species named is answered automatically.
+    function buildIdentifyCard(q) {
+      const mine = q.identifies.indexOf(edCurrentSp);
+      const rows = q.choices.map((c, i) => {
+        const name = q.identifies[i];
+        const missing = !edState.species[name];
+        return `<li class="ed-id-row${i === mine ? ' is-current' : ''}">
+          <span class="ed-id-desc">${escHtml(c)}</span>
+          <span class="ed-id-sp">… <em>${escHtml(name)}</em>${i === mine ? ' <strong>(this species)</strong>' : ''}${missing ? ' <span class="ed-id-missing">⚠ not in this country\'s species list — edit to relink</span>' : ''}</span>
+        </li>`;
+      }).join('');
+      const cls = mine >= 0 ? ' answered' : '';
+      return `<div class="ed-q-card ed-q-card--region ed-q-card--identify${cls}" id="card-${escAttr(q.id)}" data-q-text="${escAttr((q.question + ' ' + q.choices.join(' ') + ' ' + q.identifies.join(' ')).toLowerCase())}">
+        <div class="ed-q-text"><span class="ed-q-cp" style="margin-right:0.35rem">Identifies species</span>${renderMarkdown(q.question)}</div>
+        ${q.hint ? `<div class="ed-q-hint">${renderMarkdown(q.hint)}</div>` : ''}
+        <ol class="ed-id-list">${rows}</ol>
+        ${mine < 0 ? '<p class="ed-id-note">Not one of these species — nothing to answer.</p>' : ''}
+        <div class="ed-q-actions">
+          <button class="ed-q-action" onclick='edEditRegionQ(${JSON.stringify(q.id)})'>Edit question</button>
+          <button class="ed-q-action ed-q-action--danger" onclick='edDeleteRegionQ(${JSON.stringify(q.id)})'>Delete</button>
+        </div>
+      </div>`;
+    }
+
     // A card for one of the country's own questions: answers show their text.
     function buildRegionCard(q) {
+      if (q.type === 'identify') return buildIdentifyCard(q);
       const ans = sp.answers[q.id];
       const isSkip = ans === 'skip';
       const cls = ans !== undefined ? (isSkip ? ' skipped' : ' answered') : '';
@@ -1355,11 +1414,14 @@
 
   // ── Export ─────────────────────────────────────────────────────────────
   function edShowExport() {
+    edSyncIdentifyAnswers();
     const out = {
       region: edState.region,
       generated: new Date().toISOString().slice(0, 10),
       // The country's own questions (not C&P), shared by its species.
-      questions: edRegionQs().map(q => ({ id: q.id, question: q.question, hint: q.hint || '', choices: q.choices, ...(q.based_on ? { based_on: q.based_on } : {}) })),
+      questions: edRegionQs().map(q => ({ id: q.id, question: q.question, hint: q.hint || '', choices: q.choices,
+        ...(q.type === 'identify' ? { type: 'identify', identifies: q.identifies } : {}),
+        ...(q.based_on ? { based_on: q.based_on } : {}) })),
       deleted_questions: (edState.regionQsDeleted || {})[edState.region || ''] || [],
       species: {}
     };
@@ -1589,16 +1651,40 @@
 
   // ── Region question modal ─────────────────────────────────────────────
   // mode: new | copy (from a C&P card; the C&P question itself is untouched) | edit
-  let edQModal = { mode: 'new', id: null, basedOn: null };
+  let edQModal = { mode: 'new', id: null, basedOn: null, type: 'character' };
 
-  function edFillQModal({ title, intro, text, hint, choices }) {
+  // type: character (answers describe a feature) | identify (each answer
+  // describes and names one species, like a C&P closing couplet)
+  function edNqSetType(type, keepRows = true) {
+    edQModal.type = type;
+    document.querySelectorAll('input[name="ed-nq-type"]').forEach(r => { r.checked = r.value === type; });
+    const identify = type === 'identify';
+    document.getElementById('ed-nq-text-label').textContent = identify ? 'Heading (optional)' : 'Question *';
+    document.getElementById('ed-nq-text').placeholder = identify
+      ? 'e.g. Separating A. alesia from A. alaconia'
+      : 'e.g. Underside ground colour pale grey-brown, paler than the usual hair brown.';
+    document.getElementById('ed-nq-choices-label').textContent = identify
+      ? 'Species descriptions * (at least 2, each naming one species)'
+      : 'Answers * (at least 2)';
+    document.getElementById('ed-nq-add-choice').textContent = identify ? '+ Add description' : '+ Add answer';
+    if (keepRows) {
+      const rows = [...document.querySelectorAll('#ed-nq-choices .ed-nq-choice-row')]
+        .map(r => ({ text: r.querySelector('input').value, sp: (r.querySelector('select') || {}).value || '' }));
+      const wrap = document.getElementById('ed-nq-choices');
+      wrap.innerHTML = '';
+      rows.forEach(r => edAddQChoice(identify && /^(yes|no)$/i.test(r.text) ? '' : r.text, false, r.sp));
+    }
+  }
+
+  function edFillQModal({ title, intro, text, hint, choices, type = 'character', identifies = [] }) {
     document.getElementById('ed-nq-title').textContent = title;
     document.getElementById('ed-nq-intro').textContent = intro;
     document.getElementById('ed-nq-text').value = text || '';
     document.getElementById('ed-nq-hint').value = hint || '';
+    edNqSetType(type, false);
     const wrap = document.getElementById('ed-nq-choices');
     wrap.innerHTML = '';
-    (choices && choices.length >= 2 ? choices : ['', '']).forEach(c => edAddQChoice(c, false));
+    (choices && choices.length >= 2 ? choices : ['', '']).forEach((c, i) => edAddQChoice(c, false, identifies[i] || ''));
     document.getElementById('ed-nq-save-another').style.display = edQModal.mode === 'edit' ? 'none' : '';
     document.getElementById('ed-new-q-modal').style.display = 'flex';
     setTimeout(() => document.getElementById('ed-nq-text').focus(), 50);
@@ -1606,7 +1692,7 @@
 
   function edOpenNewQModal() {
     const region = edState.region || 'this country';
-    edQModal = { mode: 'new', id: null, basedOn: null };
+    edQModal = { mode: 'new', id: null, basedOn: null, type: 'character' };
     edFillQModal({
       title: `New ${region} question`,
       intro: `Added to ${region}'s own questions, below the C&P key, for every ${region} species. The C&P key is not changed.`,
@@ -1618,7 +1704,7 @@
     const q = edQuestions.find(x => x.id === qid);
     if (!q) return;
     const region = edState.region || 'this country';
-    edQModal = { mode: 'copy', id: null, basedOn: qid };
+    edQModal = { mode: 'copy', id: null, basedOn: qid, type: 'character' };
     edFillQModal({
       title: `Edit as a new ${region} question`,
       intro: `Starts from C&P Key ${(q.cp_ref || []).join('/')}. Your version is added to ${region}'s own questions; the C&P question stays as it is.`,
@@ -1631,11 +1717,13 @@
   function edEditRegionQ(qid) {
     const q = edRegionQs().find(x => x.id === qid);
     if (!q) return;
-    edQModal = { mode: 'edit', id: qid, basedOn: q.based_on || null };
+    edQModal = { mode: 'edit', id: qid, basedOn: q.based_on || null, type: q.type || 'character' };
     edFillQModal({
       title: 'Edit question',
-      intro: `Changes apply to every ${edState.region || ''} species. Answers stay with their position in the list.`,
-      text: q.question, hint: q.hint, choices: q.choices,
+      intro: q.type === 'identify'
+        ? 'Each description names one species; that species is answered automatically.'
+        : `Changes apply to every ${edState.region || ''} species. Answers stay with their position in the list.`,
+      text: q.question, hint: q.hint, choices: q.choices, type: q.type || 'character', identifies: q.identifies || [],
     });
   }
 
@@ -1643,12 +1731,19 @@
     document.getElementById('ed-new-q-modal').style.display = 'none';
   }
 
-  function edAddQChoice(value = '', focus = true) {
+  function edAddQChoice(value = '', focus = true, species = '') {
     const wrap = document.getElementById('ed-nq-choices');
     const n = wrap.querySelectorAll('.ed-nq-choice-row').length + 1;
+    const identify = edQModal.type === 'identify';
     const row = document.createElement('div');
-    row.className = 'ed-nq-choice-row';
-    row.innerHTML = `<input class="ed-modal-input" placeholder="Answer ${n}"><button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)" aria-label="Remove answer">✕</button>`;
+    row.className = 'ed-nq-choice-row' + (identify ? ' ed-nq-choice-row--identify' : '');
+    const names = Object.keys(edState.species).sort();
+    if (species && !names.includes(species)) names.push(species);
+    const picker = identify ? `<select class="ed-modal-input ed-nq-species" aria-label="Species this description identifies">
+        <option value="">Identifies… (choose species)</option>
+        ${names.map(nm => `<option value="${escAttr(nm)}"${nm === species ? ' selected' : ''}>${escHtml(nm)}${edState.species[nm] ? '' : ' (not in this country)'}</option>`).join('')}
+      </select>` : '';
+    row.innerHTML = `<input class="ed-modal-input" placeholder="${identify ? 'Description ' + n + ', e.g. Underside pale grey-brown; spot 6 convex…' : 'Answer ' + n}">${picker}<button type="button" class="ed-nq-remove-btn" onclick="edRemoveQChoice(this)" aria-label="Remove answer">✕</button>`;
     row.querySelector('input').value = value;
     wrap.appendChild(row);
     if (focus) row.querySelector('input').focus();
@@ -1660,9 +1755,19 @@
   }
 
   function edSaveRegionQ(addAnother) {
-    const text = document.getElementById('ed-nq-text').value.trim();
-    if (!text) { alert('Enter the question.'); return; }
-    const choices = [...document.querySelectorAll('#ed-nq-choices input')].map(i => i.value.trim()).filter(Boolean);
+    const identify = edQModal.type === 'identify';
+    let text = document.getElementById('ed-nq-text').value.trim();
+    const rows = [...document.querySelectorAll('#ed-nq-choices .ed-nq-choice-row')]
+      .map(r => ({ text: r.querySelector('input').value.trim(), sp: (r.querySelector('select') || {}).value || '' }))
+      .filter(r => r.text || r.sp);
+    let identifies = null;
+    if (identify) {
+      if (rows.length < 2 || rows.some(r => !r.text || !r.sp)) { alert('Give at least 2 descriptions, each with the species it identifies.'); return; }
+      identifies = rows.map(r => r.sp);
+      if (new Set(identifies).size !== identifies.length) { alert('Each description must identify a different species.'); return; }
+      if (!text) text = 'Identifies ' + identifies.map(n => n.replace(/^Arhopala /, 'A. ')).join(' / ');
+    } else if (!text) { alert('Enter the question.'); return; }
+    const choices = rows.map(r => r.text).filter(Boolean);
     if (choices.length < 2) { alert('Give at least 2 answers.'); return; }
     const hint = document.getElementById('ed-nq-hint').value.trim();
     edMergeRegionQuestions();
@@ -1671,7 +1776,8 @@
     if (edQModal.mode === 'edit') {
       const q = list.find(x => x.id === edQModal.id);
       if (!q) return;
-      Object.assign(q, { question: text, hint, choices });
+      Object.assign(q, { question: text, hint, choices, type: edQModal.type });
+      if (identifies) q.identifies = identifies; else delete q.identifies;
       // An answer pointing past the shortened list no longer exists.
       for (const sp of Object.values(edState.species)) {
         const a = sp.answers && sp.answers[q.id];
@@ -1683,10 +1789,13 @@
       const ids = new Set(list.map(x => x.id));
       let id = base, n = 2;
       while (ids.has(id)) id = `${base}_${n++}`;
-      const q = { id, question: text, hint, choices };
+      const q = { id, question: text, hint, choices, type: edQModal.type };
+      if (identifies) q.identifies = identifies;
       if (edQModal.basedOn) q.based_on = edQModal.basedOn;
       list.push(q);
+      edQModal.id = id;
     }
+    edSyncIdentifyAnswers();
     edSave();
     if (edCurrentSp) edRenderQuestionnaire();
     if (addAnother) edOpenNewQModal();
