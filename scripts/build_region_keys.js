@@ -83,6 +83,8 @@ function splitTexts(split) {
   const { q, j } = split;
   if (q.type === 'identify') {
     const others = q.choices.filter((_, i) => i !== j);
+    // One description alone: the species it names, or 'not as described'.
+    if (!others.length) return { a: q.choices[j], b: 'Not as described above.' };
     return { a: q.choices[j], b: others.length === 1 ? others[0] : `Not as above: ${others.join(' / ')}` };
   }
   const yesNo = q.choices.length === 2 && /^yes$/i.test(q.choices[0]) && /^no$/i.test(q.choices[1]);
@@ -297,7 +299,7 @@ const index = {};
 const generated = new Date().toISOString().slice(0, 10);
 for (const [region, species] of [...byRegion].sort()) {
   species.sort((a, b) => a.name.localeCompare(b.name));
-  const ownQs = (regionQs[region] || []).filter(q => q && Array.isArray(q.choices) && q.choices.length >= 2);
+  const ownQs = (regionQs[region] || []).filter(q => q && Array.isArray(q.choices) && q.choices.length >= (q.type === 'identify' ? 1 : 2));
   const { root, report } = buildTree(species, ownQs);
   const key = serialise(root);
   const { paths, selfOk, selfFail } = annotate(key, species);

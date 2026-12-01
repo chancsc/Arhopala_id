@@ -1664,7 +1664,7 @@
       ? 'e.g. Separating A. alesia from A. alaconia'
       : 'e.g. Underside ground colour pale grey-brown, paler than the usual hair brown.';
     document.getElementById('ed-nq-choices-label').textContent = identify
-      ? 'Species descriptions * (at least 2, each naming one species)'
+      ? 'Species descriptions * (one or more, each naming one species)'
       : 'Answers * (at least 2)';
     document.getElementById('ed-nq-add-choice').textContent = identify ? '+ Add description' : '+ Add answer';
     if (keepRows) {
@@ -1672,7 +1672,9 @@
         .map(r => ({ text: r.querySelector('input').value, sp: (r.querySelector('select') || {}).value || '' }));
       const wrap = document.getElementById('ed-nq-choices');
       wrap.innerHTML = '';
-      rows.forEach(r => edAddQChoice(identify && /^(yes|no)$/i.test(r.text) ? '' : r.text, false, r.sp));
+      const kept = identify ? rows.filter(r => r.sp || (r.text && !/^(yes|no)$/i.test(r.text))) : rows;
+      (kept.length ? kept : identify ? [{ text: '', sp: '' }] : [{ text: '', sp: '' }, { text: '', sp: '' }])
+        .forEach(r => edAddQChoice(identify && /^(yes|no)$/i.test(r.text) ? '' : r.text, false, r.sp));
     }
   }
 
@@ -1684,7 +1686,8 @@
     edNqSetType(type, false);
     const wrap = document.getElementById('ed-nq-choices');
     wrap.innerHTML = '';
-    (choices && choices.length >= 2 ? choices : ['', '']).forEach((c, i) => edAddQChoice(c, false, identifies[i] || ''));
+    const minRows = type === 'identify' ? 1 : 2;
+    (choices && choices.length >= minRows ? choices : Array(minRows).fill('')).forEach((c, i) => edAddQChoice(c, false, identifies[i] || ''));
     document.getElementById('ed-nq-save-another').style.display = edQModal.mode === 'edit' ? 'none' : '';
     document.getElementById('ed-new-q-modal').style.display = 'flex';
     setTimeout(() => document.getElementById('ed-nq-text').focus(), 50);
@@ -1750,7 +1753,7 @@
   }
 
   function edRemoveQChoice(btn) {
-    if (document.querySelectorAll('#ed-nq-choices .ed-nq-choice-row').length <= 2) return;
+    if (document.querySelectorAll('#ed-nq-choices .ed-nq-choice-row').length <= (edQModal.type === 'identify' ? 1 : 2)) return;
     btn.closest('.ed-nq-choice-row').remove();
   }
 
@@ -1762,13 +1765,13 @@
       .filter(r => r.text || r.sp);
     let identifies = null;
     if (identify) {
-      if (rows.length < 2 || rows.some(r => !r.text || !r.sp)) { alert('Give at least 2 descriptions, each with the species it identifies.'); return; }
+      if (!rows.length || rows.some(r => !r.text || !r.sp)) { alert('Give a description and the species it identifies.'); return; }
       identifies = rows.map(r => r.sp);
       if (new Set(identifies).size !== identifies.length) { alert('Each description must identify a different species.'); return; }
       if (!text) text = 'Identifies ' + identifies.map(n => n.replace(/^Arhopala /, 'A. ')).join(' / ');
     } else if (!text) { alert('Enter the question.'); return; }
     const choices = rows.map(r => r.text).filter(Boolean);
-    if (choices.length < 2) { alert('Give at least 2 answers.'); return; }
+    if (!identify && choices.length < 2) { alert('Give at least 2 answers.'); return; }
     const hint = document.getElementById('ed-nq-hint').value.trim();
     edMergeRegionQuestions();
     const list = edState.regionQs[edState.region || ''];

@@ -61,7 +61,7 @@ if (profiles.region && (Array.isArray(profiles.questions) || Array.isArray(profi
   const deleted = new Set(profiles.deleted_questions || []);
   const list = (regionQs[profiles.region] || []).filter(q => !deleted.has(q.id));
   for (const q of profiles.questions || []) {
-    if (!q || !q.id || !q.question || !Array.isArray(q.choices) || q.choices.length < 2) continue;
+    if (!q || !q.id || !q.question || !Array.isArray(q.choices) || q.choices.length < (q.type === 'identify' ? 1 : 2)) continue;
     const clean = { id: q.id, question: q.question, hint: q.hint || '', choices: q.choices,
       ...(q.type === 'identify' && Array.isArray(q.identifies) ? { type: 'identify', identifies: q.identifies } : {}),
       ...(q.based_on ? { based_on: q.based_on } : {}) };
